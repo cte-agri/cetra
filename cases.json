@@ -1,0 +1,6423 @@
+[
+  {
+    "name": "same plants, confirmed harvest",
+    "input": {
+      "plot": "tomato-b",
+      "observations": [
+        {
+          "id": "A",
+          "crop": "tomato",
+          "cycle": "c1",
+          "method": "eye",
+          "method_version": "1",
+          "revision": 1,
+          "at": "2027-02-01T09:00:00+09:00",
+          "plant_set": "b-1",
+          "plants": 8,
+          "fruit_count": 90
+        },
+        {
+          "id": "B",
+          "crop": "tomato",
+          "cycle": "c1",
+          "method": "eye",
+          "method_version": "1",
+          "revision": 1,
+          "at": "2027-02-08T09:00:00+09:00",
+          "plant_set": "b-1",
+          "plants": 8,
+          "fruit_count": 75
+        }
+      ],
+      "harvest_reports": [
+        {
+          "id": "R",
+          "revision": 1,
+          "status": "confirmed",
+          "kg": 12.5
+        }
+      ]
+    },
+    "expected": {
+      "rules": "0.3.0",
+      "mode": "strict",
+      "plot": "tomato-b",
+      "fruit": {
+        "notes": [
+          "time_only"
+        ],
+        "change": -15,
+        "reason": "comparable",
+        "evidence": [
+          "A@1",
+          "B@1"
+        ]
+      },
+      "harvest": {
+        "confirmed_kg": 12.5,
+        "reason": "confirmed",
+        "included": [
+          "R@1"
+        ],
+        "excluded": []
+      },
+      "checks": []
+    }
+  },
+  {
+    "name": "records arrive out of order",
+    "input": {
+      "plot": "tomato-b",
+      "observations": [
+        {
+          "id": "B",
+          "crop": "tomato",
+          "cycle": "c1",
+          "method": "eye",
+          "method_version": "1",
+          "revision": 1,
+          "at": "2027-02-08T09:00:00+09:00",
+          "plant_set": "b-1",
+          "plants": 8,
+          "fruit_count": 75
+        },
+        {
+          "id": "A",
+          "crop": "tomato",
+          "cycle": "c1",
+          "method": "eye",
+          "method_version": "1",
+          "revision": 1,
+          "at": "2027-02-01T09:00:00+09:00",
+          "plant_set": "b-1",
+          "plants": 8,
+          "fruit_count": 90
+        }
+      ],
+      "harvest_reports": [
+        {
+          "id": "R",
+          "revision": 1,
+          "status": "confirmed",
+          "kg": 12.5
+        }
+      ]
+    },
+    "expected": {
+      "rules": "0.3.0",
+      "mode": "strict",
+      "plot": "tomato-b",
+      "fruit": {
+        "notes": [
+          "time_only"
+        ],
+        "change": -15,
+        "reason": "comparable",
+        "evidence": [
+          "A@1",
+          "B@1"
+        ]
+      },
+      "harvest": {
+        "confirmed_kg": 12.5,
+        "reason": "confirmed",
+        "included": [
+          "R@1"
+        ],
+        "excluded": []
+      },
+      "checks": []
+    }
+  },
+  {
+    "name": "mixed UTC offsets",
+    "input": {
+      "plot": "tomato-b",
+      "observations": [
+        {
+          "id": "A",
+          "crop": "tomato",
+          "cycle": "c1",
+          "method": "eye",
+          "method_version": "1",
+          "revision": 1,
+          "at": "2027-02-08T10:00:00+09:00",
+          "plant_set": "b-1",
+          "plants": 8,
+          "fruit_count": 90
+        },
+        {
+          "id": "B",
+          "crop": "tomato",
+          "cycle": "c1",
+          "method": "eye",
+          "method_version": "1",
+          "revision": 1,
+          "at": "2027-02-08T02:00:00Z",
+          "plant_set": "b-1",
+          "plants": 8,
+          "fruit_count": 75
+        }
+      ],
+      "harvest_reports": [
+        {
+          "id": "R",
+          "revision": 1,
+          "status": "confirmed",
+          "kg": 12.5
+        }
+      ]
+    },
+    "expected": {
+      "rules": "0.3.0",
+      "mode": "strict",
+      "plot": "tomato-b",
+      "fruit": {
+        "notes": [
+          "time_only"
+        ],
+        "change": -15,
+        "reason": "comparable",
+        "evidence": [
+          "A@1",
+          "B@1"
+        ]
+      },
+      "harvest": {
+        "confirmed_kg": 12.5,
+        "reason": "confirmed",
+        "included": [
+          "R@1"
+        ],
+        "excluded": []
+      },
+      "checks": []
+    }
+  },
+  {
+    "name": "resent observation",
+    "input": {
+      "plot": "tomato-b",
+      "observations": [
+        {
+          "id": "A",
+          "crop": "tomato",
+          "cycle": "c1",
+          "method": "eye",
+          "method_version": "1",
+          "revision": 1,
+          "at": "2027-02-01T09:00:00+09:00",
+          "plant_set": "b-1",
+          "plants": 8,
+          "fruit_count": 90
+        },
+        {
+          "id": "B",
+          "crop": "tomato",
+          "cycle": "c1",
+          "method": "eye",
+          "method_version": "1",
+          "revision": 1,
+          "at": "2027-02-08T09:00:00+09:00",
+          "plant_set": "b-1",
+          "plants": 8,
+          "fruit_count": 75
+        },
+        {
+          "id": "B",
+          "crop": "tomato",
+          "cycle": "c1",
+          "method": "eye",
+          "method_version": "1",
+          "revision": 1,
+          "at": "2027-02-08T09:00:00+09:00",
+          "plant_set": "b-1",
+          "plants": 8,
+          "fruit_count": 75
+        }
+      ],
+      "harvest_reports": [
+        {
+          "id": "R",
+          "revision": 1,
+          "status": "confirmed",
+          "kg": 12.5
+        }
+      ]
+    },
+    "expected": {
+      "rules": "0.3.0",
+      "mode": "strict",
+      "plot": "tomato-b",
+      "fruit": {
+        "notes": [
+          "time_only"
+        ],
+        "change": -15,
+        "reason": "comparable",
+        "evidence": [
+          "A@1",
+          "B@1"
+        ]
+      },
+      "harvest": {
+        "confirmed_kg": 12.5,
+        "reason": "confirmed",
+        "included": [
+          "R@1"
+        ],
+        "excluded": []
+      },
+      "checks": []
+    }
+  },
+  {
+    "name": "corrected count",
+    "input": {
+      "plot": "tomato-b",
+      "observations": [
+        {
+          "id": "A",
+          "crop": "tomato",
+          "cycle": "c1",
+          "method": "eye",
+          "method_version": "1",
+          "revision": 1,
+          "at": "2027-02-01T09:00:00+09:00",
+          "plant_set": "b-1",
+          "plants": 8,
+          "fruit_count": 90
+        },
+        {
+          "id": "B",
+          "crop": "tomato",
+          "cycle": "c1",
+          "method": "eye",
+          "method_version": "1",
+          "revision": 1,
+          "at": "2027-02-08T09:00:00+09:00",
+          "plant_set": "b-1",
+          "plants": 8,
+          "fruit_count": 75
+        },
+        {
+          "id": "B",
+          "crop": "tomato",
+          "cycle": "c1",
+          "method": "eye",
+          "method_version": "1",
+          "revision": 2,
+          "at": "2027-02-08T09:00:00+09:00",
+          "plant_set": "b-1",
+          "plants": 8,
+          "fruit_count": 93
+        }
+      ],
+      "harvest_reports": [
+        {
+          "id": "R",
+          "revision": 1,
+          "status": "confirmed",
+          "kg": 12.5
+        }
+      ]
+    },
+    "expected": {
+      "rules": "0.3.0",
+      "mode": "strict",
+      "plot": "tomato-b",
+      "fruit": {
+        "notes": [
+          "time_only"
+        ],
+        "superseded": [
+          "B@1"
+        ],
+        "change": 3,
+        "reason": "comparable",
+        "evidence": [
+          "A@1",
+          "B@2"
+        ]
+      },
+      "harvest": {
+        "confirmed_kg": 12.5,
+        "reason": "confirmed",
+        "included": [
+          "R@1"
+        ],
+        "excluded": []
+      },
+      "checks": []
+    }
+  },
+  {
+    "name": "conflicting revision",
+    "input": {
+      "plot": "tomato-b",
+      "observations": [
+        {
+          "id": "A",
+          "crop": "tomato",
+          "cycle": "c1",
+          "method": "eye",
+          "method_version": "1",
+          "revision": 1,
+          "at": "2027-02-01T09:00:00+09:00",
+          "plant_set": "b-1",
+          "plants": 8,
+          "fruit_count": 90
+        },
+        {
+          "id": "B",
+          "crop": "tomato",
+          "cycle": "c1",
+          "method": "eye",
+          "method_version": "1",
+          "revision": 1,
+          "at": "2027-02-08T09:00:00+09:00",
+          "plant_set": "b-1",
+          "plants": 8,
+          "fruit_count": 75
+        },
+        {
+          "id": "B",
+          "crop": "tomato",
+          "cycle": "c1",
+          "method": "eye",
+          "method_version": "1",
+          "revision": 1,
+          "at": "2027-02-08T09:00:00+09:00",
+          "plant_set": "b-1",
+          "plants": 8,
+          "fruit_count": 80
+        }
+      ],
+      "harvest_reports": [
+        {
+          "id": "R",
+          "revision": 1,
+          "status": "confirmed",
+          "kg": 12.5
+        }
+      ]
+    },
+    "expected": {
+      "rules": "0.3.0",
+      "mode": "strict",
+      "plot": "tomato-b",
+      "fruit": {
+        "change": null,
+        "reason": "revision_conflict",
+        "evidence": [
+          "B@1"
+        ]
+      },
+      "harvest": {
+        "confirmed_kg": 12.5,
+        "reason": "confirmed",
+        "included": [
+          "R@1"
+        ],
+        "excluded": []
+      },
+      "checks": [
+        "review_observations"
+      ]
+    }
+  },
+  {
+    "name": "one observation",
+    "input": {
+      "plot": "tomato-b",
+      "observations": [
+        {
+          "id": "A",
+          "crop": "tomato",
+          "cycle": "c1",
+          "method": "eye",
+          "method_version": "1",
+          "revision": 1,
+          "at": "2027-02-01T09:00:00+09:00",
+          "plant_set": "b-1",
+          "plants": 8,
+          "fruit_count": 90
+        }
+      ],
+      "harvest_reports": [
+        {
+          "id": "R",
+          "revision": 1,
+          "status": "confirmed",
+          "kg": 12.5
+        }
+      ]
+    },
+    "expected": {
+      "rules": "0.3.0",
+      "mode": "strict",
+      "plot": "tomato-b",
+      "fruit": {
+        "change": null,
+        "reason": "insufficient_history",
+        "evidence": [
+          "A@1"
+        ]
+      },
+      "harvest": {
+        "confirmed_kg": 12.5,
+        "reason": "confirmed",
+        "included": [
+          "R@1"
+        ],
+        "excluded": []
+      },
+      "checks": [
+        "add_observation"
+      ]
+    }
+  },
+  {
+    "name": "missing count",
+    "input": {
+      "plot": "tomato-b",
+      "observations": [
+        {
+          "id": "A",
+          "crop": "tomato",
+          "cycle": "c1",
+          "method": "eye",
+          "method_version": "1",
+          "revision": 1,
+          "at": "2027-02-01T09:00:00+09:00",
+          "plant_set": "b-1",
+          "plants": 8,
+          "fruit_count": 90
+        },
+        {
+          "id": "B",
+          "crop": "tomato",
+          "cycle": "c1",
+          "method": "eye",
+          "method_version": "1",
+          "revision": 1,
+          "at": "2027-02-08T09:00:00+09:00",
+          "plant_set": "b-1",
+          "plants": 8,
+          "fruit_count": null
+        }
+      ],
+      "harvest_reports": [
+        {
+          "id": "R",
+          "revision": 1,
+          "status": "confirmed",
+          "kg": 12.5
+        }
+      ]
+    },
+    "expected": {
+      "rules": "0.3.0",
+      "mode": "strict",
+      "plot": "tomato-b",
+      "fruit": {
+        "change": null,
+        "reason": "observation_missing",
+        "evidence": [
+          "A@1",
+          "B@1"
+        ]
+      },
+      "harvest": {
+        "confirmed_kg": 12.5,
+        "reason": "confirmed",
+        "included": [
+          "R@1"
+        ],
+        "excluded": []
+      },
+      "checks": [
+        "check_observation"
+      ]
+    }
+  },
+  {
+    "name": "zero is a count",
+    "input": {
+      "plot": "tomato-b",
+      "observations": [
+        {
+          "id": "A",
+          "crop": "tomato",
+          "cycle": "c1",
+          "method": "eye",
+          "method_version": "1",
+          "revision": 1,
+          "at": "2027-02-01T09:00:00+09:00",
+          "plant_set": "b-1",
+          "plants": 8,
+          "fruit_count": 90
+        },
+        {
+          "id": "B",
+          "crop": "tomato",
+          "cycle": "c1",
+          "method": "eye",
+          "method_version": "1",
+          "revision": 1,
+          "at": "2027-02-08T09:00:00+09:00",
+          "plant_set": "b-1",
+          "plants": 8,
+          "fruit_count": 0
+        }
+      ],
+      "harvest_reports": [
+        {
+          "id": "R",
+          "revision": 1,
+          "status": "confirmed",
+          "kg": 12.5
+        }
+      ]
+    },
+    "expected": {
+      "rules": "0.3.0",
+      "mode": "strict",
+      "plot": "tomato-b",
+      "fruit": {
+        "notes": [
+          "time_only"
+        ],
+        "change": -90,
+        "reason": "comparable",
+        "evidence": [
+          "A@1",
+          "B@1"
+        ]
+      },
+      "harvest": {
+        "confirmed_kg": 12.5,
+        "reason": "confirmed",
+        "included": [
+          "R@1"
+        ],
+        "excluded": []
+      },
+      "checks": []
+    }
+  },
+  {
+    "name": "different plants",
+    "input": {
+      "plot": "tomato-b",
+      "observations": [
+        {
+          "id": "A",
+          "crop": "tomato",
+          "cycle": "c1",
+          "method": "eye",
+          "method_version": "1",
+          "revision": 1,
+          "at": "2027-02-01T09:00:00+09:00",
+          "plant_set": "b-1",
+          "plants": 8,
+          "fruit_count": 90
+        },
+        {
+          "id": "B",
+          "crop": "tomato",
+          "cycle": "c1",
+          "method": "eye",
+          "method_version": "1",
+          "revision": 1,
+          "at": "2027-02-08T09:00:00+09:00",
+          "plant_set": "b-2",
+          "plants": 8,
+          "fruit_count": 75
+        }
+      ],
+      "harvest_reports": [
+        {
+          "id": "R",
+          "revision": 1,
+          "status": "confirmed",
+          "kg": 12.5
+        }
+      ]
+    },
+    "expected": {
+      "rules": "0.3.0",
+      "mode": "strict",
+      "plot": "tomato-b",
+      "fruit": {
+        "change": null,
+        "reason": "plants_changed",
+        "evidence": [
+          "A@1",
+          "B@1"
+        ]
+      },
+      "harvest": {
+        "confirmed_kg": 12.5,
+        "reason": "confirmed",
+        "included": [
+          "R@1"
+        ],
+        "excluded": []
+      },
+      "checks": [
+        "recount_same_plants"
+      ]
+    }
+  },
+  {
+    "name": "time without an offset",
+    "input": {
+      "plot": "tomato-b",
+      "observations": [
+        {
+          "id": "A",
+          "crop": "tomato",
+          "cycle": "c1",
+          "method": "eye",
+          "method_version": "1",
+          "revision": 1,
+          "at": "2027-02-01T09:00:00+09:00",
+          "plant_set": "b-1",
+          "plants": 8,
+          "fruit_count": 90
+        },
+        {
+          "id": "B",
+          "crop": "tomato",
+          "cycle": "c1",
+          "method": "eye",
+          "method_version": "1",
+          "revision": 1,
+          "at": "2027-02-08T09:00:00",
+          "plant_set": "b-1",
+          "plants": 8,
+          "fruit_count": 75
+        }
+      ],
+      "harvest_reports": [
+        {
+          "id": "R",
+          "revision": 1,
+          "status": "confirmed",
+          "kg": 12.5
+        }
+      ]
+    },
+    "expected": {
+      "rules": "0.3.0",
+      "mode": "strict",
+      "plot": "tomato-b",
+      "fruit": {
+        "change": null,
+        "reason": "invalid_observation",
+        "evidence": [
+          "B@1"
+        ]
+      },
+      "harvest": {
+        "confirmed_kg": 12.5,
+        "reason": "confirmed",
+        "included": [
+          "R@1"
+        ],
+        "excluded": []
+      },
+      "checks": [
+        "review_observations"
+      ]
+    }
+  },
+  {
+    "name": "negative count",
+    "input": {
+      "plot": "tomato-b",
+      "observations": [
+        {
+          "id": "A",
+          "crop": "tomato",
+          "cycle": "c1",
+          "method": "eye",
+          "method_version": "1",
+          "revision": 1,
+          "at": "2027-02-01T09:00:00+09:00",
+          "plant_set": "b-1",
+          "plants": 8,
+          "fruit_count": 90
+        },
+        {
+          "id": "B",
+          "crop": "tomato",
+          "cycle": "c1",
+          "method": "eye",
+          "method_version": "1",
+          "revision": 1,
+          "at": "2027-02-08T09:00:00+09:00",
+          "plant_set": "b-1",
+          "plants": 8,
+          "fruit_count": -1
+        }
+      ],
+      "harvest_reports": [
+        {
+          "id": "R",
+          "revision": 1,
+          "status": "confirmed",
+          "kg": 12.5
+        }
+      ]
+    },
+    "expected": {
+      "rules": "0.3.0",
+      "mode": "strict",
+      "plot": "tomato-b",
+      "fruit": {
+        "change": null,
+        "reason": "invalid_observation",
+        "evidence": [
+          "B@1"
+        ]
+      },
+      "harvest": {
+        "confirmed_kg": 12.5,
+        "reason": "confirmed",
+        "included": [
+          "R@1"
+        ],
+        "excluded": []
+      },
+      "checks": [
+        "review_observations"
+      ]
+    }
+  },
+  {
+    "name": "no harvest report",
+    "input": {
+      "plot": "tomato-b",
+      "observations": [
+        {
+          "id": "A",
+          "crop": "tomato",
+          "cycle": "c1",
+          "method": "eye",
+          "method_version": "1",
+          "revision": 1,
+          "at": "2027-02-01T09:00:00+09:00",
+          "plant_set": "b-1",
+          "plants": 8,
+          "fruit_count": 90
+        },
+        {
+          "id": "B",
+          "crop": "tomato",
+          "cycle": "c1",
+          "method": "eye",
+          "method_version": "1",
+          "revision": 1,
+          "at": "2027-02-08T09:00:00+09:00",
+          "plant_set": "b-1",
+          "plants": 8,
+          "fruit_count": 75
+        }
+      ],
+      "harvest_reports": []
+    },
+    "expected": {
+      "rules": "0.3.0",
+      "mode": "strict",
+      "plot": "tomato-b",
+      "fruit": {
+        "notes": [
+          "time_only"
+        ],
+        "change": -15,
+        "reason": "comparable",
+        "evidence": [
+          "A@1",
+          "B@1"
+        ]
+      },
+      "harvest": {
+        "confirmed_kg": null,
+        "reason": "not_received",
+        "included": [],
+        "excluded": []
+      },
+      "checks": [
+        "request_harvest_report"
+      ]
+    }
+  },
+  {
+    "name": "confirmed zero",
+    "input": {
+      "plot": "tomato-b",
+      "observations": [
+        {
+          "id": "A",
+          "crop": "tomato",
+          "cycle": "c1",
+          "method": "eye",
+          "method_version": "1",
+          "revision": 1,
+          "at": "2027-02-01T09:00:00+09:00",
+          "plant_set": "b-1",
+          "plants": 8,
+          "fruit_count": 90
+        },
+        {
+          "id": "B",
+          "crop": "tomato",
+          "cycle": "c1",
+          "method": "eye",
+          "method_version": "1",
+          "revision": 1,
+          "at": "2027-02-08T09:00:00+09:00",
+          "plant_set": "b-1",
+          "plants": 8,
+          "fruit_count": 75
+        }
+      ],
+      "harvest_reports": [
+        {
+          "id": "R",
+          "revision": 1,
+          "status": "confirmed",
+          "kg": 0
+        }
+      ]
+    },
+    "expected": {
+      "rules": "0.3.0",
+      "mode": "strict",
+      "plot": "tomato-b",
+      "fruit": {
+        "notes": [
+          "time_only"
+        ],
+        "change": -15,
+        "reason": "comparable",
+        "evidence": [
+          "A@1",
+          "B@1"
+        ]
+      },
+      "harvest": {
+        "confirmed_kg": 0,
+        "reason": "confirmed_zero",
+        "included": [
+          "R@1"
+        ],
+        "excluded": []
+      },
+      "checks": []
+    }
+  },
+  {
+    "name": "one confirmed, one draft",
+    "input": {
+      "plot": "tomato-b",
+      "observations": [
+        {
+          "id": "A",
+          "crop": "tomato",
+          "cycle": "c1",
+          "method": "eye",
+          "method_version": "1",
+          "revision": 1,
+          "at": "2027-02-01T09:00:00+09:00",
+          "plant_set": "b-1",
+          "plants": 8,
+          "fruit_count": 90
+        },
+        {
+          "id": "B",
+          "crop": "tomato",
+          "cycle": "c1",
+          "method": "eye",
+          "method_version": "1",
+          "revision": 1,
+          "at": "2027-02-08T09:00:00+09:00",
+          "plant_set": "b-1",
+          "plants": 8,
+          "fruit_count": 75
+        }
+      ],
+      "harvest_reports": [
+        {
+          "id": "R",
+          "revision": 1,
+          "status": "confirmed",
+          "kg": 12.5
+        },
+        {
+          "id": "S",
+          "revision": 1,
+          "status": "draft",
+          "kg": 40
+        }
+      ]
+    },
+    "expected": {
+      "rules": "0.3.0",
+      "mode": "strict",
+      "plot": "tomato-b",
+      "fruit": {
+        "notes": [
+          "time_only"
+        ],
+        "change": -15,
+        "reason": "comparable",
+        "evidence": [
+          "A@1",
+          "B@1"
+        ]
+      },
+      "harvest": {
+        "confirmed_kg": 12.5,
+        "reason": "draft_excluded",
+        "included": [
+          "R@1"
+        ],
+        "excluded": [
+          "S@1"
+        ]
+      },
+      "checks": [
+        "confirm_harvest_report"
+      ]
+    }
+  },
+  {
+    "name": "resent and corrected harvest",
+    "input": {
+      "plot": "tomato-b",
+      "observations": [
+        {
+          "id": "A",
+          "crop": "tomato",
+          "cycle": "c1",
+          "method": "eye",
+          "method_version": "1",
+          "revision": 1,
+          "at": "2027-02-01T09:00:00+09:00",
+          "plant_set": "b-1",
+          "plants": 8,
+          "fruit_count": 90
+        },
+        {
+          "id": "B",
+          "crop": "tomato",
+          "cycle": "c1",
+          "method": "eye",
+          "method_version": "1",
+          "revision": 1,
+          "at": "2027-02-08T09:00:00+09:00",
+          "plant_set": "b-1",
+          "plants": 8,
+          "fruit_count": 75
+        }
+      ],
+      "harvest_reports": [
+        {
+          "id": "R",
+          "revision": 1,
+          "status": "confirmed",
+          "kg": 12.5
+        },
+        {
+          "id": "R",
+          "revision": 1,
+          "status": "confirmed",
+          "kg": 12.5
+        },
+        {
+          "id": "R",
+          "revision": 2,
+          "status": "confirmed",
+          "kg": 11.2
+        },
+        {
+          "id": "S",
+          "revision": 1,
+          "status": "confirmed",
+          "kg": 0.1
+        }
+      ]
+    },
+    "expected": {
+      "rules": "0.3.0",
+      "mode": "strict",
+      "plot": "tomato-b",
+      "fruit": {
+        "notes": [
+          "time_only"
+        ],
+        "change": -15,
+        "reason": "comparable",
+        "evidence": [
+          "A@1",
+          "B@1"
+        ]
+      },
+      "harvest": {
+        "confirmed_kg": 11.3,
+        "reason": "corrected",
+        "included": [
+          "R@2",
+          "S@1"
+        ],
+        "excluded": [
+          "R@1"
+        ]
+      },
+      "checks": []
+    }
+  },
+  {
+    "name": "conflicting harvest revision",
+    "input": {
+      "plot": "tomato-b",
+      "observations": [
+        {
+          "id": "A",
+          "crop": "tomato",
+          "cycle": "c1",
+          "method": "eye",
+          "method_version": "1",
+          "revision": 1,
+          "at": "2027-02-01T09:00:00+09:00",
+          "plant_set": "b-1",
+          "plants": 8,
+          "fruit_count": 90
+        },
+        {
+          "id": "B",
+          "crop": "tomato",
+          "cycle": "c1",
+          "method": "eye",
+          "method_version": "1",
+          "revision": 1,
+          "at": "2027-02-08T09:00:00+09:00",
+          "plant_set": "b-1",
+          "plants": 8,
+          "fruit_count": 75
+        }
+      ],
+      "harvest_reports": [
+        {
+          "id": "R",
+          "revision": 1,
+          "status": "confirmed",
+          "kg": 12.5
+        },
+        {
+          "id": "R",
+          "revision": 1,
+          "status": "confirmed",
+          "kg": 13
+        }
+      ]
+    },
+    "expected": {
+      "rules": "0.3.0",
+      "mode": "strict",
+      "plot": "tomato-b",
+      "fruit": {
+        "notes": [
+          "time_only"
+        ],
+        "change": -15,
+        "reason": "comparable",
+        "evidence": [
+          "A@1",
+          "B@1"
+        ]
+      },
+      "harvest": {
+        "confirmed_kg": null,
+        "reason": "revision_conflict",
+        "included": [],
+        "excluded": [
+          "R@1"
+        ]
+      },
+      "checks": [
+        "review_harvest_reports"
+      ]
+    }
+  },
+  {
+    "name": "unknown harvest status",
+    "input": {
+      "plot": "tomato-b",
+      "observations": [
+        {
+          "id": "A",
+          "crop": "tomato",
+          "cycle": "c1",
+          "method": "eye",
+          "method_version": "1",
+          "revision": 1,
+          "at": "2027-02-01T09:00:00+09:00",
+          "plant_set": "b-1",
+          "plants": 8,
+          "fruit_count": 90
+        },
+        {
+          "id": "B",
+          "crop": "tomato",
+          "cycle": "c1",
+          "method": "eye",
+          "method_version": "1",
+          "revision": 1,
+          "at": "2027-02-08T09:00:00+09:00",
+          "plant_set": "b-1",
+          "plants": 8,
+          "fruit_count": 75
+        }
+      ],
+      "harvest_reports": [
+        {
+          "id": "R",
+          "revision": 1,
+          "status": "sent",
+          "kg": 9
+        }
+      ]
+    },
+    "expected": {
+      "rules": "0.3.0",
+      "mode": "strict",
+      "plot": "tomato-b",
+      "fruit": {
+        "notes": [
+          "time_only"
+        ],
+        "change": -15,
+        "reason": "comparable",
+        "evidence": [
+          "A@1",
+          "B@1"
+        ]
+      },
+      "harvest": {
+        "confirmed_kg": null,
+        "reason": "invalid_report",
+        "included": [],
+        "excluded": [
+          "R@1"
+        ]
+      },
+      "checks": [
+        "review_harvest_reports"
+      ]
+    }
+  },
+  {
+    "name": "two candidates at previous instant",
+    "input": {
+      "plot": "tomato-b",
+      "observations": [
+        {
+          "id": "A",
+          "crop": "tomato",
+          "cycle": "c1",
+          "method": "eye",
+          "method_version": "1",
+          "revision": 1,
+          "at": "2027-02-01T09:00:00+09:00",
+          "plant_set": "b-1",
+          "plants": 8,
+          "fruit_count": 90
+        },
+        {
+          "id": "C",
+          "crop": "tomato",
+          "cycle": "c1",
+          "method": "eye",
+          "method_version": "1",
+          "revision": 1,
+          "at": "2027-02-01T09:00:00+09:00",
+          "plant_set": "b-1",
+          "plants": 8,
+          "fruit_count": 60
+        },
+        {
+          "id": "B",
+          "crop": "tomato",
+          "cycle": "c1",
+          "method": "eye",
+          "method_version": "1",
+          "revision": 1,
+          "at": "2027-02-08T09:00:00+09:00",
+          "plant_set": "b-1",
+          "plants": 8,
+          "fruit_count": 75
+        }
+      ],
+      "harvest_reports": [
+        {
+          "id": "R",
+          "revision": 1,
+          "status": "confirmed",
+          "kg": 12.5
+        }
+      ]
+    },
+    "expected": {
+      "rules": "0.3.0",
+      "mode": "strict",
+      "plot": "tomato-b",
+      "fruit": {
+        "change": null,
+        "reason": "ambiguous_observation",
+        "evidence": [
+          "A@1",
+          "C@1",
+          "B@1"
+        ]
+      },
+      "harvest": {
+        "confirmed_kg": 12.5,
+        "reason": "confirmed",
+        "included": [
+          "R@1"
+        ],
+        "excluded": []
+      },
+      "checks": [
+        "verify_observation"
+      ]
+    }
+  },
+  {
+    "name": "same instant in UTC",
+    "input": {
+      "plot": "tomato-b",
+      "observations": [
+        {
+          "id": "B",
+          "crop": "tomato",
+          "cycle": "c1",
+          "method": "eye",
+          "method_version": "1",
+          "revision": 1,
+          "at": "2027-02-08T09:00:00+09:00",
+          "plant_set": "b-1",
+          "plants": 8,
+          "fruit_count": 75
+        },
+        {
+          "id": "C",
+          "crop": "tomato",
+          "cycle": "c1",
+          "method": "eye",
+          "method_version": "1",
+          "revision": 1,
+          "at": "2027-02-01T00:00:00.000Z",
+          "plant_set": "b-1",
+          "plants": 8,
+          "fruit_count": 90
+        },
+        {
+          "id": "A",
+          "crop": "tomato",
+          "cycle": "c1",
+          "method": "eye",
+          "method_version": "1",
+          "revision": 1,
+          "at": "2027-02-01T09:00:00+09:00",
+          "plant_set": "b-1",
+          "plants": 8,
+          "fruit_count": 90
+        }
+      ],
+      "harvest_reports": [
+        {
+          "id": "R",
+          "revision": 1,
+          "status": "confirmed",
+          "kg": 12.5
+        }
+      ]
+    },
+    "expected": {
+      "rules": "0.3.0",
+      "mode": "strict",
+      "plot": "tomato-b",
+      "fruit": {
+        "change": null,
+        "reason": "ambiguous_observation",
+        "evidence": [
+          "A@1",
+          "C@1",
+          "B@1"
+        ]
+      },
+      "harvest": {
+        "confirmed_kg": 12.5,
+        "reason": "confirmed",
+        "included": [
+          "R@1"
+        ],
+        "excluded": []
+      },
+      "checks": [
+        "verify_observation"
+      ]
+    }
+  },
+  {
+    "name": "two candidates at last instant",
+    "input": {
+      "plot": "tomato-b",
+      "observations": [
+        {
+          "id": "B",
+          "crop": "tomato",
+          "cycle": "c1",
+          "method": "eye",
+          "method_version": "1",
+          "revision": 1,
+          "at": "2027-02-08T09:00:00+09:00",
+          "plant_set": "b-1",
+          "plants": 8,
+          "fruit_count": 75
+        },
+        {
+          "id": "A",
+          "crop": "tomato",
+          "cycle": "c1",
+          "method": "eye",
+          "method_version": "1",
+          "revision": 1,
+          "at": "2027-02-01T09:00:00+09:00",
+          "plant_set": "b-1",
+          "plants": 8,
+          "fruit_count": 90
+        },
+        {
+          "id": "C",
+          "crop": "tomato",
+          "cycle": "c1",
+          "method": "eye",
+          "method_version": "1",
+          "revision": 1,
+          "at": "2027-02-08T09:00:00+09:00",
+          "plant_set": "b-1",
+          "plants": 8,
+          "fruit_count": 75
+        }
+      ],
+      "harvest_reports": [
+        {
+          "id": "R",
+          "revision": 1,
+          "status": "confirmed",
+          "kg": 12.5
+        }
+      ]
+    },
+    "expected": {
+      "rules": "0.3.0",
+      "mode": "strict",
+      "plot": "tomato-b",
+      "fruit": {
+        "change": null,
+        "reason": "ambiguous_observation",
+        "evidence": [
+          "A@1",
+          "B@1",
+          "C@1"
+        ]
+      },
+      "harvest": {
+        "confirmed_kg": 12.5,
+        "reason": "confirmed",
+        "included": [
+          "R@1"
+        ],
+        "excluded": []
+      },
+      "checks": [
+        "verify_observation"
+      ]
+    }
+  },
+  {
+    "name": "ambiguous only instant",
+    "input": {
+      "plot": "tomato-b",
+      "observations": [
+        {
+          "id": "C",
+          "crop": "tomato",
+          "cycle": "c1",
+          "method": "eye",
+          "method_version": "1",
+          "revision": 1,
+          "at": "2027-02-01T09:00:00+09:00",
+          "plant_set": "b-1",
+          "plants": 8,
+          "fruit_count": 80
+        },
+        {
+          "id": "A",
+          "crop": "tomato",
+          "cycle": "c1",
+          "method": "eye",
+          "method_version": "1",
+          "revision": 1,
+          "at": "2027-02-01T09:00:00+09:00",
+          "plant_set": "b-1",
+          "plants": 8,
+          "fruit_count": 90
+        }
+      ],
+      "harvest_reports": [
+        {
+          "id": "R",
+          "revision": 1,
+          "status": "confirmed",
+          "kg": 12.5
+        }
+      ]
+    },
+    "expected": {
+      "rules": "0.3.0",
+      "mode": "strict",
+      "plot": "tomato-b",
+      "fruit": {
+        "change": null,
+        "reason": "ambiguous_observation",
+        "evidence": [
+          "A@1",
+          "C@1"
+        ]
+      },
+      "harvest": {
+        "confirmed_kg": 12.5,
+        "reason": "confirmed",
+        "included": [
+          "R@1"
+        ],
+        "excluded": []
+      },
+      "checks": [
+        "verify_observation"
+      ]
+    }
+  },
+  {
+    "name": "earlier tie outside pair",
+    "input": {
+      "plot": "tomato-b",
+      "observations": [
+        {
+          "id": "A",
+          "crop": "tomato",
+          "cycle": "c1",
+          "method": "eye",
+          "method_version": "1",
+          "revision": 1,
+          "at": "2027-02-01T09:00:00+09:00",
+          "plant_set": "b-1",
+          "plants": 8,
+          "fruit_count": 90
+        },
+        {
+          "id": "B",
+          "crop": "tomato",
+          "cycle": "c1",
+          "method": "eye",
+          "method_version": "1",
+          "revision": 1,
+          "at": "2027-02-08T09:00:00+09:00",
+          "plant_set": "b-1",
+          "plants": 8,
+          "fruit_count": 75
+        },
+        {
+          "id": "C",
+          "crop": "tomato",
+          "cycle": "c1",
+          "method": "eye",
+          "method_version": "1",
+          "revision": 1,
+          "at": "2027-01-01T00:00:00Z",
+          "plant_set": "b-1",
+          "plants": 8,
+          "fruit_count": 1
+        },
+        {
+          "id": "D",
+          "crop": "tomato",
+          "cycle": "c1",
+          "method": "eye",
+          "method_version": "1",
+          "revision": 1,
+          "at": "2027-01-01T00:00:00Z",
+          "plant_set": "b-1",
+          "plants": 8,
+          "fruit_count": 2
+        }
+      ],
+      "harvest_reports": [
+        {
+          "id": "R",
+          "revision": 1,
+          "status": "confirmed",
+          "kg": 12.5
+        }
+      ]
+    },
+    "expected": {
+      "rules": "0.3.0",
+      "mode": "strict",
+      "plot": "tomato-b",
+      "fruit": {
+        "notes": [
+          "time_only"
+        ],
+        "change": -15,
+        "reason": "comparable",
+        "evidence": [
+          "A@1",
+          "B@1"
+        ]
+      },
+      "harvest": {
+        "confirmed_kg": 12.5,
+        "reason": "confirmed",
+        "included": [
+          "R@1"
+        ],
+        "excluded": []
+      },
+      "checks": []
+    }
+  },
+  {
+    "name": "same instant resent",
+    "input": {
+      "plot": "tomato-b",
+      "observations": [
+        {
+          "id": "A",
+          "crop": "tomato",
+          "cycle": "c1",
+          "method": "eye",
+          "method_version": "1",
+          "revision": 1,
+          "at": "2027-02-01T09:00:00+09:00",
+          "plant_set": "b-1",
+          "plants": 8,
+          "fruit_count": 90
+        },
+        {
+          "id": "A",
+          "crop": "tomato",
+          "cycle": "c1",
+          "method": "eye",
+          "method_version": "1",
+          "revision": 1,
+          "at": "2027-02-01T00:00:00.000Z",
+          "plant_set": "b-1",
+          "plants": 8,
+          "fruit_count": 90
+        },
+        {
+          "id": "B",
+          "crop": "tomato",
+          "cycle": "c1",
+          "method": "eye",
+          "method_version": "1",
+          "revision": 1,
+          "at": "2027-02-08T09:00:00+09:00",
+          "plant_set": "b-1",
+          "plants": 8,
+          "fruit_count": 75
+        }
+      ],
+      "harvest_reports": [
+        {
+          "id": "R",
+          "revision": 1,
+          "status": "confirmed",
+          "kg": 12.5
+        }
+      ]
+    },
+    "expected": {
+      "rules": "0.3.0",
+      "mode": "strict",
+      "plot": "tomato-b",
+      "fruit": {
+        "notes": [
+          "time_only"
+        ],
+        "change": -15,
+        "reason": "comparable",
+        "evidence": [
+          "A@1",
+          "B@1"
+        ]
+      },
+      "harvest": {
+        "confirmed_kg": 12.5,
+        "reason": "confirmed",
+        "included": [
+          "R@1"
+        ],
+        "excluded": []
+      },
+      "checks": []
+    }
+  },
+  {
+    "name": "one millisecond apart",
+    "input": {
+      "plot": "tomato-b",
+      "observations": [
+        {
+          "id": "A",
+          "crop": "tomato",
+          "cycle": "c1",
+          "method": "eye",
+          "method_version": "1",
+          "revision": 1,
+          "at": "2027-02-01T09:00:00+09:00",
+          "plant_set": "b-1",
+          "plants": 8,
+          "fruit_count": 90
+        },
+        {
+          "id": "B",
+          "crop": "tomato",
+          "cycle": "c1",
+          "method": "eye",
+          "method_version": "1",
+          "revision": 1,
+          "at": "2027-02-01T00:00:00.001Z",
+          "plant_set": "b-1",
+          "plants": 8,
+          "fruit_count": 75
+        }
+      ],
+      "harvest_reports": [
+        {
+          "id": "R",
+          "revision": 1,
+          "status": "confirmed",
+          "kg": 12.5
+        }
+      ]
+    },
+    "expected": {
+      "rules": "0.3.0",
+      "mode": "strict",
+      "plot": "tomato-b",
+      "fruit": {
+        "notes": [
+          "time_only"
+        ],
+        "change": -15,
+        "reason": "comparable",
+        "evidence": [
+          "A@1",
+          "B@1"
+        ]
+      },
+      "harvest": {
+        "confirmed_kg": 12.5,
+        "reason": "confirmed",
+        "included": [
+          "R@1"
+        ],
+        "excluded": []
+      },
+      "checks": []
+    }
+  },
+  {
+    "name": "too many fractional digits",
+    "input": {
+      "plot": "tomato-b",
+      "observations": [
+        {
+          "id": "A",
+          "crop": "tomato",
+          "cycle": "c1",
+          "method": "eye",
+          "method_version": "1",
+          "revision": 1,
+          "at": "2027-02-01T09:00:00+09:00",
+          "plant_set": "b-1",
+          "plants": 8,
+          "fruit_count": 90
+        },
+        {
+          "id": "B",
+          "crop": "tomato",
+          "cycle": "c1",
+          "method": "eye",
+          "method_version": "1",
+          "revision": 1,
+          "at": "2027-02-01T00:00:00.0011001Z",
+          "plant_set": "b-1",
+          "plants": 8,
+          "fruit_count": 75
+        }
+      ],
+      "harvest_reports": [
+        {
+          "id": "R",
+          "revision": 1,
+          "status": "confirmed",
+          "kg": 12.5
+        }
+      ]
+    },
+    "expected": {
+      "rules": "0.3.0",
+      "mode": "strict",
+      "plot": "tomato-b",
+      "fruit": {
+        "change": null,
+        "reason": "invalid_observation",
+        "evidence": [
+          "B@1"
+        ]
+      },
+      "harvest": {
+        "confirmed_kg": 12.5,
+        "reason": "confirmed",
+        "included": [
+          "R@1"
+        ],
+        "excluded": []
+      },
+      "checks": [
+        "review_observations"
+      ]
+    }
+  },
+  {
+    "name": "blank plant set",
+    "input": {
+      "plot": "tomato-b",
+      "observations": [
+        {
+          "id": "A",
+          "crop": "tomato",
+          "cycle": "c1",
+          "method": "eye",
+          "method_version": "1",
+          "revision": 1,
+          "at": "2027-02-01T09:00:00+09:00",
+          "plant_set": "b-1",
+          "plants": 8,
+          "fruit_count": 90
+        },
+        {
+          "id": "B",
+          "crop": "tomato",
+          "cycle": "c1",
+          "method": "eye",
+          "method_version": "1",
+          "revision": 1,
+          "at": "2027-02-08T09:00:00+09:00",
+          "plant_set": " ",
+          "plants": 8,
+          "fruit_count": 75
+        }
+      ],
+      "harvest_reports": [
+        {
+          "id": "R",
+          "revision": 1,
+          "status": "confirmed",
+          "kg": 12.5
+        }
+      ]
+    },
+    "expected": {
+      "rules": "0.3.0",
+      "mode": "strict",
+      "plot": "tomato-b",
+      "fruit": {
+        "change": null,
+        "reason": "invalid_observation",
+        "evidence": [
+          "B@1"
+        ]
+      },
+      "harvest": {
+        "confirmed_kg": 12.5,
+        "reason": "confirmed",
+        "included": [
+          "R@1"
+        ],
+        "excluded": []
+      },
+      "checks": [
+        "review_observations"
+      ]
+    }
+  },
+  {
+    "name": "changed method version",
+    "input": {
+      "plot": "tomato-b",
+      "observations": [
+        {
+          "id": "A",
+          "crop": "tomato",
+          "cycle": "c1",
+          "method": "eye",
+          "method_version": "1",
+          "revision": 1,
+          "at": "2027-02-01T09:00:00+09:00",
+          "plant_set": "b-1",
+          "plants": 8,
+          "fruit_count": 90
+        },
+        {
+          "id": "B",
+          "crop": "tomato",
+          "cycle": "c1",
+          "method": "eye",
+          "method_version": "2",
+          "revision": 1,
+          "at": "2027-02-08T09:00:00+09:00",
+          "plant_set": "b-1",
+          "plants": 8,
+          "fruit_count": 75
+        }
+      ],
+      "harvest_reports": [
+        {
+          "id": "R",
+          "revision": 1,
+          "status": "confirmed",
+          "kg": 12.5
+        }
+      ]
+    },
+    "expected": {
+      "rules": "0.3.0",
+      "mode": "strict",
+      "plot": "tomato-b",
+      "fruit": {
+        "change": null,
+        "reason": "method_changed",
+        "evidence": [
+          "A@1",
+          "B@1"
+        ]
+      },
+      "harvest": {
+        "confirmed_kg": 12.5,
+        "reason": "confirmed",
+        "included": [
+          "R@1"
+        ],
+        "excluded": []
+      },
+      "checks": [
+        "verify_method"
+      ]
+    }
+  },
+  {
+    "name": "changed cycle",
+    "input": {
+      "plot": "tomato-b",
+      "observations": [
+        {
+          "id": "A",
+          "crop": "tomato",
+          "cycle": "first",
+          "method": "eye",
+          "method_version": "1",
+          "revision": 1,
+          "at": "2027-02-01T09:00:00+09:00",
+          "plant_set": "b-1",
+          "plants": 8,
+          "fruit_count": 90
+        },
+        {
+          "id": "B",
+          "crop": "tomato",
+          "cycle": "second",
+          "method": "eye",
+          "method_version": "1",
+          "revision": 1,
+          "at": "2027-02-08T09:00:00+09:00",
+          "plant_set": "b-1",
+          "plants": 8,
+          "fruit_count": 75
+        }
+      ],
+      "harvest_reports": [
+        {
+          "id": "R",
+          "revision": 1,
+          "status": "confirmed",
+          "kg": 12.5
+        }
+      ]
+    },
+    "expected": {
+      "rules": "0.3.0",
+      "mode": "strict",
+      "plot": "tomato-b",
+      "fruit": {
+        "change": null,
+        "reason": "cycle_changed",
+        "evidence": [
+          "A@1",
+          "B@1"
+        ]
+      },
+      "harvest": {
+        "confirmed_kg": 12.5,
+        "reason": "confirmed",
+        "included": [
+          "R@1"
+        ],
+        "excluded": []
+      },
+      "checks": [
+        "verify_cycle"
+      ]
+    }
+  },
+  {
+    "name": "missing condition",
+    "input": {
+      "plot": "tomato-b",
+      "observations": [
+        {
+          "id": "A",
+          "crop": "tomato",
+          "cycle": "c1",
+          "method": "eye",
+          "revision": 1,
+          "at": "2027-02-01T09:00:00+09:00",
+          "plant_set": "b-1",
+          "plants": 8,
+          "fruit_count": 90
+        },
+        {
+          "id": "B",
+          "crop": "tomato",
+          "cycle": "c1",
+          "method": "eye",
+          "method_version": "1",
+          "revision": 1,
+          "at": "2027-02-08T09:00:00+09:00",
+          "plant_set": "b-1",
+          "plants": 8,
+          "fruit_count": 75
+        }
+      ],
+      "harvest_reports": [
+        {
+          "id": "R",
+          "revision": 1,
+          "status": "confirmed",
+          "kg": 12.5
+        }
+      ]
+    },
+    "expected": {
+      "rules": "0.3.0",
+      "mode": "strict",
+      "plot": "tomato-b",
+      "fruit": {
+        "change": null,
+        "reason": "conditions_missing",
+        "evidence": [
+          "A@1",
+          "B@1"
+        ]
+      },
+      "harvest": {
+        "confirmed_kg": 12.5,
+        "reason": "confirmed",
+        "included": [
+          "R@1"
+        ],
+        "excluded": []
+      },
+      "checks": [
+        "verify_conditions"
+      ]
+    }
+  },
+  {
+    "name": "rounded decimal grams",
+    "input": {
+      "plot": "tomato-b",
+      "observations": [
+        {
+          "id": "A",
+          "crop": "tomato",
+          "cycle": "c1",
+          "method": "eye",
+          "method_version": "1",
+          "revision": 1,
+          "at": "2027-02-01T09:00:00+09:00",
+          "plant_set": "b-1",
+          "plants": 8,
+          "fruit_count": 90
+        },
+        {
+          "id": "B",
+          "crop": "tomato",
+          "cycle": "c1",
+          "method": "eye",
+          "method_version": "1",
+          "revision": 1,
+          "at": "2027-02-08T09:00:00+09:00",
+          "plant_set": "b-1",
+          "plants": 8,
+          "fruit_count": 75
+        }
+      ],
+      "harvest_reports": [
+        {
+          "id": "H",
+          "revision": 1,
+          "status": "confirmed",
+          "kg": 0.5005
+        }
+      ]
+    },
+    "expected": {
+      "rules": "0.3.0",
+      "mode": "strict",
+      "plot": "tomato-b",
+      "fruit": {
+        "notes": [
+          "time_only"
+        ],
+        "change": -15,
+        "reason": "comparable",
+        "evidence": [
+          "A@1",
+          "B@1"
+        ]
+      },
+      "harvest": {
+        "confirmed_kg": 0.501,
+        "reason": "confirmed",
+        "included": [
+          "H@1"
+        ],
+        "excluded": []
+      },
+      "checks": []
+    }
+  },
+  {
+    "name": "stable harvest refs",
+    "input": {
+      "plot": "tomato-b",
+      "observations": [
+        {
+          "id": "A",
+          "crop": "tomato",
+          "cycle": "c1",
+          "method": "eye",
+          "method_version": "1",
+          "revision": 1,
+          "at": "2027-02-01T09:00:00+09:00",
+          "plant_set": "b-1",
+          "plants": 8,
+          "fruit_count": 90
+        },
+        {
+          "id": "B",
+          "crop": "tomato",
+          "cycle": "c1",
+          "method": "eye",
+          "method_version": "1",
+          "revision": 1,
+          "at": "2027-02-08T09:00:00+09:00",
+          "plant_set": "b-1",
+          "plants": 8,
+          "fruit_count": 75
+        }
+      ],
+      "harvest_reports": [
+        {
+          "id": "Z",
+          "revision": 1,
+          "status": "confirmed",
+          "kg": 1
+        },
+        {
+          "id": "R",
+          "revision": 1,
+          "status": "confirmed",
+          "kg": 12.5
+        }
+      ]
+    },
+    "expected": {
+      "rules": "0.3.0",
+      "mode": "strict",
+      "plot": "tomato-b",
+      "fruit": {
+        "notes": [
+          "time_only"
+        ],
+        "change": -15,
+        "reason": "comparable",
+        "evidence": [
+          "A@1",
+          "B@1"
+        ]
+      },
+      "harvest": {
+        "confirmed_kg": 13.5,
+        "reason": "confirmed",
+        "included": [
+          "R@1",
+          "Z@1"
+        ],
+        "excluded": []
+      },
+      "checks": []
+    }
+  },
+  {
+    "name": "correction with pending draft",
+    "input": {
+      "plot": "tomato-b",
+      "observations": [
+        {
+          "id": "A",
+          "crop": "tomato",
+          "cycle": "c1",
+          "method": "eye",
+          "method_version": "1",
+          "revision": 1,
+          "at": "2027-02-01T09:00:00+09:00",
+          "plant_set": "b-1",
+          "plants": 8,
+          "fruit_count": 90
+        },
+        {
+          "id": "B",
+          "crop": "tomato",
+          "cycle": "c1",
+          "method": "eye",
+          "method_version": "1",
+          "revision": 1,
+          "at": "2027-02-08T09:00:00+09:00",
+          "plant_set": "b-1",
+          "plants": 8,
+          "fruit_count": 75
+        }
+      ],
+      "harvest_reports": [
+        {
+          "id": "H",
+          "revision": 1,
+          "status": "confirmed",
+          "kg": 30
+        },
+        {
+          "id": "H",
+          "revision": 2,
+          "status": "confirmed",
+          "kg": 28
+        },
+        {
+          "id": "K",
+          "revision": 1,
+          "status": "draft",
+          "kg": 5
+        }
+      ]
+    },
+    "expected": {
+      "rules": "0.3.0",
+      "mode": "strict",
+      "plot": "tomato-b",
+      "fruit": {
+        "notes": [
+          "time_only"
+        ],
+        "change": -15,
+        "reason": "comparable",
+        "evidence": [
+          "A@1",
+          "B@1"
+        ]
+      },
+      "harvest": {
+        "confirmed_kg": 28,
+        "reason": "draft_excluded",
+        "included": [
+          "H@2"
+        ],
+        "excluded": [
+          "H@1",
+          "K@1"
+        ],
+        "notes": [
+          "corrected"
+        ]
+      },
+      "checks": [
+        "confirm_harvest_report"
+      ]
+    }
+  },
+  {
+    "name": "draft does not erase confirmation",
+    "input": {
+      "plot": "tomato-b",
+      "observations": [
+        {
+          "id": "A",
+          "crop": "tomato",
+          "cycle": "c1",
+          "method": "eye",
+          "method_version": "1",
+          "revision": 1,
+          "at": "2027-02-01T09:00:00+09:00",
+          "plant_set": "b-1",
+          "plants": 8,
+          "fruit_count": 90
+        },
+        {
+          "id": "B",
+          "crop": "tomato",
+          "cycle": "c1",
+          "method": "eye",
+          "method_version": "1",
+          "revision": 1,
+          "at": "2027-02-08T09:00:00+09:00",
+          "plant_set": "b-1",
+          "plants": 8,
+          "fruit_count": 75
+        }
+      ],
+      "harvest_reports": [
+        {
+          "id": "R",
+          "revision": 1,
+          "status": "confirmed",
+          "kg": 12.5
+        },
+        {
+          "id": "R",
+          "revision": 2,
+          "status": "draft",
+          "kg": 0
+        }
+      ]
+    },
+    "expected": {
+      "rules": "0.3.0",
+      "mode": "strict",
+      "plot": "tomato-b",
+      "fruit": {
+        "notes": [
+          "time_only"
+        ],
+        "change": -15,
+        "reason": "comparable",
+        "evidence": [
+          "A@1",
+          "B@1"
+        ]
+      },
+      "harvest": {
+        "confirmed_kg": 12.5,
+        "reason": "draft_excluded",
+        "included": [
+          "R@1"
+        ],
+        "excluded": [
+          "R@2"
+        ]
+      },
+      "checks": [
+        "confirm_harvest_report"
+      ]
+    }
+  },
+  {
+    "name": "changed crop",
+    "input": {
+      "plot": "tomato-b",
+      "observations": [
+        {
+          "id": "A",
+          "crop": "tomato",
+          "cycle": "c1",
+          "method": "eye",
+          "method_version": "1",
+          "revision": 1,
+          "at": "2027-02-01T09:00:00+09:00",
+          "plant_set": "b-1",
+          "plants": 8,
+          "fruit_count": 90
+        },
+        {
+          "id": "B",
+          "crop": "pepper",
+          "cycle": "c1",
+          "method": "eye",
+          "method_version": "1",
+          "revision": 1,
+          "at": "2027-02-08T09:00:00+09:00",
+          "plant_set": "b-1",
+          "plants": 8,
+          "fruit_count": 75
+        }
+      ],
+      "harvest_reports": [
+        {
+          "id": "R",
+          "revision": 1,
+          "status": "confirmed",
+          "kg": 12.5
+        }
+      ]
+    },
+    "expected": {
+      "rules": "0.3.0",
+      "mode": "strict",
+      "plot": "tomato-b",
+      "fruit": {
+        "change": null,
+        "reason": "crop_changed",
+        "evidence": [
+          "A@1",
+          "B@1"
+        ]
+      },
+      "harvest": {
+        "confirmed_kg": 12.5,
+        "reason": "confirmed",
+        "included": [
+          "R@1"
+        ],
+        "excluded": []
+      },
+      "checks": [
+        "verify_crop"
+      ]
+    }
+  },
+  {
+    "name": "same instant with a different plant set",
+    "input": {
+      "plot": "tomato-b",
+      "observations": [
+        {
+          "id": "B",
+          "crop": "tomato",
+          "cycle": "c1",
+          "method": "eye",
+          "method_version": "1",
+          "revision": 1,
+          "at": "2027-02-08T09:00:00+09:00",
+          "plant_set": "b-1",
+          "plants": 8,
+          "fruit_count": 75
+        },
+        {
+          "id": "A",
+          "crop": "tomato",
+          "cycle": "c1",
+          "method": "eye",
+          "method_version": "1",
+          "revision": 1,
+          "at": "2027-02-01T09:00:00+09:00",
+          "plant_set": "b-1",
+          "plants": 8,
+          "fruit_count": 90
+        },
+        {
+          "id": "C",
+          "crop": "tomato",
+          "cycle": "c1",
+          "method": "eye",
+          "method_version": "1",
+          "revision": 1,
+          "at": "2027-02-01T09:00:00+09:00",
+          "plant_set": "b-2",
+          "plants": 8,
+          "fruit_count": 60
+        }
+      ],
+      "harvest_reports": [
+        {
+          "id": "R",
+          "revision": 1,
+          "status": "confirmed",
+          "kg": 12.5
+        }
+      ]
+    },
+    "expected": {
+      "rules": "0.3.0",
+      "mode": "strict",
+      "plot": "tomato-b",
+      "fruit": {
+        "change": null,
+        "reason": "series_required",
+        "evidence": [
+          "A@1",
+          "B@1",
+          "C@1"
+        ],
+        "available_series": [
+          {
+            "plant_set": "b-1",
+            "crop": "tomato",
+            "cycle": "c1",
+            "method": "eye",
+            "method_version": "1"
+          },
+          {
+            "plant_set": "b-2",
+            "crop": "tomato",
+            "cycle": "c1",
+            "method": "eye",
+            "method_version": "1"
+          }
+        ]
+      },
+      "harvest": {
+        "confirmed_kg": 12.5,
+        "reason": "confirmed",
+        "included": [
+          "R@1"
+        ],
+        "excluded": []
+      },
+      "checks": [
+        "select_series"
+      ]
+    }
+  },
+  {
+    "name": "newer observation replaces both old versions",
+    "input": {
+      "plot": "tomato-b",
+      "observations": [
+        {
+          "id": "A",
+          "crop": "tomato",
+          "cycle": "c1",
+          "method": "eye",
+          "method_version": "1",
+          "revision": 1,
+          "at": "2027-02-01T09:00:00+09:00",
+          "plant_set": "b-1",
+          "plants": 8,
+          "fruit_count": 90
+        },
+        {
+          "id": "A",
+          "crop": "tomato",
+          "cycle": "c1",
+          "method": "eye",
+          "method_version": "1",
+          "revision": 1,
+          "at": "2027-02-01T09:00:00+09:00",
+          "plant_set": "b-1",
+          "plants": 8,
+          "fruit_count": 60
+        },
+        {
+          "id": "A",
+          "crop": "tomato",
+          "cycle": "c1",
+          "method": "eye",
+          "method_version": "1",
+          "revision": 2,
+          "at": "2027-02-01T09:00:00+09:00",
+          "plant_set": "b-1",
+          "plants": 8,
+          "fruit_count": 90
+        },
+        {
+          "id": "B",
+          "crop": "tomato",
+          "cycle": "c1",
+          "method": "eye",
+          "method_version": "1",
+          "revision": 1,
+          "at": "2027-02-08T09:00:00+09:00",
+          "plant_set": "b-1",
+          "plants": 8,
+          "fruit_count": 75
+        }
+      ],
+      "harvest_reports": [
+        {
+          "id": "R",
+          "revision": 1,
+          "status": "confirmed",
+          "kg": 12.5
+        }
+      ]
+    },
+    "expected": {
+      "rules": "0.3.0",
+      "mode": "strict",
+      "plot": "tomato-b",
+      "fruit": {
+        "notes": [
+          "time_only"
+        ],
+        "change": -15,
+        "reason": "comparable",
+        "evidence": [
+          "A@2",
+          "B@1"
+        ],
+        "superseded": [
+          "A@1"
+        ]
+      },
+      "harvest": {
+        "confirmed_kg": 12.5,
+        "reason": "confirmed",
+        "included": [
+          "R@1"
+        ],
+        "excluded": []
+      },
+      "checks": []
+    }
+  },
+  {
+    "name": "strict needs conditions on both rows",
+    "input": {
+      "plot": "tomato-b",
+      "observations": [
+        {
+          "id": "A",
+          "revision": 1,
+          "at": "2027-02-01T09:00:00+09:00",
+          "plant_set": "b-1",
+          "plants": 8,
+          "fruit_count": 90
+        },
+        {
+          "id": "B",
+          "revision": 1,
+          "at": "2027-02-08T09:00:00+09:00",
+          "plant_set": "b-1",
+          "plants": 8,
+          "fruit_count": 75
+        }
+      ],
+      "harvest_reports": [
+        {
+          "id": "R",
+          "revision": 1,
+          "status": "confirmed",
+          "kg": 12.5
+        }
+      ]
+    },
+    "expected": {
+      "rules": "0.3.0",
+      "mode": "strict",
+      "plot": "tomato-b",
+      "fruit": {
+        "change": null,
+        "reason": "conditions_missing",
+        "evidence": [
+          "A@1",
+          "B@1"
+        ]
+      },
+      "harvest": {
+        "confirmed_kg": 12.5,
+        "reason": "confirmed",
+        "included": [
+          "R@1"
+        ],
+        "excluded": []
+      },
+      "checks": [
+        "verify_conditions"
+      ]
+    }
+  },
+  {
+    "name": "compatibility explains assumed conditions",
+    "input": {
+      "plot": "tomato-b",
+      "observations": [
+        {
+          "id": "A",
+          "revision": 1,
+          "at": "2027-02-01T09:00:00+09:00",
+          "plant_set": "b-1",
+          "plants": 8,
+          "fruit_count": 90
+        },
+        {
+          "id": "B",
+          "revision": 1,
+          "at": "2027-02-08T09:00:00+09:00",
+          "plant_set": "b-1",
+          "plants": 8,
+          "fruit_count": 75
+        }
+      ],
+      "harvest_reports": [
+        {
+          "id": "R",
+          "revision": 1,
+          "status": "confirmed",
+          "kg": 12.5
+        }
+      ],
+      "mode": "compat"
+    },
+    "expected": {
+      "rules": "0.3.0",
+      "mode": "compat",
+      "plot": "tomato-b",
+      "fruit": {
+        "notes": [
+          "time_only",
+          "conditions_assumed"
+        ],
+        "change": -15,
+        "reason": "comparable",
+        "evidence": [
+          "A@1",
+          "B@1"
+        ]
+      },
+      "harvest": {
+        "confirmed_kg": 12.5,
+        "reason": "confirmed",
+        "included": [
+          "R@1"
+        ],
+        "excluded": []
+      },
+      "checks": []
+    }
+  },
+  {
+    "name": "compatibility still requires symmetry",
+    "input": {
+      "plot": "tomato-b",
+      "observations": [
+        {
+          "id": "A",
+          "crop": "tomato",
+          "cycle": "c1",
+          "method": "eye",
+          "method_version": "1",
+          "revision": 1,
+          "at": "2027-02-01T09:00:00+09:00",
+          "plant_set": "b-1",
+          "plants": 8,
+          "fruit_count": 90
+        },
+        {
+          "id": "B",
+          "revision": 1,
+          "at": "2027-02-08T09:00:00+09:00",
+          "plant_set": "b-1",
+          "plants": 8,
+          "fruit_count": 75
+        }
+      ],
+      "harvest_reports": [
+        {
+          "id": "R",
+          "revision": 1,
+          "status": "confirmed",
+          "kg": 12.5
+        }
+      ],
+      "mode": "compat"
+    },
+    "expected": {
+      "rules": "0.3.0",
+      "mode": "compat",
+      "plot": "tomato-b",
+      "fruit": {
+        "change": null,
+        "reason": "conditions_missing",
+        "evidence": [
+          "A@1",
+          "B@1"
+        ]
+      },
+      "harvest": {
+        "confirmed_kg": 12.5,
+        "reason": "confirmed",
+        "included": [
+          "R@1"
+        ],
+        "excluded": []
+      },
+      "checks": [
+        "verify_conditions"
+      ]
+    }
+  },
+  {
+    "name": "unknown mode",
+    "input": {
+      "plot": "tomato-b",
+      "observations": [
+        {
+          "id": "A",
+          "crop": "tomato",
+          "cycle": "c1",
+          "method": "eye",
+          "method_version": "1",
+          "revision": 1,
+          "at": "2027-02-01T09:00:00+09:00",
+          "plant_set": "b-1",
+          "plants": 8,
+          "fruit_count": 90
+        },
+        {
+          "id": "B",
+          "crop": "tomato",
+          "cycle": "c1",
+          "method": "eye",
+          "method_version": "1",
+          "revision": 1,
+          "at": "2027-02-08T09:00:00+09:00",
+          "plant_set": "b-1",
+          "plants": 8,
+          "fruit_count": 75
+        }
+      ],
+      "harvest_reports": [
+        {
+          "id": "R",
+          "revision": 1,
+          "status": "confirmed",
+          "kg": 12.5
+        }
+      ],
+      "mode": "loose"
+    },
+    "expected": {
+      "rules": "0.3.0",
+      "mode": null,
+      "plot": "tomato-b",
+      "fruit": {
+        "change": null,
+        "reason": "invalid_mode",
+        "evidence": []
+      },
+      "harvest": {
+        "confirmed_kg": 12.5,
+        "reason": "confirmed",
+        "included": [
+          "R@1"
+        ],
+        "excluded": []
+      },
+      "checks": [
+        "verify_mode"
+      ]
+    }
+  },
+  {
+    "name": "one microsecond apart",
+    "input": {
+      "plot": "tomato-b",
+      "observations": [
+        {
+          "id": "A",
+          "crop": "tomato",
+          "cycle": "c1",
+          "method": "eye",
+          "method_version": "1",
+          "revision": 1,
+          "at": "2027-02-01T09:00:00+09:00",
+          "plant_set": "b-1",
+          "plants": 8,
+          "fruit_count": 90
+        },
+        {
+          "id": "B",
+          "crop": "tomato",
+          "cycle": "c1",
+          "method": "eye",
+          "method_version": "1",
+          "revision": 1,
+          "at": "2027-02-01T00:00:00.000001Z",
+          "plant_set": "b-1",
+          "plants": 8,
+          "fruit_count": 75
+        }
+      ],
+      "harvest_reports": [
+        {
+          "id": "R",
+          "revision": 1,
+          "status": "confirmed",
+          "kg": 12.5
+        }
+      ]
+    },
+    "expected": {
+      "rules": "0.3.0",
+      "mode": "strict",
+      "plot": "tomato-b",
+      "fruit": {
+        "notes": [
+          "time_only"
+        ],
+        "change": -15,
+        "reason": "comparable",
+        "evidence": [
+          "A@1",
+          "B@1"
+        ]
+      },
+      "harvest": {
+        "confirmed_kg": 12.5,
+        "reason": "confirmed",
+        "included": [
+          "R@1"
+        ],
+        "excluded": []
+      },
+      "checks": []
+    }
+  },
+  {
+    "name": "microseconds with offsets",
+    "input": {
+      "plot": "tomato-b",
+      "observations": [
+        {
+          "id": "A",
+          "crop": "tomato",
+          "cycle": "c1",
+          "method": "eye",
+          "method_version": "1",
+          "revision": 1,
+          "at": "2027-02-01T09:00:00.123456+09:00",
+          "plant_set": "b-1",
+          "plants": 8,
+          "fruit_count": 90
+        },
+        {
+          "id": "A",
+          "crop": "tomato",
+          "cycle": "c1",
+          "method": "eye",
+          "method_version": "1",
+          "revision": 1,
+          "at": "2027-02-01T00:00:00.123456Z",
+          "plant_set": "b-1",
+          "plants": 8,
+          "fruit_count": 90
+        },
+        {
+          "id": "B",
+          "crop": "tomato",
+          "cycle": "c1",
+          "method": "eye",
+          "method_version": "1",
+          "revision": 1,
+          "at": "2027-02-08T09:00:00+09:00",
+          "plant_set": "b-1",
+          "plants": 8,
+          "fruit_count": 75
+        }
+      ],
+      "harvest_reports": [
+        {
+          "id": "R",
+          "revision": 1,
+          "status": "confirmed",
+          "kg": 12.5
+        }
+      ]
+    },
+    "expected": {
+      "rules": "0.3.0",
+      "mode": "strict",
+      "plot": "tomato-b",
+      "fruit": {
+        "notes": [
+          "time_only"
+        ],
+        "change": -15,
+        "reason": "comparable",
+        "evidence": [
+          "A@1",
+          "B@1"
+        ]
+      },
+      "harvest": {
+        "confirmed_kg": 12.5,
+        "reason": "confirmed",
+        "included": [
+          "R@1"
+        ],
+        "excluded": []
+      },
+      "checks": []
+    }
+  },
+  {
+    "name": "survey identity beats clock skew",
+    "input": {
+      "plot": "tomato-b",
+      "observations": [
+        {
+          "id": "A",
+          "crop": "tomato",
+          "cycle": "c1",
+          "method": "eye",
+          "method_version": "1",
+          "revision": 1,
+          "at": "2027-02-01T09:00:00+09:00",
+          "plant_set": "b-1",
+          "plants": 8,
+          "fruit_count": 90,
+          "survey_id": "first"
+        },
+        {
+          "id": "C",
+          "crop": "tomato",
+          "cycle": "c1",
+          "method": "eye",
+          "method_version": "1",
+          "revision": 1,
+          "at": "2027-02-01T00:00:00.001Z",
+          "plant_set": "b-1",
+          "plants": 8,
+          "fruit_count": 70,
+          "survey_id": "first"
+        },
+        {
+          "id": "B",
+          "crop": "tomato",
+          "cycle": "c1",
+          "method": "eye",
+          "method_version": "1",
+          "revision": 1,
+          "at": "2027-02-08T09:00:00+09:00",
+          "plant_set": "b-1",
+          "plants": 8,
+          "fruit_count": 75,
+          "survey_id": "second"
+        }
+      ],
+      "harvest_reports": [
+        {
+          "id": "R",
+          "revision": 1,
+          "status": "confirmed",
+          "kg": 12.5
+        }
+      ]
+    },
+    "expected": {
+      "rules": "0.3.0",
+      "mode": "strict",
+      "plot": "tomato-b",
+      "fruit": {
+        "change": null,
+        "reason": "ambiguous_observation",
+        "evidence": [
+          "A@1",
+          "C@1",
+          "B@1"
+        ]
+      },
+      "harvest": {
+        "confirmed_kg": 12.5,
+        "reason": "confirmed",
+        "included": [
+          "R@1"
+        ],
+        "excluded": []
+      },
+      "checks": [
+        "verify_observation"
+      ]
+    }
+  },
+  {
+    "name": "two counts in the only survey",
+    "input": {
+      "plot": "tomato-b",
+      "observations": [
+        {
+          "id": "A",
+          "crop": "tomato",
+          "cycle": "c1",
+          "method": "eye",
+          "method_version": "1",
+          "revision": 1,
+          "at": "2027-02-01T09:00:00+09:00",
+          "plant_set": "b-1",
+          "plants": 8,
+          "fruit_count": 90,
+          "survey_id": "first"
+        },
+        {
+          "id": "C",
+          "crop": "tomato",
+          "cycle": "c1",
+          "method": "eye",
+          "method_version": "1",
+          "revision": 1,
+          "at": "2027-02-01T00:00:00.001Z",
+          "plant_set": "b-1",
+          "plants": 8,
+          "fruit_count": 70,
+          "survey_id": "first"
+        }
+      ],
+      "harvest_reports": [
+        {
+          "id": "R",
+          "revision": 1,
+          "status": "confirmed",
+          "kg": 12.5
+        }
+      ]
+    },
+    "expected": {
+      "rules": "0.3.0",
+      "mode": "strict",
+      "plot": "tomato-b",
+      "fruit": {
+        "change": null,
+        "reason": "ambiguous_observation",
+        "evidence": [
+          "A@1",
+          "C@1"
+        ]
+      },
+      "harvest": {
+        "confirmed_kg": 12.5,
+        "reason": "confirmed",
+        "included": [
+          "R@1"
+        ],
+        "excluded": []
+      },
+      "checks": [
+        "verify_observation"
+      ]
+    }
+  },
+  {
+    "name": "two distinct surveys one microsecond apart",
+    "input": {
+      "plot": "tomato-b",
+      "observations": [
+        {
+          "id": "A",
+          "crop": "tomato",
+          "cycle": "c1",
+          "method": "eye",
+          "method_version": "1",
+          "revision": 1,
+          "at": "2027-02-01T09:00:00+09:00",
+          "plant_set": "b-1",
+          "plants": 8,
+          "fruit_count": 90,
+          "survey_id": "first"
+        },
+        {
+          "id": "B",
+          "crop": "tomato",
+          "cycle": "c1",
+          "method": "eye",
+          "method_version": "1",
+          "revision": 1,
+          "at": "2027-02-01T00:00:00.000001Z",
+          "plant_set": "b-1",
+          "plants": 8,
+          "fruit_count": 75,
+          "survey_id": "second"
+        }
+      ],
+      "harvest_reports": [
+        {
+          "id": "R",
+          "revision": 1,
+          "status": "confirmed",
+          "kg": 12.5
+        }
+      ]
+    },
+    "expected": {
+      "rules": "0.3.0",
+      "mode": "strict",
+      "plot": "tomato-b",
+      "fruit": {
+        "change": -15,
+        "reason": "comparable",
+        "evidence": [
+          "A@1",
+          "B@1"
+        ]
+      },
+      "harvest": {
+        "confirmed_kg": 12.5,
+        "reason": "confirmed",
+        "included": [
+          "R@1"
+        ],
+        "excluded": []
+      },
+      "checks": []
+    }
+  },
+  {
+    "name": "incomplete survey keys",
+    "input": {
+      "plot": "tomato-b",
+      "observations": [
+        {
+          "id": "A",
+          "crop": "tomato",
+          "cycle": "c1",
+          "method": "eye",
+          "method_version": "1",
+          "revision": 1,
+          "at": "2027-02-01T09:00:00+09:00",
+          "plant_set": "b-1",
+          "plants": 8,
+          "fruit_count": 90,
+          "survey_id": "first"
+        },
+        {
+          "id": "B",
+          "crop": "tomato",
+          "cycle": "c1",
+          "method": "eye",
+          "method_version": "1",
+          "revision": 1,
+          "at": "2027-02-08T09:00:00+09:00",
+          "plant_set": "b-1",
+          "plants": 8,
+          "fruit_count": 75
+        }
+      ],
+      "harvest_reports": [
+        {
+          "id": "R",
+          "revision": 1,
+          "status": "confirmed",
+          "kg": 12.5
+        }
+      ]
+    },
+    "expected": {
+      "rules": "0.3.0",
+      "mode": "strict",
+      "plot": "tomato-b",
+      "fruit": {
+        "change": null,
+        "reason": "survey_missing",
+        "evidence": [
+          "B@1"
+        ]
+      },
+      "harvest": {
+        "confirmed_kg": 12.5,
+        "reason": "confirmed",
+        "included": [
+          "R@1"
+        ],
+        "excluded": []
+      },
+      "checks": [
+        "verify_survey"
+      ]
+    }
+  },
+  {
+    "name": "different surveys at one instant",
+    "input": {
+      "plot": "tomato-b",
+      "observations": [
+        {
+          "id": "A",
+          "crop": "tomato",
+          "cycle": "c1",
+          "method": "eye",
+          "method_version": "1",
+          "revision": 1,
+          "at": "2027-02-01T09:00:00+09:00",
+          "plant_set": "b-1",
+          "plants": 8,
+          "fruit_count": 90,
+          "survey_id": "first"
+        },
+        {
+          "id": "B",
+          "crop": "tomato",
+          "cycle": "c1",
+          "method": "eye",
+          "method_version": "1",
+          "revision": 1,
+          "at": "2027-02-01T09:00:00+09:00",
+          "plant_set": "b-1",
+          "plants": 8,
+          "fruit_count": 75,
+          "survey_id": "second"
+        }
+      ],
+      "harvest_reports": [
+        {
+          "id": "R",
+          "revision": 1,
+          "status": "confirmed",
+          "kg": 12.5
+        }
+      ]
+    },
+    "expected": {
+      "rules": "0.3.0",
+      "mode": "strict",
+      "plot": "tomato-b",
+      "fruit": {
+        "change": null,
+        "reason": "ambiguous_observation",
+        "evidence": [
+          "A@1",
+          "B@1"
+        ]
+      },
+      "harvest": {
+        "confirmed_kg": 12.5,
+        "reason": "confirmed",
+        "included": [
+          "R@1"
+        ],
+        "excluded": []
+      },
+      "checks": [
+        "verify_observation"
+      ]
+    }
+  },
+  {
+    "name": "survey id conflicts at same revision",
+    "input": {
+      "plot": "tomato-b",
+      "observations": [
+        {
+          "id": "A",
+          "crop": "tomato",
+          "cycle": "c1",
+          "method": "eye",
+          "method_version": "1",
+          "revision": 1,
+          "at": "2027-02-01T09:00:00+09:00",
+          "plant_set": "b-1",
+          "plants": 8,
+          "fruit_count": 90,
+          "survey_id": "first"
+        },
+        {
+          "id": "A",
+          "crop": "tomato",
+          "cycle": "c1",
+          "method": "eye",
+          "method_version": "1",
+          "revision": 1,
+          "at": "2027-02-01T09:00:00+09:00",
+          "plant_set": "b-1",
+          "plants": 8,
+          "fruit_count": 90,
+          "survey_id": "another"
+        },
+        {
+          "id": "B",
+          "crop": "tomato",
+          "cycle": "c1",
+          "method": "eye",
+          "method_version": "1",
+          "revision": 1,
+          "at": "2027-02-08T09:00:00+09:00",
+          "plant_set": "b-1",
+          "plants": 8,
+          "fruit_count": 75,
+          "survey_id": "second"
+        }
+      ],
+      "harvest_reports": [
+        {
+          "id": "R",
+          "revision": 1,
+          "status": "confirmed",
+          "kg": 12.5
+        }
+      ]
+    },
+    "expected": {
+      "rules": "0.3.0",
+      "mode": "strict",
+      "plot": "tomato-b",
+      "fruit": {
+        "change": null,
+        "reason": "revision_conflict",
+        "evidence": [
+          "A@1"
+        ]
+      },
+      "harvest": {
+        "confirmed_kg": 12.5,
+        "reason": "confirmed",
+        "included": [
+          "R@1"
+        ],
+        "excluded": []
+      },
+      "checks": [
+        "review_observations"
+      ]
+    }
+  },
+  {
+    "name": "parallel sets require an explicit choice",
+    "input": {
+      "plot": "tomato-b",
+      "observations": [
+        {
+          "id": "A",
+          "crop": "tomato",
+          "cycle": "c1",
+          "method": "eye",
+          "method_version": "1",
+          "revision": 1,
+          "at": "2027-02-01T09:00:00+09:00",
+          "plant_set": "b-1",
+          "plants": 8,
+          "fruit_count": 90
+        },
+        {
+          "id": "C",
+          "crop": "tomato",
+          "cycle": "c1",
+          "method": "eye",
+          "method_version": "1",
+          "revision": 1,
+          "at": "2027-02-01T09:00:00+09:00",
+          "plant_set": "b-2",
+          "plants": 8,
+          "fruit_count": 55
+        },
+        {
+          "id": "B",
+          "crop": "tomato",
+          "cycle": "c1",
+          "method": "eye",
+          "method_version": "1",
+          "revision": 1,
+          "at": "2027-02-08T09:00:00+09:00",
+          "plant_set": "b-1",
+          "plants": 8,
+          "fruit_count": 75
+        },
+        {
+          "id": "D",
+          "crop": "tomato",
+          "cycle": "c1",
+          "method": "eye",
+          "method_version": "1",
+          "revision": 1,
+          "at": "2027-02-08T09:00:00+09:00",
+          "plant_set": "b-2",
+          "plants": 8,
+          "fruit_count": 65
+        }
+      ],
+      "harvest_reports": [
+        {
+          "id": "R",
+          "revision": 1,
+          "status": "confirmed",
+          "kg": 12.5
+        }
+      ]
+    },
+    "expected": {
+      "rules": "0.3.0",
+      "mode": "strict",
+      "plot": "tomato-b",
+      "fruit": {
+        "change": null,
+        "reason": "series_required",
+        "evidence": [
+          "A@1",
+          "B@1",
+          "C@1",
+          "D@1"
+        ],
+        "available_series": [
+          {
+            "plant_set": "b-1",
+            "crop": "tomato",
+            "cycle": "c1",
+            "method": "eye",
+            "method_version": "1"
+          },
+          {
+            "plant_set": "b-2",
+            "crop": "tomato",
+            "cycle": "c1",
+            "method": "eye",
+            "method_version": "1"
+          }
+        ]
+      },
+      "harvest": {
+        "confirmed_kg": 12.5,
+        "reason": "confirmed",
+        "included": [
+          "R@1"
+        ],
+        "excluded": []
+      },
+      "checks": [
+        "select_series"
+      ]
+    }
+  },
+  {
+    "name": "parallel set selected",
+    "input": {
+      "plot": "tomato-b",
+      "observations": [
+        {
+          "id": "A",
+          "crop": "tomato",
+          "cycle": "c1",
+          "method": "eye",
+          "method_version": "1",
+          "revision": 1,
+          "at": "2027-02-01T09:00:00+09:00",
+          "plant_set": "b-1",
+          "plants": 8,
+          "fruit_count": 90
+        },
+        {
+          "id": "C",
+          "crop": "tomato",
+          "cycle": "c1",
+          "method": "eye",
+          "method_version": "1",
+          "revision": 1,
+          "at": "2027-02-01T09:00:00+09:00",
+          "plant_set": "b-2",
+          "plants": 8,
+          "fruit_count": 55
+        },
+        {
+          "id": "B",
+          "crop": "tomato",
+          "cycle": "c1",
+          "method": "eye",
+          "method_version": "1",
+          "revision": 1,
+          "at": "2027-02-08T09:00:00+09:00",
+          "plant_set": "b-1",
+          "plants": 8,
+          "fruit_count": 75
+        },
+        {
+          "id": "D",
+          "crop": "tomato",
+          "cycle": "c1",
+          "method": "eye",
+          "method_version": "1",
+          "revision": 1,
+          "at": "2027-02-08T09:00:00+09:00",
+          "plant_set": "b-2",
+          "plants": 8,
+          "fruit_count": 65
+        }
+      ],
+      "harvest_reports": [
+        {
+          "id": "R",
+          "revision": 1,
+          "status": "confirmed",
+          "kg": 12.5
+        }
+      ],
+      "series": {
+        "plant_set": "b-1"
+      }
+    },
+    "expected": {
+      "rules": "0.3.0",
+      "mode": "strict",
+      "plot": "tomato-b",
+      "fruit": {
+        "notes": [
+          "time_only"
+        ],
+        "change": -15,
+        "reason": "comparable",
+        "evidence": [
+          "A@1",
+          "B@1"
+        ]
+      },
+      "harvest": {
+        "confirmed_kg": 12.5,
+        "reason": "confirmed",
+        "included": [
+          "R@1"
+        ],
+        "excluded": []
+      },
+      "checks": [],
+      "series": {
+        "plant_set": "b-1"
+      }
+    }
+  },
+  {
+    "name": "alternating sets without selector",
+    "input": {
+      "plot": "tomato-b",
+      "observations": [
+        {
+          "id": "A",
+          "crop": "tomato",
+          "cycle": "c1",
+          "method": "eye",
+          "method_version": "1",
+          "revision": 1,
+          "at": "2027-02-01T09:00:00+09:00",
+          "plant_set": "b-1",
+          "plants": 8,
+          "fruit_count": 90
+        },
+        {
+          "id": "C",
+          "crop": "tomato",
+          "cycle": "c1",
+          "method": "eye",
+          "method_version": "1",
+          "revision": 1,
+          "at": "2027-02-02T00:00:00Z",
+          "plant_set": "b-2",
+          "plants": 8,
+          "fruit_count": 55
+        },
+        {
+          "id": "B",
+          "crop": "tomato",
+          "cycle": "c1",
+          "method": "eye",
+          "method_version": "1",
+          "revision": 1,
+          "at": "2027-02-08T09:00:00+09:00",
+          "plant_set": "b-1",
+          "plants": 8,
+          "fruit_count": 75
+        },
+        {
+          "id": "D",
+          "crop": "tomato",
+          "cycle": "c1",
+          "method": "eye",
+          "method_version": "1",
+          "revision": 1,
+          "at": "2027-02-09T00:00:00Z",
+          "plant_set": "b-2",
+          "plants": 8,
+          "fruit_count": 65
+        }
+      ],
+      "harvest_reports": [
+        {
+          "id": "R",
+          "revision": 1,
+          "status": "confirmed",
+          "kg": 12.5
+        }
+      ]
+    },
+    "expected": {
+      "rules": "0.3.0",
+      "mode": "strict",
+      "plot": "tomato-b",
+      "fruit": {
+        "change": null,
+        "reason": "series_required",
+        "evidence": [
+          "A@1",
+          "B@1",
+          "C@1",
+          "D@1"
+        ],
+        "available_series": [
+          {
+            "plant_set": "b-1",
+            "crop": "tomato",
+            "cycle": "c1",
+            "method": "eye",
+            "method_version": "1"
+          },
+          {
+            "plant_set": "b-2",
+            "crop": "tomato",
+            "cycle": "c1",
+            "method": "eye",
+            "method_version": "1"
+          }
+        ]
+      },
+      "harvest": {
+        "confirmed_kg": 12.5,
+        "reason": "confirmed",
+        "included": [
+          "R@1"
+        ],
+        "excluded": []
+      },
+      "checks": [
+        "select_series"
+      ]
+    }
+  },
+  {
+    "name": "alternating set selected",
+    "input": {
+      "plot": "tomato-b",
+      "observations": [
+        {
+          "id": "A",
+          "crop": "tomato",
+          "cycle": "c1",
+          "method": "eye",
+          "method_version": "1",
+          "revision": 1,
+          "at": "2027-02-01T09:00:00+09:00",
+          "plant_set": "b-1",
+          "plants": 8,
+          "fruit_count": 90
+        },
+        {
+          "id": "C",
+          "crop": "tomato",
+          "cycle": "c1",
+          "method": "eye",
+          "method_version": "1",
+          "revision": 1,
+          "at": "2027-02-02T00:00:00Z",
+          "plant_set": "b-2",
+          "plants": 8,
+          "fruit_count": 55
+        },
+        {
+          "id": "B",
+          "crop": "tomato",
+          "cycle": "c1",
+          "method": "eye",
+          "method_version": "1",
+          "revision": 1,
+          "at": "2027-02-08T09:00:00+09:00",
+          "plant_set": "b-1",
+          "plants": 8,
+          "fruit_count": 75
+        },
+        {
+          "id": "D",
+          "crop": "tomato",
+          "cycle": "c1",
+          "method": "eye",
+          "method_version": "1",
+          "revision": 1,
+          "at": "2027-02-09T00:00:00Z",
+          "plant_set": "b-2",
+          "plants": 8,
+          "fruit_count": 65
+        }
+      ],
+      "harvest_reports": [
+        {
+          "id": "R",
+          "revision": 1,
+          "status": "confirmed",
+          "kg": 12.5
+        }
+      ],
+      "series": {
+        "plant_set": "b-1"
+      }
+    },
+    "expected": {
+      "rules": "0.3.0",
+      "mode": "strict",
+      "plot": "tomato-b",
+      "fruit": {
+        "notes": [
+          "time_only"
+        ],
+        "change": -15,
+        "reason": "comparable",
+        "evidence": [
+          "A@1",
+          "B@1"
+        ]
+      },
+      "harvest": {
+        "confirmed_kg": 12.5,
+        "reason": "confirmed",
+        "included": [
+          "R@1"
+        ],
+        "excluded": []
+      },
+      "checks": [],
+      "series": {
+        "plant_set": "b-1"
+      }
+    }
+  },
+  {
+    "name": "correction moves to other series",
+    "input": {
+      "plot": "tomato-b",
+      "observations": [
+        {
+          "id": "A",
+          "crop": "tomato",
+          "cycle": "c1",
+          "method": "eye",
+          "method_version": "1",
+          "revision": 1,
+          "at": "2027-02-01T09:00:00+09:00",
+          "plant_set": "b-1",
+          "plants": 8,
+          "fruit_count": 90
+        },
+        {
+          "id": "B",
+          "crop": "tomato",
+          "cycle": "c1",
+          "method": "eye",
+          "method_version": "1",
+          "revision": 1,
+          "at": "2027-02-08T09:00:00+09:00",
+          "plant_set": "b-1",
+          "plants": 8,
+          "fruit_count": 75
+        },
+        {
+          "id": "B",
+          "crop": "tomato",
+          "cycle": "c1",
+          "method": "eye",
+          "method_version": "1",
+          "revision": 2,
+          "at": "2027-02-08T09:00:00+09:00",
+          "plant_set": "b-2",
+          "plants": 8,
+          "fruit_count": 75
+        }
+      ],
+      "harvest_reports": [
+        {
+          "id": "R",
+          "revision": 1,
+          "status": "confirmed",
+          "kg": 12.5
+        }
+      ],
+      "series": {
+        "plant_set": "b-1"
+      }
+    },
+    "expected": {
+      "rules": "0.3.0",
+      "mode": "strict",
+      "plot": "tomato-b",
+      "fruit": {
+        "change": null,
+        "reason": "insufficient_history",
+        "evidence": [
+          "A@1"
+        ],
+        "superseded": [
+          "B@1"
+        ]
+      },
+      "harvest": {
+        "confirmed_kg": 12.5,
+        "reason": "confirmed",
+        "included": [
+          "R@1"
+        ],
+        "excluded": []
+      },
+      "checks": [
+        "add_observation"
+      ],
+      "series": {
+        "plant_set": "b-1"
+      }
+    }
+  },
+  {
+    "name": "unknown selector",
+    "input": {
+      "plot": "tomato-b",
+      "observations": [
+        {
+          "id": "A",
+          "crop": "tomato",
+          "cycle": "c1",
+          "method": "eye",
+          "method_version": "1",
+          "revision": 1,
+          "at": "2027-02-01T09:00:00+09:00",
+          "plant_set": "b-1",
+          "plants": 8,
+          "fruit_count": 90
+        },
+        {
+          "id": "B",
+          "crop": "tomato",
+          "cycle": "c1",
+          "method": "eye",
+          "method_version": "1",
+          "revision": 1,
+          "at": "2027-02-08T09:00:00+09:00",
+          "plant_set": "b-1",
+          "plants": 8,
+          "fruit_count": 75
+        }
+      ],
+      "harvest_reports": [
+        {
+          "id": "R",
+          "revision": 1,
+          "status": "confirmed",
+          "kg": 12.5
+        }
+      ],
+      "series": {
+        "plant": "b-1"
+      }
+    },
+    "expected": {
+      "rules": "0.3.0",
+      "mode": "strict",
+      "plot": "tomato-b",
+      "fruit": {
+        "change": null,
+        "reason": "invalid_series",
+        "evidence": []
+      },
+      "harvest": {
+        "confirmed_kg": 12.5,
+        "reason": "confirmed",
+        "included": [
+          "R@1"
+        ],
+        "excluded": []
+      },
+      "checks": [
+        "verify_series"
+      ]
+    }
+  },
+  {
+    "name": "missing selector field",
+    "input": {
+      "plot": "tomato-b",
+      "observations": [
+        {
+          "id": "A",
+          "crop": "tomato",
+          "cycle": "c1",
+          "method": "eye",
+          "method_version": "1",
+          "revision": 1,
+          "at": "2027-02-01T09:00:00+09:00",
+          "plant_set": "b-1",
+          "plants": 8,
+          "fruit_count": 90
+        },
+        {
+          "id": "B",
+          "revision": 1,
+          "at": "2027-02-08T09:00:00+09:00",
+          "plant_set": "b-1",
+          "plants": 8,
+          "fruit_count": 75
+        }
+      ],
+      "harvest_reports": [
+        {
+          "id": "R",
+          "revision": 1,
+          "status": "confirmed",
+          "kg": 12.5
+        }
+      ],
+      "series": {
+        "cycle": "c1"
+      }
+    },
+    "expected": {
+      "rules": "0.3.0",
+      "mode": "strict",
+      "plot": "tomato-b",
+      "fruit": {
+        "change": null,
+        "reason": "conditions_missing",
+        "evidence": [
+          "B@1"
+        ]
+      },
+      "harvest": {
+        "confirmed_kg": 12.5,
+        "reason": "confirmed",
+        "included": [
+          "R@1"
+        ],
+        "excluded": []
+      },
+      "checks": [
+        "verify_conditions"
+      ],
+      "series": {
+        "cycle": "c1"
+      }
+    }
+  },
+  {
+    "name": "unrelated bad count",
+    "input": {
+      "plot": "tomato-b",
+      "observations": [
+        {
+          "id": "C",
+          "crop": "tomato",
+          "cycle": "c1",
+          "method": "eye",
+          "method_version": "1",
+          "revision": 1,
+          "at": "2027-01-01T00:00:00Z",
+          "plant_set": "b-1",
+          "plants": 8,
+          "fruit_count": -1
+        },
+        {
+          "id": "A",
+          "crop": "tomato",
+          "cycle": "c1",
+          "method": "eye",
+          "method_version": "1",
+          "revision": 1,
+          "at": "2027-02-01T09:00:00+09:00",
+          "plant_set": "b-1",
+          "plants": 8,
+          "fruit_count": 90
+        },
+        {
+          "id": "B",
+          "crop": "tomato",
+          "cycle": "c1",
+          "method": "eye",
+          "method_version": "1",
+          "revision": 1,
+          "at": "2027-02-08T09:00:00+09:00",
+          "plant_set": "b-1",
+          "plants": 8,
+          "fruit_count": 75
+        }
+      ],
+      "harvest_reports": [
+        {
+          "id": "R",
+          "revision": 1,
+          "status": "confirmed",
+          "kg": 12.5
+        }
+      ]
+    },
+    "expected": {
+      "rules": "0.3.0",
+      "mode": "strict",
+      "plot": "tomato-b",
+      "fruit": {
+        "notes": [
+          "time_only"
+        ],
+        "change": -15,
+        "reason": "comparable",
+        "evidence": [
+          "A@1",
+          "B@1"
+        ],
+        "ignored_invalid": [
+          "C@1"
+        ]
+      },
+      "harvest": {
+        "confirmed_kg": 12.5,
+        "reason": "confirmed",
+        "included": [
+          "R@1"
+        ],
+        "excluded": []
+      },
+      "checks": []
+    }
+  },
+  {
+    "name": "no observation id",
+    "input": {
+      "plot": "tomato-b",
+      "observations": [
+        {
+          "id": "A",
+          "crop": "tomato",
+          "cycle": "c1",
+          "method": "eye",
+          "method_version": "1",
+          "revision": 1,
+          "at": "2027-02-01T09:00:00+09:00",
+          "plant_set": "b-1",
+          "plants": 8,
+          "fruit_count": 90
+        },
+        {
+          "crop": "tomato",
+          "cycle": "c1",
+          "method": "eye",
+          "method_version": "1",
+          "revision": 1,
+          "at": "2027-02-08T09:00:00+09:00",
+          "plant_set": "b-1",
+          "plants": 8,
+          "fruit_count": 75
+        }
+      ],
+      "harvest_reports": [
+        {
+          "id": "R",
+          "revision": 1,
+          "status": "confirmed",
+          "kg": 12.5
+        }
+      ]
+    },
+    "expected": {
+      "rules": "0.3.0",
+      "mode": "strict",
+      "plot": "tomato-b",
+      "fruit": {
+        "change": null,
+        "reason": "invalid_observation",
+        "evidence": [],
+        "invalid_fields": [
+          "id"
+        ]
+      },
+      "harvest": {
+        "confirmed_kg": 12.5,
+        "reason": "confirmed",
+        "included": [
+          "R@1"
+        ],
+        "excluded": []
+      },
+      "checks": [
+        "review_observations"
+      ]
+    }
+  },
+  {
+    "name": "trailing space on report id",
+    "input": {
+      "plot": "tomato-b",
+      "observations": [
+        {
+          "id": "A",
+          "crop": "tomato",
+          "cycle": "c1",
+          "method": "eye",
+          "method_version": "1",
+          "revision": 1,
+          "at": "2027-02-01T09:00:00+09:00",
+          "plant_set": "b-1",
+          "plants": 8,
+          "fruit_count": 90
+        },
+        {
+          "id": "B",
+          "crop": "tomato",
+          "cycle": "c1",
+          "method": "eye",
+          "method_version": "1",
+          "revision": 1,
+          "at": "2027-02-08T09:00:00+09:00",
+          "plant_set": "b-1",
+          "plants": 8,
+          "fruit_count": 75
+        }
+      ],
+      "harvest_reports": [
+        {
+          "id": "R",
+          "revision": 1,
+          "status": "confirmed",
+          "kg": 12.5
+        },
+        {
+          "id": "R ",
+          "revision": 1,
+          "status": "confirmed",
+          "kg": 12.5
+        }
+      ]
+    },
+    "expected": {
+      "rules": "0.3.0",
+      "mode": "strict",
+      "plot": "tomato-b",
+      "fruit": {
+        "notes": [
+          "time_only"
+        ],
+        "change": -15,
+        "reason": "comparable",
+        "evidence": [
+          "A@1",
+          "B@1"
+        ]
+      },
+      "harvest": {
+        "confirmed_kg": null,
+        "reason": "invalid_report",
+        "included": [],
+        "excluded": [],
+        "invalid_fields": [
+          "id"
+        ]
+      },
+      "checks": [
+        "review_harvest_reports"
+      ]
+    }
+  },
+  {
+    "name": "wrong plot in observation",
+    "input": {
+      "plot": "tomato-b",
+      "observations": [
+        {
+          "id": "A",
+          "crop": "tomato",
+          "cycle": "c1",
+          "method": "eye",
+          "method_version": "1",
+          "revision": 1,
+          "at": "2027-02-01T09:00:00+09:00",
+          "plant_set": "b-1",
+          "plants": 8,
+          "fruit_count": 90
+        },
+        {
+          "id": "B",
+          "crop": "tomato",
+          "cycle": "c1",
+          "method": "eye",
+          "method_version": "1",
+          "revision": 1,
+          "at": "2027-02-08T09:00:00+09:00",
+          "plant_set": "b-1",
+          "plants": 8,
+          "fruit_count": 75,
+          "plot": "other"
+        }
+      ],
+      "harvest_reports": [
+        {
+          "id": "R",
+          "revision": 1,
+          "status": "confirmed",
+          "kg": 12.5
+        }
+      ]
+    },
+    "expected": {
+      "rules": "0.3.0",
+      "mode": "strict",
+      "plot": "tomato-b",
+      "fruit": {
+        "change": null,
+        "reason": "invalid_observation",
+        "evidence": [
+          "B@1"
+        ],
+        "invalid_fields": [
+          "plot"
+        ]
+      },
+      "harvest": {
+        "confirmed_kg": 12.5,
+        "reason": "confirmed",
+        "included": [
+          "R@1"
+        ],
+        "excluded": []
+      },
+      "checks": [
+        "review_observations"
+      ]
+    }
+  },
+  {
+    "name": "wrong plot in harvest",
+    "input": {
+      "plot": "tomato-b",
+      "observations": [
+        {
+          "id": "A",
+          "crop": "tomato",
+          "cycle": "c1",
+          "method": "eye",
+          "method_version": "1",
+          "revision": 1,
+          "at": "2027-02-01T09:00:00+09:00",
+          "plant_set": "b-1",
+          "plants": 8,
+          "fruit_count": 90
+        },
+        {
+          "id": "B",
+          "crop": "tomato",
+          "cycle": "c1",
+          "method": "eye",
+          "method_version": "1",
+          "revision": 1,
+          "at": "2027-02-08T09:00:00+09:00",
+          "plant_set": "b-1",
+          "plants": 8,
+          "fruit_count": 75
+        }
+      ],
+      "harvest_reports": [
+        {
+          "id": "R",
+          "revision": 1,
+          "status": "confirmed",
+          "kg": 12.5,
+          "plot": "other"
+        }
+      ]
+    },
+    "expected": {
+      "rules": "0.3.0",
+      "mode": "strict",
+      "plot": "tomato-b",
+      "fruit": {
+        "notes": [
+          "time_only"
+        ],
+        "change": -15,
+        "reason": "comparable",
+        "evidence": [
+          "A@1",
+          "B@1"
+        ]
+      },
+      "harvest": {
+        "confirmed_kg": null,
+        "reason": "invalid_report",
+        "included": [],
+        "excluded": [
+          "R@1"
+        ],
+        "invalid_fields": [
+          "plot"
+        ]
+      },
+      "checks": [
+        "review_harvest_reports"
+      ]
+    }
+  },
+  {
+    "name": "correction to zero",
+    "input": {
+      "plot": "tomato-b",
+      "observations": [
+        {
+          "id": "A",
+          "crop": "tomato",
+          "cycle": "c1",
+          "method": "eye",
+          "method_version": "1",
+          "revision": 1,
+          "at": "2027-02-01T09:00:00+09:00",
+          "plant_set": "b-1",
+          "plants": 8,
+          "fruit_count": 90
+        },
+        {
+          "id": "B",
+          "crop": "tomato",
+          "cycle": "c1",
+          "method": "eye",
+          "method_version": "1",
+          "revision": 1,
+          "at": "2027-02-08T09:00:00+09:00",
+          "plant_set": "b-1",
+          "plants": 8,
+          "fruit_count": 75
+        }
+      ],
+      "harvest_reports": [
+        {
+          "id": "R",
+          "revision": 1,
+          "status": "confirmed",
+          "kg": 12.5
+        },
+        {
+          "id": "R",
+          "revision": 2,
+          "status": "confirmed",
+          "kg": 0
+        }
+      ]
+    },
+    "expected": {
+      "rules": "0.3.0",
+      "mode": "strict",
+      "plot": "tomato-b",
+      "fruit": {
+        "notes": [
+          "time_only"
+        ],
+        "change": -15,
+        "reason": "comparable",
+        "evidence": [
+          "A@1",
+          "B@1"
+        ]
+      },
+      "harvest": {
+        "confirmed_kg": 0,
+        "reason": "corrected",
+        "included": [
+          "R@2"
+        ],
+        "excluded": [
+          "R@1"
+        ],
+        "notes": [
+          "confirmed_zero"
+        ]
+      },
+      "checks": []
+    }
+  },
+  {
+    "name": "rounded is not confirmed zero",
+    "input": {
+      "plot": "tomato-b",
+      "observations": [
+        {
+          "id": "A",
+          "crop": "tomato",
+          "cycle": "c1",
+          "method": "eye",
+          "method_version": "1",
+          "revision": 1,
+          "at": "2027-02-01T09:00:00+09:00",
+          "plant_set": "b-1",
+          "plants": 8,
+          "fruit_count": 90
+        },
+        {
+          "id": "B",
+          "crop": "tomato",
+          "cycle": "c1",
+          "method": "eye",
+          "method_version": "1",
+          "revision": 1,
+          "at": "2027-02-08T09:00:00+09:00",
+          "plant_set": "b-1",
+          "plants": 8,
+          "fruit_count": 75
+        }
+      ],
+      "harvest_reports": [
+        {
+          "id": "R",
+          "revision": 1,
+          "status": "confirmed",
+          "kg": 0.0004
+        }
+      ]
+    },
+    "expected": {
+      "rules": "0.3.0",
+      "mode": "strict",
+      "plot": "tomato-b",
+      "fruit": {
+        "notes": [
+          "time_only"
+        ],
+        "change": -15,
+        "reason": "comparable",
+        "evidence": [
+          "A@1",
+          "B@1"
+        ]
+      },
+      "harvest": {
+        "confirmed_kg": 0,
+        "reason": "confirmed",
+        "included": [
+          "R@1"
+        ],
+        "excluded": [],
+        "notes": [
+          "rounded_to_zero"
+        ]
+      },
+      "checks": []
+    }
+  },
+  {
+    "name": "corrected zero with pending draft",
+    "input": {
+      "plot": "tomato-b",
+      "observations": [
+        {
+          "id": "A",
+          "crop": "tomato",
+          "cycle": "c1",
+          "method": "eye",
+          "method_version": "1",
+          "revision": 1,
+          "at": "2027-02-01T09:00:00+09:00",
+          "plant_set": "b-1",
+          "plants": 8,
+          "fruit_count": 90
+        },
+        {
+          "id": "B",
+          "crop": "tomato",
+          "cycle": "c1",
+          "method": "eye",
+          "method_version": "1",
+          "revision": 1,
+          "at": "2027-02-08T09:00:00+09:00",
+          "plant_set": "b-1",
+          "plants": 8,
+          "fruit_count": 75
+        }
+      ],
+      "harvest_reports": [
+        {
+          "id": "R",
+          "revision": 1,
+          "status": "confirmed",
+          "kg": 12.5
+        },
+        {
+          "id": "R",
+          "revision": 2,
+          "status": "confirmed",
+          "kg": 0
+        },
+        {
+          "id": "K",
+          "revision": 1,
+          "status": "draft",
+          "kg": 1
+        }
+      ]
+    },
+    "expected": {
+      "rules": "0.3.0",
+      "mode": "strict",
+      "plot": "tomato-b",
+      "fruit": {
+        "notes": [
+          "time_only"
+        ],
+        "change": -15,
+        "reason": "comparable",
+        "evidence": [
+          "A@1",
+          "B@1"
+        ]
+      },
+      "harvest": {
+        "confirmed_kg": 0,
+        "reason": "draft_excluded",
+        "included": [
+          "R@2"
+        ],
+        "excluded": [
+          "K@1",
+          "R@1"
+        ],
+        "notes": [
+          "corrected",
+          "confirmed_zero"
+        ]
+      },
+      "checks": [
+        "confirm_harvest_report"
+      ]
+    }
+  },
+  {
+    "name": "null observations",
+    "input": {
+      "plot": "tomato-b",
+      "observations": null,
+      "harvest_reports": [
+        {
+          "id": "R",
+          "revision": 1,
+          "status": "confirmed",
+          "kg": 12.5
+        }
+      ]
+    },
+    "expected": {
+      "rules": "0.3.0",
+      "mode": "strict",
+      "plot": "tomato-b",
+      "fruit": {
+        "change": null,
+        "reason": "invalid_observation",
+        "evidence": []
+      },
+      "harvest": {
+        "confirmed_kg": 12.5,
+        "reason": "confirmed",
+        "included": [
+          "R@1"
+        ],
+        "excluded": []
+      },
+      "checks": [
+        "review_observations"
+      ]
+    }
+  },
+  {
+    "name": "null reports",
+    "input": {
+      "plot": "tomato-b",
+      "observations": [
+        {
+          "id": "A",
+          "crop": "tomato",
+          "cycle": "c1",
+          "method": "eye",
+          "method_version": "1",
+          "revision": 1,
+          "at": "2027-02-01T09:00:00+09:00",
+          "plant_set": "b-1",
+          "plants": 8,
+          "fruit_count": 90
+        },
+        {
+          "id": "B",
+          "crop": "tomato",
+          "cycle": "c1",
+          "method": "eye",
+          "method_version": "1",
+          "revision": 1,
+          "at": "2027-02-08T09:00:00+09:00",
+          "plant_set": "b-1",
+          "plants": 8,
+          "fruit_count": 75
+        }
+      ],
+      "harvest_reports": null
+    },
+    "expected": {
+      "rules": "0.3.0",
+      "mode": "strict",
+      "plot": "tomato-b",
+      "fruit": {
+        "notes": [
+          "time_only"
+        ],
+        "change": -15,
+        "reason": "comparable",
+        "evidence": [
+          "A@1",
+          "B@1"
+        ]
+      },
+      "harvest": {
+        "confirmed_kg": null,
+        "reason": "invalid_report",
+        "included": [],
+        "excluded": []
+      },
+      "checks": [
+        "review_harvest_reports"
+      ]
+    }
+  },
+  {
+    "name": "missing plot",
+    "input": {
+      "observations": [
+        {
+          "id": "A",
+          "crop": "tomato",
+          "cycle": "c1",
+          "method": "eye",
+          "method_version": "1",
+          "revision": 1,
+          "at": "2027-02-01T09:00:00+09:00",
+          "plant_set": "b-1",
+          "plants": 8,
+          "fruit_count": 90
+        },
+        {
+          "id": "B",
+          "crop": "tomato",
+          "cycle": "c1",
+          "method": "eye",
+          "method_version": "1",
+          "revision": 1,
+          "at": "2027-02-08T09:00:00+09:00",
+          "plant_set": "b-1",
+          "plants": 8,
+          "fruit_count": 75
+        }
+      ],
+      "harvest_reports": [
+        {
+          "id": "R",
+          "revision": 1,
+          "status": "confirmed",
+          "kg": 12.5
+        }
+      ]
+    },
+    "expected": {
+      "rules": "0.3.0",
+      "mode": "strict",
+      "plot": null,
+      "fruit": {
+        "change": null,
+        "reason": "invalid_plot",
+        "evidence": []
+      },
+      "harvest": {
+        "confirmed_kg": null,
+        "reason": "invalid_plot",
+        "included": [],
+        "excluded": []
+      },
+      "checks": [
+        "specify_plot"
+      ]
+    }
+  },
+  {
+    "name": "selector matches no current set",
+    "input": {
+      "plot": "tomato-b",
+      "observations": [
+        {
+          "id": "A",
+          "crop": "tomato",
+          "cycle": "c1",
+          "method": "eye",
+          "method_version": "1",
+          "revision": 1,
+          "at": "2027-02-01T09:00:00+09:00",
+          "plant_set": "b-1",
+          "plants": 8,
+          "fruit_count": 90
+        },
+        {
+          "id": "C",
+          "crop": "tomato",
+          "cycle": "c1",
+          "method": "eye",
+          "method_version": "1",
+          "revision": 1,
+          "at": "2027-02-01T09:00:00+09:00",
+          "plant_set": "b-2",
+          "plants": 8,
+          "fruit_count": 55
+        },
+        {
+          "id": "B",
+          "crop": "tomato",
+          "cycle": "c1",
+          "method": "eye",
+          "method_version": "1",
+          "revision": 1,
+          "at": "2027-02-08T09:00:00+09:00",
+          "plant_set": "b-1",
+          "plants": 8,
+          "fruit_count": 75
+        },
+        {
+          "id": "D",
+          "crop": "tomato",
+          "cycle": "c1",
+          "method": "eye",
+          "method_version": "1",
+          "revision": 1,
+          "at": "2027-02-08T09:00:00+09:00",
+          "plant_set": "b-2",
+          "plants": 8,
+          "fruit_count": 65
+        }
+      ],
+      "harvest_reports": [
+        {
+          "id": "R",
+          "revision": 1,
+          "status": "confirmed",
+          "kg": 12.5
+        }
+      ],
+      "series": {
+        "plant_set": "b-99"
+      }
+    },
+    "expected": {
+      "rules": "0.3.0",
+      "mode": "strict",
+      "plot": "tomato-b",
+      "fruit": {
+        "change": null,
+        "reason": "series_not_found",
+        "evidence": [
+          "A@1",
+          "B@1",
+          "C@1",
+          "D@1"
+        ],
+        "available_series": [
+          {
+            "plant_set": "b-1",
+            "crop": "tomato",
+            "cycle": "c1",
+            "method": "eye",
+            "method_version": "1"
+          },
+          {
+            "plant_set": "b-2",
+            "crop": "tomato",
+            "cycle": "c1",
+            "method": "eye",
+            "method_version": "1"
+          }
+        ]
+      },
+      "harvest": {
+        "confirmed_kg": 12.5,
+        "reason": "confirmed",
+        "included": [
+          "R@1"
+        ],
+        "excluded": []
+      },
+      "checks": [
+        "verify_series"
+      ],
+      "series": {
+        "plant_set": "b-99"
+      }
+    }
+  },
+  {
+    "name": "empty plot with selector",
+    "input": {
+      "plot": "tomato-b",
+      "observations": [],
+      "harvest_reports": [
+        {
+          "id": "R",
+          "revision": 1,
+          "status": "confirmed",
+          "kg": 12.5
+        }
+      ],
+      "series": {
+        "plant_set": "b-1"
+      }
+    },
+    "expected": {
+      "rules": "0.3.0",
+      "mode": "strict",
+      "plot": "tomato-b",
+      "fruit": {
+        "change": null,
+        "reason": "series_not_found",
+        "evidence": [],
+        "available_series": []
+      },
+      "harvest": {
+        "confirmed_kg": 12.5,
+        "reason": "confirmed",
+        "included": [
+          "R@1"
+        ],
+        "excluded": []
+      },
+      "checks": [
+        "verify_series"
+      ],
+      "series": {
+        "plant_set": "b-1"
+      }
+    }
+  },
+  {
+    "name": "two sets at a single instant",
+    "input": {
+      "plot": "tomato-b",
+      "observations": [
+        {
+          "id": "A",
+          "crop": "tomato",
+          "cycle": "c1",
+          "method": "eye",
+          "method_version": "1",
+          "revision": 1,
+          "at": "2027-02-01T09:00:00+09:00",
+          "plant_set": "b-1",
+          "plants": 8,
+          "fruit_count": 90
+        },
+        {
+          "id": "C",
+          "crop": "tomato",
+          "cycle": "c1",
+          "method": "eye",
+          "method_version": "1",
+          "revision": 1,
+          "at": "2027-02-01T09:00:00+09:00",
+          "plant_set": "b-2",
+          "plants": 8,
+          "fruit_count": 55
+        }
+      ],
+      "harvest_reports": [
+        {
+          "id": "R",
+          "revision": 1,
+          "status": "confirmed",
+          "kg": 12.5
+        }
+      ]
+    },
+    "expected": {
+      "rules": "0.3.0",
+      "mode": "strict",
+      "plot": "tomato-b",
+      "fruit": {
+        "change": null,
+        "reason": "series_required",
+        "evidence": [
+          "A@1",
+          "C@1"
+        ],
+        "available_series": [
+          {
+            "plant_set": "b-1",
+            "crop": "tomato",
+            "cycle": "c1",
+            "method": "eye",
+            "method_version": "1"
+          },
+          {
+            "plant_set": "b-2",
+            "crop": "tomato",
+            "cycle": "c1",
+            "method": "eye",
+            "method_version": "1"
+          }
+        ]
+      },
+      "harvest": {
+        "confirmed_kg": 12.5,
+        "reason": "confirmed",
+        "included": [
+          "R@1"
+        ],
+        "excluded": []
+      },
+      "checks": [
+        "select_series"
+      ]
+    }
+  },
+  {
+    "name": "partial selector still spans two sets",
+    "input": {
+      "plot": "tomato-b",
+      "observations": [
+        {
+          "id": "A",
+          "crop": "tomato",
+          "cycle": "c1",
+          "method": "eye",
+          "method_version": "1",
+          "revision": 1,
+          "at": "2027-02-01T09:00:00+09:00",
+          "plant_set": "b-1",
+          "plants": 8,
+          "fruit_count": 90
+        },
+        {
+          "id": "C",
+          "crop": "tomato",
+          "cycle": "c1",
+          "method": "eye",
+          "method_version": "1",
+          "revision": 1,
+          "at": "2027-02-02T00:00:00Z",
+          "plant_set": "b-2",
+          "plants": 8,
+          "fruit_count": 55
+        },
+        {
+          "id": "B",
+          "crop": "tomato",
+          "cycle": "c1",
+          "method": "eye",
+          "method_version": "1",
+          "revision": 1,
+          "at": "2027-02-08T09:00:00+09:00",
+          "plant_set": "b-1",
+          "plants": 8,
+          "fruit_count": 75
+        },
+        {
+          "id": "D",
+          "crop": "tomato",
+          "cycle": "c1",
+          "method": "eye",
+          "method_version": "1",
+          "revision": 1,
+          "at": "2027-02-09T00:00:00Z",
+          "plant_set": "b-2",
+          "plants": 8,
+          "fruit_count": 65
+        }
+      ],
+      "harvest_reports": [
+        {
+          "id": "R",
+          "revision": 1,
+          "status": "confirmed",
+          "kg": 12.5
+        }
+      ],
+      "series": {
+        "crop": "tomato"
+      }
+    },
+    "expected": {
+      "rules": "0.3.0",
+      "mode": "strict",
+      "plot": "tomato-b",
+      "fruit": {
+        "change": null,
+        "reason": "series_required",
+        "evidence": [
+          "A@1",
+          "B@1",
+          "C@1",
+          "D@1"
+        ],
+        "available_series": [
+          {
+            "plant_set": "b-1",
+            "crop": "tomato",
+            "cycle": "c1",
+            "method": "eye",
+            "method_version": "1"
+          },
+          {
+            "plant_set": "b-2",
+            "crop": "tomato",
+            "cycle": "c1",
+            "method": "eye",
+            "method_version": "1"
+          }
+        ]
+      },
+      "harvest": {
+        "confirmed_kg": 12.5,
+        "reason": "confirmed",
+        "included": [
+          "R@1"
+        ],
+        "excluded": []
+      },
+      "checks": [
+        "select_series"
+      ],
+      "series": {
+        "crop": "tomato"
+      }
+    }
+  },
+  {
+    "name": "reviewer selects the first reading",
+    "input": {
+      "plot": "tomato-b",
+      "observations": [
+        {
+          "id": "A",
+          "crop": "tomato",
+          "cycle": "c1",
+          "method": "eye",
+          "method_version": "1",
+          "revision": 1,
+          "at": "2027-02-01T09:00:00+09:00",
+          "plant_set": "b-1",
+          "plants": 8,
+          "fruit_count": 90,
+          "survey_id": "first"
+        },
+        {
+          "id": "C",
+          "crop": "tomato",
+          "cycle": "c1",
+          "method": "eye",
+          "method_version": "1",
+          "revision": 1,
+          "at": "2027-02-01T00:00:00.001Z",
+          "plant_set": "b-1",
+          "plants": 8,
+          "fruit_count": 70,
+          "survey_id": "first"
+        },
+        {
+          "id": "B",
+          "crop": "tomato",
+          "cycle": "c1",
+          "method": "eye",
+          "method_version": "1",
+          "revision": 1,
+          "at": "2027-02-08T09:00:00+09:00",
+          "plant_set": "b-1",
+          "plants": 8,
+          "fruit_count": 75,
+          "survey_id": "second"
+        }
+      ],
+      "harvest_reports": [
+        {
+          "id": "R",
+          "revision": 1,
+          "status": "confirmed",
+          "kg": 12.5
+        }
+      ],
+      "resolution": {
+        "survey_id": "first",
+        "accepted": "A@1",
+        "rejected": [
+          "C@1"
+        ],
+        "reason": "duplicate_count",
+        "resolved_by": "reviewer"
+      }
+    },
+    "expected": {
+      "rules": "0.3.0",
+      "mode": "strict",
+      "plot": "tomato-b",
+      "fruit": {
+        "change": -15,
+        "reason": "comparable",
+        "evidence": [
+          "A@1",
+          "B@1"
+        ],
+        "resolution": {
+          "survey_id": "first",
+          "accepted": "A@1",
+          "rejected": [
+            "C@1"
+          ],
+          "reason": "duplicate_count",
+          "resolved_by": "reviewer"
+        }
+      },
+      "harvest": {
+        "confirmed_kg": 12.5,
+        "reason": "confirmed",
+        "included": [
+          "R@1"
+        ],
+        "excluded": []
+      },
+      "checks": []
+    }
+  },
+  {
+    "name": "reviewer selects the other reading",
+    "input": {
+      "plot": "tomato-b",
+      "observations": [
+        {
+          "id": "A",
+          "crop": "tomato",
+          "cycle": "c1",
+          "method": "eye",
+          "method_version": "1",
+          "revision": 1,
+          "at": "2027-02-01T09:00:00+09:00",
+          "plant_set": "b-1",
+          "plants": 8,
+          "fruit_count": 90,
+          "survey_id": "first"
+        },
+        {
+          "id": "C",
+          "crop": "tomato",
+          "cycle": "c1",
+          "method": "eye",
+          "method_version": "1",
+          "revision": 1,
+          "at": "2027-02-01T00:00:00.001Z",
+          "plant_set": "b-1",
+          "plants": 8,
+          "fruit_count": 70,
+          "survey_id": "first"
+        },
+        {
+          "id": "B",
+          "crop": "tomato",
+          "cycle": "c1",
+          "method": "eye",
+          "method_version": "1",
+          "revision": 1,
+          "at": "2027-02-08T09:00:00+09:00",
+          "plant_set": "b-1",
+          "plants": 8,
+          "fruit_count": 75,
+          "survey_id": "second"
+        }
+      ],
+      "harvest_reports": [
+        {
+          "id": "R",
+          "revision": 1,
+          "status": "confirmed",
+          "kg": 12.5
+        }
+      ],
+      "resolution": {
+        "survey_id": "first",
+        "accepted": "C@1",
+        "rejected": [
+          "A@1"
+        ],
+        "reason": "duplicate_count",
+        "resolved_by": "reviewer"
+      }
+    },
+    "expected": {
+      "rules": "0.3.0",
+      "mode": "strict",
+      "plot": "tomato-b",
+      "fruit": {
+        "change": 5,
+        "reason": "comparable",
+        "evidence": [
+          "C@1",
+          "B@1"
+        ],
+        "resolution": {
+          "survey_id": "first",
+          "accepted": "C@1",
+          "rejected": [
+            "A@1"
+          ],
+          "reason": "duplicate_count",
+          "resolved_by": "reviewer"
+        }
+      },
+      "harvest": {
+        "confirmed_kg": 12.5,
+        "reason": "confirmed",
+        "included": [
+          "R@1"
+        ],
+        "excluded": []
+      },
+      "checks": []
+    }
+  },
+  {
+    "name": "correcting a value does not remove a duplicate",
+    "input": {
+      "plot": "tomato-b",
+      "observations": [
+        {
+          "id": "A",
+          "crop": "tomato",
+          "cycle": "c1",
+          "method": "eye",
+          "method_version": "1",
+          "revision": 1,
+          "at": "2027-02-01T09:00:00+09:00",
+          "plant_set": "b-1",
+          "plants": 8,
+          "fruit_count": 90,
+          "survey_id": "first"
+        },
+        {
+          "id": "C",
+          "crop": "tomato",
+          "cycle": "c1",
+          "method": "eye",
+          "method_version": "1",
+          "revision": 1,
+          "at": "2027-02-01T00:00:00.001Z",
+          "plant_set": "b-1",
+          "plants": 8,
+          "fruit_count": 70,
+          "survey_id": "first"
+        },
+        {
+          "id": "B",
+          "crop": "tomato",
+          "cycle": "c1",
+          "method": "eye",
+          "method_version": "1",
+          "revision": 1,
+          "at": "2027-02-08T09:00:00+09:00",
+          "plant_set": "b-1",
+          "plants": 8,
+          "fruit_count": 75,
+          "survey_id": "second"
+        },
+        {
+          "id": "C",
+          "crop": "tomato",
+          "cycle": "c1",
+          "method": "eye",
+          "method_version": "1",
+          "revision": 2,
+          "at": "2027-02-01T00:00:00.001Z",
+          "plant_set": "b-1",
+          "plants": 8,
+          "fruit_count": 90,
+          "survey_id": "first"
+        }
+      ],
+      "harvest_reports": [
+        {
+          "id": "R",
+          "revision": 1,
+          "status": "confirmed",
+          "kg": 12.5
+        }
+      ]
+    },
+    "expected": {
+      "rules": "0.3.0",
+      "mode": "strict",
+      "plot": "tomato-b",
+      "fruit": {
+        "change": null,
+        "reason": "ambiguous_observation",
+        "evidence": [
+          "A@1",
+          "C@2",
+          "B@1"
+        ],
+        "superseded": [
+          "C@1"
+        ]
+      },
+      "harvest": {
+        "confirmed_kg": 12.5,
+        "reason": "confirmed",
+        "included": [
+          "R@1"
+        ],
+        "excluded": []
+      },
+      "checks": [
+        "verify_observation"
+      ]
+    }
+  },
+  {
+    "name": "a revision invalidates the old review",
+    "input": {
+      "plot": "tomato-b",
+      "observations": [
+        {
+          "id": "A",
+          "crop": "tomato",
+          "cycle": "c1",
+          "method": "eye",
+          "method_version": "1",
+          "revision": 1,
+          "at": "2027-02-01T09:00:00+09:00",
+          "plant_set": "b-1",
+          "plants": 8,
+          "fruit_count": 90,
+          "survey_id": "first"
+        },
+        {
+          "id": "C",
+          "crop": "tomato",
+          "cycle": "c1",
+          "method": "eye",
+          "method_version": "1",
+          "revision": 1,
+          "at": "2027-02-01T00:00:00.001Z",
+          "plant_set": "b-1",
+          "plants": 8,
+          "fruit_count": 70,
+          "survey_id": "first"
+        },
+        {
+          "id": "B",
+          "crop": "tomato",
+          "cycle": "c1",
+          "method": "eye",
+          "method_version": "1",
+          "revision": 1,
+          "at": "2027-02-08T09:00:00+09:00",
+          "plant_set": "b-1",
+          "plants": 8,
+          "fruit_count": 75,
+          "survey_id": "second"
+        },
+        {
+          "id": "C",
+          "crop": "tomato",
+          "cycle": "c1",
+          "method": "eye",
+          "method_version": "1",
+          "revision": 2,
+          "at": "2027-02-01T00:00:00.001Z",
+          "plant_set": "b-1",
+          "plants": 8,
+          "fruit_count": 90,
+          "survey_id": "first"
+        }
+      ],
+      "harvest_reports": [
+        {
+          "id": "R",
+          "revision": 1,
+          "status": "confirmed",
+          "kg": 12.5
+        }
+      ],
+      "resolution": {
+        "survey_id": "first",
+        "accepted": "A@1",
+        "rejected": [
+          "C@1"
+        ],
+        "reason": "duplicate_count",
+        "resolved_by": "reviewer"
+      }
+    },
+    "expected": {
+      "rules": "0.3.0",
+      "mode": "strict",
+      "plot": "tomato-b",
+      "fruit": {
+        "change": null,
+        "reason": "invalid_resolution",
+        "evidence": [
+          "A@1",
+          "B@1",
+          "C@2"
+        ],
+        "superseded": [
+          "C@1"
+        ]
+      },
+      "harvest": {
+        "confirmed_kg": 12.5,
+        "reason": "confirmed",
+        "included": [
+          "R@1"
+        ],
+        "excluded": []
+      },
+      "checks": [
+        "review_resolution"
+      ]
+    }
+  },
+  {
+    "name": "reviewer checks the current versions",
+    "input": {
+      "plot": "tomato-b",
+      "observations": [
+        {
+          "id": "A",
+          "crop": "tomato",
+          "cycle": "c1",
+          "method": "eye",
+          "method_version": "1",
+          "revision": 1,
+          "at": "2027-02-01T09:00:00+09:00",
+          "plant_set": "b-1",
+          "plants": 8,
+          "fruit_count": 90,
+          "survey_id": "first"
+        },
+        {
+          "id": "C",
+          "crop": "tomato",
+          "cycle": "c1",
+          "method": "eye",
+          "method_version": "1",
+          "revision": 1,
+          "at": "2027-02-01T00:00:00.001Z",
+          "plant_set": "b-1",
+          "plants": 8,
+          "fruit_count": 70,
+          "survey_id": "first"
+        },
+        {
+          "id": "B",
+          "crop": "tomato",
+          "cycle": "c1",
+          "method": "eye",
+          "method_version": "1",
+          "revision": 1,
+          "at": "2027-02-08T09:00:00+09:00",
+          "plant_set": "b-1",
+          "plants": 8,
+          "fruit_count": 75,
+          "survey_id": "second"
+        },
+        {
+          "id": "C",
+          "crop": "tomato",
+          "cycle": "c1",
+          "method": "eye",
+          "method_version": "1",
+          "revision": 2,
+          "at": "2027-02-01T00:00:00.001Z",
+          "plant_set": "b-1",
+          "plants": 8,
+          "fruit_count": 90,
+          "survey_id": "first"
+        }
+      ],
+      "harvest_reports": [
+        {
+          "id": "R",
+          "revision": 1,
+          "status": "confirmed",
+          "kg": 12.5
+        }
+      ],
+      "resolution": {
+        "survey_id": "first",
+        "accepted": "A@1",
+        "rejected": [
+          "C@2"
+        ],
+        "reason": "duplicate_count",
+        "resolved_by": "reviewer"
+      }
+    },
+    "expected": {
+      "rules": "0.3.0",
+      "mode": "strict",
+      "plot": "tomato-b",
+      "fruit": {
+        "change": -15,
+        "reason": "comparable",
+        "evidence": [
+          "A@1",
+          "B@1"
+        ],
+        "resolution": {
+          "survey_id": "first",
+          "accepted": "A@1",
+          "rejected": [
+            "C@2"
+          ],
+          "reason": "duplicate_count",
+          "resolved_by": "reviewer"
+        },
+        "superseded": [
+          "C@1"
+        ]
+      },
+      "harvest": {
+        "confirmed_kg": 12.5,
+        "reason": "confirmed",
+        "included": [
+          "R@1"
+        ],
+        "excluded": []
+      },
+      "checks": []
+    }
+  },
+  {
+    "name": "missing reviewer",
+    "input": {
+      "plot": "tomato-b",
+      "observations": [
+        {
+          "id": "A",
+          "crop": "tomato",
+          "cycle": "c1",
+          "method": "eye",
+          "method_version": "1",
+          "revision": 1,
+          "at": "2027-02-01T09:00:00+09:00",
+          "plant_set": "b-1",
+          "plants": 8,
+          "fruit_count": 90,
+          "survey_id": "first"
+        },
+        {
+          "id": "C",
+          "crop": "tomato",
+          "cycle": "c1",
+          "method": "eye",
+          "method_version": "1",
+          "revision": 1,
+          "at": "2027-02-01T00:00:00.001Z",
+          "plant_set": "b-1",
+          "plants": 8,
+          "fruit_count": 70,
+          "survey_id": "first"
+        },
+        {
+          "id": "B",
+          "crop": "tomato",
+          "cycle": "c1",
+          "method": "eye",
+          "method_version": "1",
+          "revision": 1,
+          "at": "2027-02-08T09:00:00+09:00",
+          "plant_set": "b-1",
+          "plants": 8,
+          "fruit_count": 75,
+          "survey_id": "second"
+        }
+      ],
+      "harvest_reports": [
+        {
+          "id": "R",
+          "revision": 1,
+          "status": "confirmed",
+          "kg": 12.5
+        }
+      ],
+      "resolution": {
+        "survey_id": "first",
+        "accepted": "A@1",
+        "rejected": [
+          "C@1"
+        ],
+        "reason": "duplicate_count",
+        "resolved_by": " "
+      }
+    },
+    "expected": {
+      "rules": "0.3.0",
+      "mode": "strict",
+      "plot": "tomato-b",
+      "fruit": {
+        "change": null,
+        "reason": "invalid_resolution",
+        "evidence": [
+          "A@1",
+          "B@1",
+          "C@1"
+        ]
+      },
+      "harvest": {
+        "confirmed_kg": 12.5,
+        "reason": "confirmed",
+        "included": [
+          "R@1"
+        ],
+        "excluded": []
+      },
+      "checks": [
+        "review_resolution"
+      ]
+    }
+  },
+  {
+    "name": "other survey",
+    "input": {
+      "plot": "tomato-b",
+      "observations": [
+        {
+          "id": "A",
+          "crop": "tomato",
+          "cycle": "c1",
+          "method": "eye",
+          "method_version": "1",
+          "revision": 1,
+          "at": "2027-02-01T09:00:00+09:00",
+          "plant_set": "b-1",
+          "plants": 8,
+          "fruit_count": 90,
+          "survey_id": "first"
+        },
+        {
+          "id": "C",
+          "crop": "tomato",
+          "cycle": "c1",
+          "method": "eye",
+          "method_version": "1",
+          "revision": 1,
+          "at": "2027-02-01T00:00:00.001Z",
+          "plant_set": "b-1",
+          "plants": 8,
+          "fruit_count": 70,
+          "survey_id": "first"
+        },
+        {
+          "id": "B",
+          "crop": "tomato",
+          "cycle": "c1",
+          "method": "eye",
+          "method_version": "1",
+          "revision": 1,
+          "at": "2027-02-08T09:00:00+09:00",
+          "plant_set": "b-1",
+          "plants": 8,
+          "fruit_count": 75,
+          "survey_id": "second"
+        }
+      ],
+      "harvest_reports": [
+        {
+          "id": "R",
+          "revision": 1,
+          "status": "confirmed",
+          "kg": 12.5
+        }
+      ],
+      "resolution": {
+        "survey_id": "second",
+        "accepted": "A@1",
+        "rejected": [
+          "C@1"
+        ],
+        "reason": "duplicate_count",
+        "resolved_by": "reviewer"
+      }
+    },
+    "expected": {
+      "rules": "0.3.0",
+      "mode": "strict",
+      "plot": "tomato-b",
+      "fruit": {
+        "change": null,
+        "reason": "invalid_resolution",
+        "evidence": [
+          "A@1",
+          "B@1",
+          "C@1"
+        ]
+      },
+      "harvest": {
+        "confirmed_kg": 12.5,
+        "reason": "confirmed",
+        "included": [
+          "R@1"
+        ],
+        "excluded": []
+      },
+      "checks": [
+        "review_resolution"
+      ]
+    }
+  },
+  {
+    "name": "incomplete review",
+    "input": {
+      "plot": "tomato-b",
+      "observations": [
+        {
+          "id": "A",
+          "crop": "tomato",
+          "cycle": "c1",
+          "method": "eye",
+          "method_version": "1",
+          "revision": 1,
+          "at": "2027-02-01T09:00:00+09:00",
+          "plant_set": "b-1",
+          "plants": 8,
+          "fruit_count": 90,
+          "survey_id": "first"
+        },
+        {
+          "id": "C",
+          "crop": "tomato",
+          "cycle": "c1",
+          "method": "eye",
+          "method_version": "1",
+          "revision": 1,
+          "at": "2027-02-01T00:00:00.001Z",
+          "plant_set": "b-1",
+          "plants": 8,
+          "fruit_count": 70,
+          "survey_id": "first"
+        },
+        {
+          "id": "B",
+          "crop": "tomato",
+          "cycle": "c1",
+          "method": "eye",
+          "method_version": "1",
+          "revision": 1,
+          "at": "2027-02-08T09:00:00+09:00",
+          "plant_set": "b-1",
+          "plants": 8,
+          "fruit_count": 75,
+          "survey_id": "second"
+        }
+      ],
+      "harvest_reports": [
+        {
+          "id": "R",
+          "revision": 1,
+          "status": "confirmed",
+          "kg": 12.5
+        }
+      ],
+      "resolution": {
+        "survey_id": "first",
+        "accepted": "A@1",
+        "rejected": [],
+        "reason": "duplicate_count",
+        "resolved_by": "reviewer"
+      }
+    },
+    "expected": {
+      "rules": "0.3.0",
+      "mode": "strict",
+      "plot": "tomato-b",
+      "fruit": {
+        "change": null,
+        "reason": "invalid_resolution",
+        "evidence": [
+          "A@1",
+          "B@1",
+          "C@1"
+        ]
+      },
+      "harvest": {
+        "confirmed_kg": 12.5,
+        "reason": "confirmed",
+        "included": [
+          "R@1"
+        ],
+        "excluded": []
+      },
+      "checks": [
+        "review_resolution"
+      ]
+    }
+  },
+  {
+    "name": "cannot reject the accepted record",
+    "input": {
+      "plot": "tomato-b",
+      "observations": [
+        {
+          "id": "A",
+          "crop": "tomato",
+          "cycle": "c1",
+          "method": "eye",
+          "method_version": "1",
+          "revision": 1,
+          "at": "2027-02-01T09:00:00+09:00",
+          "plant_set": "b-1",
+          "plants": 8,
+          "fruit_count": 90,
+          "survey_id": "first"
+        },
+        {
+          "id": "C",
+          "crop": "tomato",
+          "cycle": "c1",
+          "method": "eye",
+          "method_version": "1",
+          "revision": 1,
+          "at": "2027-02-01T00:00:00.001Z",
+          "plant_set": "b-1",
+          "plants": 8,
+          "fruit_count": 70,
+          "survey_id": "first"
+        },
+        {
+          "id": "B",
+          "crop": "tomato",
+          "cycle": "c1",
+          "method": "eye",
+          "method_version": "1",
+          "revision": 1,
+          "at": "2027-02-08T09:00:00+09:00",
+          "plant_set": "b-1",
+          "plants": 8,
+          "fruit_count": 75,
+          "survey_id": "second"
+        }
+      ],
+      "harvest_reports": [
+        {
+          "id": "R",
+          "revision": 1,
+          "status": "confirmed",
+          "kg": 12.5
+        }
+      ],
+      "resolution": {
+        "survey_id": "first",
+        "accepted": "A@1",
+        "rejected": [
+          "A@1"
+        ],
+        "reason": "duplicate_count",
+        "resolved_by": "reviewer"
+      }
+    },
+    "expected": {
+      "rules": "0.3.0",
+      "mode": "strict",
+      "plot": "tomato-b",
+      "fruit": {
+        "change": null,
+        "reason": "invalid_resolution",
+        "evidence": [
+          "A@1",
+          "B@1",
+          "C@1"
+        ]
+      },
+      "harvest": {
+        "confirmed_kg": 12.5,
+        "reason": "confirmed",
+        "included": [
+          "R@1"
+        ],
+        "excluded": []
+      },
+      "checks": [
+        "review_resolution"
+      ]
+    }
+  },
+  {
+    "name": "unknown decision reason",
+    "input": {
+      "plot": "tomato-b",
+      "observations": [
+        {
+          "id": "A",
+          "crop": "tomato",
+          "cycle": "c1",
+          "method": "eye",
+          "method_version": "1",
+          "revision": 1,
+          "at": "2027-02-01T09:00:00+09:00",
+          "plant_set": "b-1",
+          "plants": 8,
+          "fruit_count": 90,
+          "survey_id": "first"
+        },
+        {
+          "id": "C",
+          "crop": "tomato",
+          "cycle": "c1",
+          "method": "eye",
+          "method_version": "1",
+          "revision": 1,
+          "at": "2027-02-01T00:00:00.001Z",
+          "plant_set": "b-1",
+          "plants": 8,
+          "fruit_count": 70,
+          "survey_id": "first"
+        },
+        {
+          "id": "B",
+          "crop": "tomato",
+          "cycle": "c1",
+          "method": "eye",
+          "method_version": "1",
+          "revision": 1,
+          "at": "2027-02-08T09:00:00+09:00",
+          "plant_set": "b-1",
+          "plants": 8,
+          "fruit_count": 75,
+          "survey_id": "second"
+        }
+      ],
+      "harvest_reports": [
+        {
+          "id": "R",
+          "revision": 1,
+          "status": "confirmed",
+          "kg": 12.5
+        }
+      ],
+      "resolution": {
+        "survey_id": "first",
+        "accepted": "A@1",
+        "rejected": [
+          "C@1"
+        ],
+        "reason": "higher_count",
+        "resolved_by": "reviewer"
+      }
+    },
+    "expected": {
+      "rules": "0.3.0",
+      "mode": "strict",
+      "plot": "tomato-b",
+      "fruit": {
+        "change": null,
+        "reason": "invalid_resolution",
+        "evidence": [
+          "A@1",
+          "B@1",
+          "C@1"
+        ]
+      },
+      "harvest": {
+        "confirmed_kg": 12.5,
+        "reason": "confirmed",
+        "included": [
+          "R@1"
+        ],
+        "excluded": []
+      },
+      "checks": [
+        "review_resolution"
+      ]
+    }
+  },
+  {
+    "name": "explicit null review",
+    "input": {
+      "plot": "tomato-b",
+      "observations": [
+        {
+          "id": "A",
+          "crop": "tomato",
+          "cycle": "c1",
+          "method": "eye",
+          "method_version": "1",
+          "revision": 1,
+          "at": "2027-02-01T09:00:00+09:00",
+          "plant_set": "b-1",
+          "plants": 8,
+          "fruit_count": 90,
+          "survey_id": "first"
+        },
+        {
+          "id": "C",
+          "crop": "tomato",
+          "cycle": "c1",
+          "method": "eye",
+          "method_version": "1",
+          "revision": 1,
+          "at": "2027-02-01T00:00:00.001Z",
+          "plant_set": "b-1",
+          "plants": 8,
+          "fruit_count": 70,
+          "survey_id": "first"
+        },
+        {
+          "id": "B",
+          "crop": "tomato",
+          "cycle": "c1",
+          "method": "eye",
+          "method_version": "1",
+          "revision": 1,
+          "at": "2027-02-08T09:00:00+09:00",
+          "plant_set": "b-1",
+          "plants": 8,
+          "fruit_count": 75,
+          "survey_id": "second"
+        }
+      ],
+      "harvest_reports": [
+        {
+          "id": "R",
+          "revision": 1,
+          "status": "confirmed",
+          "kg": 12.5
+        }
+      ],
+      "resolution": null
+    },
+    "expected": {
+      "rules": "0.3.0",
+      "mode": "strict",
+      "plot": "tomato-b",
+      "fruit": {
+        "change": null,
+        "reason": "invalid_resolution",
+        "evidence": [
+          "A@1",
+          "B@1",
+          "C@1"
+        ]
+      },
+      "harvest": {
+        "confirmed_kg": 12.5,
+        "reason": "confirmed",
+        "included": [
+          "R@1"
+        ],
+        "excluded": []
+      },
+      "checks": [
+        "review_resolution"
+      ]
+    }
+  },
+  {
+    "name": "different protocol cannot be dismissed as a duplicate",
+    "input": {
+      "plot": "tomato-b",
+      "observations": [
+        {
+          "id": "A",
+          "crop": "tomato",
+          "cycle": "c1",
+          "method": "eye",
+          "method_version": "1",
+          "revision": 1,
+          "at": "2027-02-01T09:00:00+09:00",
+          "plant_set": "b-1",
+          "plants": 8,
+          "fruit_count": 90,
+          "survey_id": "first"
+        },
+        {
+          "id": "C",
+          "crop": "tomato",
+          "cycle": "c1",
+          "method": "eye",
+          "method_version": "2",
+          "revision": 1,
+          "at": "2027-02-01T00:00:00.001Z",
+          "plant_set": "b-1",
+          "plants": 8,
+          "fruit_count": 70,
+          "survey_id": "first"
+        },
+        {
+          "id": "B",
+          "crop": "tomato",
+          "cycle": "c1",
+          "method": "eye",
+          "method_version": "1",
+          "revision": 1,
+          "at": "2027-02-08T09:00:00+09:00",
+          "plant_set": "b-1",
+          "plants": 8,
+          "fruit_count": 75,
+          "survey_id": "second"
+        }
+      ],
+      "harvest_reports": [
+        {
+          "id": "R",
+          "revision": 1,
+          "status": "confirmed",
+          "kg": 12.5
+        }
+      ],
+      "resolution": {
+        "survey_id": "first",
+        "accepted": "A@1",
+        "rejected": [
+          "C@1"
+        ],
+        "reason": "duplicate_count",
+        "resolved_by": "reviewer"
+      }
+    },
+    "expected": {
+      "rules": "0.3.0",
+      "mode": "strict",
+      "plot": "tomato-b",
+      "fruit": {
+        "change": null,
+        "reason": "invalid_resolution",
+        "evidence": [
+          "A@1",
+          "B@1",
+          "C@1"
+        ]
+      },
+      "harvest": {
+        "confirmed_kg": 12.5,
+        "reason": "confirmed",
+        "included": [
+          "R@1"
+        ],
+        "excluded": []
+      },
+      "checks": [
+        "review_resolution"
+      ]
+    }
+  },
+  {
+    "name": "two surveys at the same instant cannot be merged",
+    "input": {
+      "plot": "tomato-b",
+      "observations": [
+        {
+          "id": "A",
+          "crop": "tomato",
+          "cycle": "c1",
+          "method": "eye",
+          "method_version": "1",
+          "revision": 1,
+          "at": "2027-02-01T09:00:00+09:00",
+          "plant_set": "b-1",
+          "plants": 8,
+          "fruit_count": 90,
+          "survey_id": "first"
+        },
+        {
+          "id": "C",
+          "crop": "tomato",
+          "cycle": "c1",
+          "method": "eye",
+          "method_version": "1",
+          "revision": 1,
+          "at": "2027-02-01T09:00:00+09:00",
+          "plant_set": "b-1",
+          "plants": 8,
+          "fruit_count": 70,
+          "survey_id": "third"
+        },
+        {
+          "id": "B",
+          "crop": "tomato",
+          "cycle": "c1",
+          "method": "eye",
+          "method_version": "1",
+          "revision": 1,
+          "at": "2027-02-08T09:00:00+09:00",
+          "plant_set": "b-1",
+          "plants": 8,
+          "fruit_count": 75,
+          "survey_id": "second"
+        }
+      ],
+      "harvest_reports": [
+        {
+          "id": "R",
+          "revision": 1,
+          "status": "confirmed",
+          "kg": 12.5
+        }
+      ],
+      "resolution": {
+        "survey_id": "first",
+        "accepted": "A@1",
+        "rejected": [
+          "C@1"
+        ],
+        "reason": "duplicate_count",
+        "resolved_by": "reviewer"
+      }
+    },
+    "expected": {
+      "rules": "0.3.0",
+      "mode": "strict",
+      "plot": "tomato-b",
+      "fruit": {
+        "change": null,
+        "reason": "invalid_resolution",
+        "evidence": [
+          "A@1",
+          "B@1",
+          "C@1"
+        ]
+      },
+      "harvest": {
+        "confirmed_kg": 12.5,
+        "reason": "confirmed",
+        "included": [
+          "R@1"
+        ],
+        "excluded": []
+      },
+      "checks": [
+        "review_resolution"
+      ]
+    }
+  },
+  {
+    "name": "all rejected references are sorted",
+    "input": {
+      "plot": "tomato-b",
+      "observations": [
+        {
+          "id": "A",
+          "crop": "tomato",
+          "cycle": "c1",
+          "method": "eye",
+          "method_version": "1",
+          "revision": 1,
+          "at": "2027-02-01T09:00:00+09:00",
+          "plant_set": "b-1",
+          "plants": 8,
+          "fruit_count": 90,
+          "survey_id": "first"
+        },
+        {
+          "id": "C",
+          "crop": "tomato",
+          "cycle": "c1",
+          "method": "eye",
+          "method_version": "1",
+          "revision": 1,
+          "at": "2027-02-01T00:00:00.001Z",
+          "plant_set": "b-1",
+          "plants": 8,
+          "fruit_count": 70,
+          "survey_id": "first"
+        },
+        {
+          "id": "B",
+          "crop": "tomato",
+          "cycle": "c1",
+          "method": "eye",
+          "method_version": "1",
+          "revision": 1,
+          "at": "2027-02-08T09:00:00+09:00",
+          "plant_set": "b-1",
+          "plants": 8,
+          "fruit_count": 75,
+          "survey_id": "second"
+        },
+        {
+          "id": "D",
+          "crop": "tomato",
+          "cycle": "c1",
+          "method": "eye",
+          "method_version": "1",
+          "revision": 1,
+          "at": "2027-02-01T09:00:00+09:00",
+          "plant_set": "b-1",
+          "plants": 8,
+          "fruit_count": 90,
+          "survey_id": "first"
+        }
+      ],
+      "harvest_reports": [
+        {
+          "id": "R",
+          "revision": 1,
+          "status": "confirmed",
+          "kg": 12.5
+        }
+      ],
+      "resolution": {
+        "survey_id": "first",
+        "accepted": "A@1",
+        "rejected": [
+          "D@1",
+          "C@1"
+        ],
+        "reason": "duplicate_count",
+        "resolved_by": "reviewer"
+      }
+    },
+    "expected": {
+      "rules": "0.3.0",
+      "mode": "strict",
+      "plot": "tomato-b",
+      "fruit": {
+        "change": -15,
+        "reason": "comparable",
+        "evidence": [
+          "A@1",
+          "B@1"
+        ],
+        "resolution": {
+          "survey_id": "first",
+          "accepted": "A@1",
+          "rejected": [
+            "C@1",
+            "D@1"
+          ],
+          "reason": "duplicate_count",
+          "resolved_by": "reviewer"
+        }
+      },
+      "harvest": {
+        "confirmed_kg": 12.5,
+        "reason": "confirmed",
+        "included": [
+          "R@1"
+        ],
+        "excluded": []
+      },
+      "checks": []
+    }
+  }
+]

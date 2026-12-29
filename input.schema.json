@@ -1,0 +1,192 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://cte-agri.com/schemas/nounou/cetra/input/0.3",
+  "type": "object",
+  "properties": {
+    "plot": {
+      "$ref": "#/$defs/id"
+    },
+    "mode": {
+      "enum": ["strict", "compat"],
+      "default": "strict"
+    },
+    "series": {
+      "$ref": "#/$defs/series"
+    },
+    "observations": {
+      "type": "array",
+      "items": {
+        "$ref": "#/$defs/observation"
+      }
+    },
+    "harvest_reports": {
+      "type": "array",
+      "items": {
+        "$ref": "#/$defs/report"
+      }
+    },
+    "resolution": {
+      "$ref": "#/$defs/resolution"
+    }
+  },
+  "required": ["plot"],
+  "additionalProperties": true,
+  "if": {
+    "properties": {
+      "mode": {
+        "const": "strict"
+      }
+    }
+  },
+  "then": {
+    "properties": {
+      "observations": {
+        "items": {
+          "required": ["crop", "cycle", "method", "method_version"]
+        }
+      }
+    }
+  },
+  "$defs": {
+    "id": {
+      "type": "string",
+      "minLength": 1,
+      "pattern": "^(?![\\s\\uFEFF])[\\s\\S]*(?<![\\s\\uFEFF])$"
+    },
+    "positive": {
+      "type": "integer",
+      "minimum": 1,
+      "maximum": 9007199254740991
+    },
+    "series": {
+      "type": "object",
+      "properties": {
+        "plant_set": {
+          "$ref": "#/$defs/id"
+        },
+        "crop": {
+          "$ref": "#/$defs/id"
+        },
+        "cycle": {
+          "$ref": "#/$defs/id"
+        },
+        "method": {
+          "$ref": "#/$defs/id"
+        },
+        "method_version": {
+          "$ref": "#/$defs/id"
+        }
+      },
+      "required": [],
+      "additionalProperties": false,
+      "minProperties": 1,
+      "dependentRequired": {
+        "method": ["method_version"],
+        "method_version": ["method"]
+      }
+    },
+    "observation": {
+      "type": "object",
+      "properties": {
+        "id": {
+          "$ref": "#/$defs/id"
+        },
+        "revision": {
+          "$ref": "#/$defs/positive"
+        },
+        "plot": {
+          "$ref": "#/$defs/id"
+        },
+        "at": {
+          "type": "string",
+          "pattern": "^[1-9][0-9]{3}-(0[1-9]|1[0-2])-(0[1-9]|[12][0-9]|3[01])T([01][0-9]|2[0-3]):[0-5][0-9]:[0-5][0-9](\\.[0-9]{1,6})?(Z|[+-]([01][0-9]|2[0-3]):[0-5][0-9])$"
+        },
+        "plant_set": {
+          "$ref": "#/$defs/id"
+        },
+        "crop": {
+          "$ref": "#/$defs/id"
+        },
+        "cycle": {
+          "$ref": "#/$defs/id"
+        },
+        "method": {
+          "$ref": "#/$defs/id"
+        },
+        "method_version": {
+          "$ref": "#/$defs/id"
+        },
+        "survey_id": {
+          "$ref": "#/$defs/id"
+        },
+        "plants": {
+          "$ref": "#/$defs/positive"
+        },
+        "fruit_count": {
+          "type": ["integer", "null"],
+          "minimum": 0,
+          "maximum": 9007199254740991
+        }
+      },
+      "required": ["id", "revision", "at", "plants", "plant_set", "fruit_count"],
+      "additionalProperties": true,
+      "dependentRequired": {
+        "method": ["method_version"],
+        "method_version": ["method"]
+      }
+    },
+    "report": {
+      "type": "object",
+      "properties": {
+        "id": {
+          "$ref": "#/$defs/id"
+        },
+        "revision": {
+          "$ref": "#/$defs/positive"
+        },
+        "plot": {
+          "$ref": "#/$defs/id"
+        },
+        "status": {
+          "enum": ["draft", "confirmed"]
+        },
+        "kg": {
+          "type": "number",
+          "minimum": 0,
+          "maximum": 1000000000
+        }
+      },
+      "required": ["id", "revision", "status", "kg"],
+      "additionalProperties": true
+    },
+    "resolution": {
+      "type": "object",
+      "properties": {
+        "survey_id": {
+          "$ref": "#/$defs/id"
+        },
+        "accepted": {
+          "type": "string",
+          "pattern": "^[\\s\\S]+@[1-9][0-9]*$"
+        },
+        "rejected": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "pattern": "^[\\s\\S]+@[1-9][0-9]*$"
+          },
+          "minItems": 1,
+          "uniqueItems": true
+        },
+        "reason": {
+          "const": "duplicate_count"
+        },
+        "resolved_by": {
+          "$ref": "#/$defs/id"
+        }
+      },
+      "required": ["survey_id", "accepted", "rejected", "reason", "resolved_by"],
+      "additionalProperties": false
+    }
+  }
+}

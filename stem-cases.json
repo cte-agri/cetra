@@ -1,0 +1,1053 @@
+[
+  {
+    "name": "equal weights for two growing plants",
+    "input": {
+      "observations": [
+        {
+          "house": "h",
+          "cycle": "c",
+          "method": "caliper",
+          "method_version": "1",
+          "id": "a",
+          "month": "2026-11",
+          "plant_id": "P",
+          "stem_diameter": 8,
+          "unit": "mm"
+        },
+        {
+          "house": "h",
+          "cycle": "c",
+          "method": "caliper",
+          "method_version": "1",
+          "id": "b1",
+          "month": "2026-11",
+          "plant_id": "Q",
+          "stem_diameter": 12,
+          "unit": "mm"
+        },
+        {
+          "house": "h",
+          "cycle": "c",
+          "method": "caliper",
+          "method_version": "1",
+          "id": "b2",
+          "month": "2026-11",
+          "plant_id": "Q",
+          "stem_diameter": 12,
+          "unit": "mm"
+        },
+        {
+          "house": "h",
+          "cycle": "c",
+          "method": "caliper",
+          "method_version": "1",
+          "id": "b3",
+          "month": "2026-11",
+          "plant_id": "Q",
+          "stem_diameter": 12,
+          "unit": "mm"
+        },
+        {
+          "house": "h",
+          "cycle": "c",
+          "method": "caliper",
+          "method_version": "1",
+          "id": "b4",
+          "month": "2026-11",
+          "plant_id": "Q",
+          "stem_diameter": 12,
+          "unit": "mm"
+        },
+        {
+          "house": "h",
+          "cycle": "c",
+          "method": "caliper",
+          "method_version": "1",
+          "id": "b5",
+          "month": "2026-11",
+          "plant_id": "Q",
+          "stem_diameter": 12,
+          "unit": "mm"
+        },
+        {
+          "house": "h",
+          "cycle": "c",
+          "method": "caliper",
+          "method_version": "1",
+          "id": "b6",
+          "month": "2026-11",
+          "plant_id": "Q",
+          "stem_diameter": 12,
+          "unit": "mm"
+        },
+        {
+          "house": "h",
+          "cycle": "c",
+          "method": "caliper",
+          "method_version": "1",
+          "id": "b7",
+          "month": "2026-11",
+          "plant_id": "Q",
+          "stem_diameter": 12,
+          "unit": "mm"
+        },
+        {
+          "house": "h",
+          "cycle": "c",
+          "method": "caliper",
+          "method_version": "1",
+          "id": "b8",
+          "month": "2026-11",
+          "plant_id": "Q",
+          "stem_diameter": 12,
+          "unit": "mm"
+        },
+        {
+          "house": "h",
+          "cycle": "c",
+          "method": "caliper",
+          "method_version": "1",
+          "id": "b9",
+          "month": "2026-11",
+          "plant_id": "Q",
+          "stem_diameter": 12,
+          "unit": "mm"
+        },
+        {
+          "house": "h",
+          "cycle": "c",
+          "method": "caliper",
+          "method_version": "1",
+          "id": "c1",
+          "month": "2026-12",
+          "plant_id": "P",
+          "stem_diameter": 9,
+          "unit": "mm"
+        },
+        {
+          "house": "h",
+          "cycle": "c",
+          "method": "caliper",
+          "method_version": "1",
+          "id": "c2",
+          "month": "2026-12",
+          "plant_id": "P",
+          "stem_diameter": 9,
+          "unit": "mm"
+        },
+        {
+          "house": "h",
+          "cycle": "c",
+          "method": "caliper",
+          "method_version": "1",
+          "id": "c3",
+          "month": "2026-12",
+          "plant_id": "P",
+          "stem_diameter": 9,
+          "unit": "mm"
+        },
+        {
+          "house": "h",
+          "cycle": "c",
+          "method": "caliper",
+          "method_version": "1",
+          "id": "c4",
+          "month": "2026-12",
+          "plant_id": "P",
+          "stem_diameter": 9,
+          "unit": "mm"
+        },
+        {
+          "house": "h",
+          "cycle": "c",
+          "method": "caliper",
+          "method_version": "1",
+          "id": "c5",
+          "month": "2026-12",
+          "plant_id": "P",
+          "stem_diameter": 9,
+          "unit": "mm"
+        },
+        {
+          "house": "h",
+          "cycle": "c",
+          "method": "caliper",
+          "method_version": "1",
+          "id": "c6",
+          "month": "2026-12",
+          "plant_id": "P",
+          "stem_diameter": 9,
+          "unit": "mm"
+        },
+        {
+          "house": "h",
+          "cycle": "c",
+          "method": "caliper",
+          "method_version": "1",
+          "id": "c7",
+          "month": "2026-12",
+          "plant_id": "P",
+          "stem_diameter": 9,
+          "unit": "mm"
+        },
+        {
+          "house": "h",
+          "cycle": "c",
+          "method": "caliper",
+          "method_version": "1",
+          "id": "c8",
+          "month": "2026-12",
+          "plant_id": "P",
+          "stem_diameter": 9,
+          "unit": "mm"
+        },
+        {
+          "house": "h",
+          "cycle": "c",
+          "method": "caliper",
+          "method_version": "1",
+          "id": "c9",
+          "month": "2026-12",
+          "plant_id": "P",
+          "stem_diameter": 9,
+          "unit": "mm"
+        },
+        {
+          "house": "h",
+          "cycle": "c",
+          "method": "caliper",
+          "method_version": "1",
+          "id": "d",
+          "month": "2026-12",
+          "plant_id": "Q",
+          "stem_diameter": 13,
+          "unit": "mm"
+        }
+      ],
+      "weighting": "equal_per_plant"
+    },
+    "expected": {
+      "rules": "0.3.0",
+      "reason": "aggregated",
+      "groups": [
+        {
+          "house": "h",
+          "cycle": "c",
+          "method": "caliper",
+          "method_version": "1",
+          "month": "2026-11",
+          "mean_mm": 10,
+          "evidence": [
+            "a",
+            "b1",
+            "b2",
+            "b3",
+            "b4",
+            "b5",
+            "b6",
+            "b7",
+            "b8",
+            "b9"
+          ],
+          "plants": 2,
+          "readings": 10
+        },
+        {
+          "house": "h",
+          "cycle": "c",
+          "method": "caliper",
+          "method_version": "1",
+          "month": "2026-12",
+          "mean_mm": 11,
+          "evidence": [
+            "c1",
+            "c2",
+            "c3",
+            "c4",
+            "c5",
+            "c6",
+            "c7",
+            "c8",
+            "c9",
+            "d"
+          ],
+          "plants": 2,
+          "readings": 10
+        }
+      ],
+      "definition": {
+        "metric": "stem_diameter",
+        "unit": "mm",
+        "observation_unit": "measurement",
+        "aggregation_unit": "plant",
+        "weighting": "equal_per_plant",
+        "population": "fixed_sample"
+      }
+    }
+  },
+  {
+    "name": "a different mix of measurements",
+    "input": {
+      "observations": [
+        {
+          "house": "h",
+          "cycle": "c",
+          "method": "caliper",
+          "method_version": "1",
+          "id": "a",
+          "month": "2026-11",
+          "plant_id": "P",
+          "stem_diameter": 8,
+          "unit": "mm"
+        },
+        {
+          "house": "h",
+          "cycle": "c",
+          "method": "caliper",
+          "method_version": "1",
+          "id": "b1",
+          "month": "2026-11",
+          "plant_id": "Q",
+          "stem_diameter": 12,
+          "unit": "mm"
+        },
+        {
+          "house": "h",
+          "cycle": "c",
+          "method": "caliper",
+          "method_version": "1",
+          "id": "b2",
+          "month": "2026-11",
+          "plant_id": "Q",
+          "stem_diameter": 12,
+          "unit": "mm"
+        },
+        {
+          "house": "h",
+          "cycle": "c",
+          "method": "caliper",
+          "method_version": "1",
+          "id": "b3",
+          "month": "2026-11",
+          "plant_id": "Q",
+          "stem_diameter": 12,
+          "unit": "mm"
+        },
+        {
+          "house": "h",
+          "cycle": "c",
+          "method": "caliper",
+          "method_version": "1",
+          "id": "b4",
+          "month": "2026-11",
+          "plant_id": "Q",
+          "stem_diameter": 12,
+          "unit": "mm"
+        },
+        {
+          "house": "h",
+          "cycle": "c",
+          "method": "caliper",
+          "method_version": "1",
+          "id": "b5",
+          "month": "2026-11",
+          "plant_id": "Q",
+          "stem_diameter": 12,
+          "unit": "mm"
+        },
+        {
+          "house": "h",
+          "cycle": "c",
+          "method": "caliper",
+          "method_version": "1",
+          "id": "b6",
+          "month": "2026-11",
+          "plant_id": "Q",
+          "stem_diameter": 12,
+          "unit": "mm"
+        },
+        {
+          "house": "h",
+          "cycle": "c",
+          "method": "caliper",
+          "method_version": "1",
+          "id": "b7",
+          "month": "2026-11",
+          "plant_id": "Q",
+          "stem_diameter": 12,
+          "unit": "mm"
+        },
+        {
+          "house": "h",
+          "cycle": "c",
+          "method": "caliper",
+          "method_version": "1",
+          "id": "b8",
+          "month": "2026-11",
+          "plant_id": "Q",
+          "stem_diameter": 12,
+          "unit": "mm"
+        },
+        {
+          "house": "h",
+          "cycle": "c",
+          "method": "caliper",
+          "method_version": "1",
+          "id": "b9",
+          "month": "2026-11",
+          "plant_id": "Q",
+          "stem_diameter": 12,
+          "unit": "mm"
+        },
+        {
+          "house": "h",
+          "cycle": "c",
+          "method": "caliper",
+          "method_version": "1",
+          "id": "c1",
+          "month": "2026-12",
+          "plant_id": "P",
+          "stem_diameter": 9,
+          "unit": "mm"
+        },
+        {
+          "house": "h",
+          "cycle": "c",
+          "method": "caliper",
+          "method_version": "1",
+          "id": "c2",
+          "month": "2026-12",
+          "plant_id": "P",
+          "stem_diameter": 9,
+          "unit": "mm"
+        },
+        {
+          "house": "h",
+          "cycle": "c",
+          "method": "caliper",
+          "method_version": "1",
+          "id": "c3",
+          "month": "2026-12",
+          "plant_id": "P",
+          "stem_diameter": 9,
+          "unit": "mm"
+        },
+        {
+          "house": "h",
+          "cycle": "c",
+          "method": "caliper",
+          "method_version": "1",
+          "id": "c4",
+          "month": "2026-12",
+          "plant_id": "P",
+          "stem_diameter": 9,
+          "unit": "mm"
+        },
+        {
+          "house": "h",
+          "cycle": "c",
+          "method": "caliper",
+          "method_version": "1",
+          "id": "c5",
+          "month": "2026-12",
+          "plant_id": "P",
+          "stem_diameter": 9,
+          "unit": "mm"
+        },
+        {
+          "house": "h",
+          "cycle": "c",
+          "method": "caliper",
+          "method_version": "1",
+          "id": "c6",
+          "month": "2026-12",
+          "plant_id": "P",
+          "stem_diameter": 9,
+          "unit": "mm"
+        },
+        {
+          "house": "h",
+          "cycle": "c",
+          "method": "caliper",
+          "method_version": "1",
+          "id": "c7",
+          "month": "2026-12",
+          "plant_id": "P",
+          "stem_diameter": 9,
+          "unit": "mm"
+        },
+        {
+          "house": "h",
+          "cycle": "c",
+          "method": "caliper",
+          "method_version": "1",
+          "id": "c8",
+          "month": "2026-12",
+          "plant_id": "P",
+          "stem_diameter": 9,
+          "unit": "mm"
+        },
+        {
+          "house": "h",
+          "cycle": "c",
+          "method": "caliper",
+          "method_version": "1",
+          "id": "c9",
+          "month": "2026-12",
+          "plant_id": "P",
+          "stem_diameter": 9,
+          "unit": "mm"
+        },
+        {
+          "house": "h",
+          "cycle": "c",
+          "method": "caliper",
+          "method_version": "1",
+          "id": "d",
+          "month": "2026-12",
+          "plant_id": "Q",
+          "stem_diameter": 13,
+          "unit": "mm"
+        }
+      ],
+      "weighting": "per_measurement"
+    },
+    "expected": {
+      "rules": "0.3.0",
+      "reason": "aggregated",
+      "groups": [
+        {
+          "house": "h",
+          "cycle": "c",
+          "method": "caliper",
+          "method_version": "1",
+          "month": "2026-11",
+          "mean_mm": 11.6,
+          "evidence": [
+            "a",
+            "b1",
+            "b2",
+            "b3",
+            "b4",
+            "b5",
+            "b6",
+            "b7",
+            "b8",
+            "b9"
+          ],
+          "plants": 2,
+          "readings": 10
+        },
+        {
+          "house": "h",
+          "cycle": "c",
+          "method": "caliper",
+          "method_version": "1",
+          "month": "2026-12",
+          "mean_mm": 9.4,
+          "evidence": [
+            "c1",
+            "c2",
+            "c3",
+            "c4",
+            "c5",
+            "c6",
+            "c7",
+            "c8",
+            "c9",
+            "d"
+          ],
+          "plants": 2,
+          "readings": 10
+        }
+      ],
+      "definition": {
+        "metric": "stem_diameter",
+        "unit": "mm",
+        "observation_unit": "measurement",
+        "aggregation_unit": "measurement",
+        "weighting": "per_measurement",
+        "population": "fixed_sample"
+      }
+    }
+  },
+  {
+    "name": "replay once, average distinct readings within each plant",
+    "input": {
+      "observations": [
+        {
+          "house": "h",
+          "cycle": "c",
+          "method": "caliper",
+          "method_version": "1",
+          "id": "a",
+          "month": "2026-11",
+          "plant_id": "P",
+          "stem_diameter": 8,
+          "unit": "mm"
+        },
+        {
+          "house": "h",
+          "cycle": "c",
+          "method": "caliper",
+          "method_version": "1",
+          "id": "b",
+          "month": "2026-11",
+          "plant_id": "Q",
+          "stem_diameter": 12,
+          "unit": "mm"
+        },
+        {
+          "house": "h",
+          "cycle": "c",
+          "method": "caliper",
+          "method_version": "1",
+          "id": "a",
+          "month": "2026-11",
+          "plant_id": "P",
+          "stem_diameter": 8,
+          "unit": "mm"
+        },
+        {
+          "house": "h",
+          "cycle": "c",
+          "method": "caliper",
+          "method_version": "1",
+          "id": "e",
+          "month": "2026-11",
+          "plant_id": "P",
+          "stem_diameter": 9,
+          "unit": "mm"
+        }
+      ],
+      "weighting": "equal_per_plant"
+    },
+    "expected": {
+      "rules": "0.3.0",
+      "reason": "aggregated",
+      "groups": [
+        {
+          "house": "h",
+          "cycle": "c",
+          "method": "caliper",
+          "method_version": "1",
+          "month": "2026-11",
+          "mean_mm": 10.25,
+          "evidence": [
+            "a",
+            "b",
+            "e"
+          ],
+          "plants": 2,
+          "readings": 3
+        }
+      ],
+      "definition": {
+        "metric": "stem_diameter",
+        "unit": "mm",
+        "observation_unit": "measurement",
+        "aggregation_unit": "plant",
+        "weighting": "equal_per_plant",
+        "population": "fixed_sample"
+      }
+    }
+  },
+  {
+    "name": "separate house and cycle populations",
+    "input": {
+      "observations": [
+        {
+          "house": "k",
+          "cycle": "c",
+          "method": "caliper",
+          "method_version": "1",
+          "id": "c",
+          "month": "2026-12",
+          "plant_id": "P",
+          "stem_diameter": 9,
+          "unit": "mm"
+        },
+        {
+          "house": "h",
+          "cycle": "c",
+          "method": "caliper",
+          "method_version": "1",
+          "id": "b",
+          "month": "2026-11",
+          "plant_id": "Q",
+          "stem_diameter": 12,
+          "unit": "mm"
+        },
+        {
+          "house": "h",
+          "cycle": "z",
+          "method": "caliper",
+          "method_version": "1",
+          "id": "d",
+          "month": "2026-12",
+          "plant_id": "Q",
+          "stem_diameter": 13,
+          "unit": "mm"
+        },
+        {
+          "house": "h",
+          "cycle": "c",
+          "method": "caliper",
+          "method_version": "1",
+          "id": "a",
+          "month": "2026-11",
+          "plant_id": "P",
+          "stem_diameter": 8,
+          "unit": "mm"
+        }
+      ],
+      "weighting": "equal_per_plant"
+    },
+    "expected": {
+      "rules": "0.3.0",
+      "reason": "aggregated",
+      "groups": [
+        {
+          "house": "h",
+          "cycle": "c",
+          "method": "caliper",
+          "method_version": "1",
+          "month": "2026-11",
+          "mean_mm": 10,
+          "evidence": [
+            "a",
+            "b"
+          ],
+          "plants": 2,
+          "readings": 2
+        },
+        {
+          "house": "h",
+          "cycle": "z",
+          "method": "caliper",
+          "method_version": "1",
+          "month": "2026-12",
+          "mean_mm": 13,
+          "evidence": [
+            "d"
+          ],
+          "plants": 1,
+          "readings": 1
+        },
+        {
+          "house": "k",
+          "cycle": "c",
+          "method": "caliper",
+          "method_version": "1",
+          "month": "2026-12",
+          "mean_mm": 9,
+          "evidence": [
+            "c"
+          ],
+          "plants": 1,
+          "readings": 1
+        }
+      ],
+      "definition": {
+        "metric": "stem_diameter",
+        "unit": "mm",
+        "observation_unit": "measurement",
+        "aggregation_unit": "plant",
+        "weighting": "equal_per_plant",
+        "population": "fixed_sample"
+      }
+    }
+  },
+  {
+    "name": "the same number of plants can hide a replacement",
+    "input": {
+      "observations": [
+        {
+          "house": "h",
+          "cycle": "c",
+          "method": "caliper",
+          "method_version": "1",
+          "id": "a",
+          "month": "2026-11",
+          "plant_id": "P",
+          "stem_diameter": 8,
+          "unit": "mm"
+        },
+        {
+          "house": "h",
+          "cycle": "c",
+          "method": "caliper",
+          "method_version": "1",
+          "id": "b",
+          "month": "2026-11",
+          "plant_id": "Q",
+          "stem_diameter": 12,
+          "unit": "mm"
+        },
+        {
+          "house": "h",
+          "cycle": "c",
+          "method": "caliper",
+          "method_version": "1",
+          "id": "c",
+          "month": "2026-12",
+          "plant_id": "P",
+          "stem_diameter": 9,
+          "unit": "mm"
+        },
+        {
+          "house": "h",
+          "cycle": "c",
+          "method": "caliper",
+          "method_version": "1",
+          "id": "d",
+          "month": "2026-12",
+          "plant_id": "R",
+          "stem_diameter": 13,
+          "unit": "mm"
+        }
+      ],
+      "weighting": "equal_per_plant"
+    },
+    "expected": {
+      "rules": "0.3.0",
+      "reason": "plants_changed",
+      "groups": []
+    }
+  },
+  {
+    "name": "no implicit zero for the absent plant",
+    "input": {
+      "observations": [
+        {
+          "house": "h",
+          "cycle": "c",
+          "method": "caliper",
+          "method_version": "1",
+          "id": "a",
+          "month": "2026-11",
+          "plant_id": "P",
+          "stem_diameter": 8,
+          "unit": "mm"
+        },
+        {
+          "house": "h",
+          "cycle": "c",
+          "method": "caliper",
+          "method_version": "1",
+          "id": "b",
+          "month": "2026-11",
+          "plant_id": "Q",
+          "stem_diameter": 12,
+          "unit": "mm"
+        },
+        {
+          "house": "h",
+          "cycle": "c",
+          "method": "caliper",
+          "method_version": "1",
+          "id": "c",
+          "month": "2026-12",
+          "plant_id": "P",
+          "stem_diameter": 9,
+          "unit": "mm"
+        }
+      ],
+      "weighting": "per_measurement"
+    },
+    "expected": {
+      "rules": "0.3.0",
+      "reason": "plants_changed",
+      "groups": []
+    }
+  },
+  {
+    "name": "changed method version",
+    "input": {
+      "observations": [
+        {
+          "house": "h",
+          "cycle": "c",
+          "method": "caliper",
+          "method_version": "1",
+          "id": "a",
+          "month": "2026-11",
+          "plant_id": "P",
+          "stem_diameter": 8,
+          "unit": "mm"
+        },
+        {
+          "house": "h",
+          "cycle": "c",
+          "method": "caliper",
+          "method_version": "2",
+          "id": "c",
+          "month": "2026-12",
+          "plant_id": "P",
+          "stem_diameter": 9,
+          "unit": "mm"
+        }
+      ],
+      "weighting": "equal_per_plant"
+    },
+    "expected": {
+      "rules": "0.3.0",
+      "reason": "method_changed",
+      "groups": []
+    }
+  },
+  {
+    "name": "conflicting reading identity",
+    "input": {
+      "observations": [
+        {
+          "house": "h",
+          "cycle": "c",
+          "method": "caliper",
+          "method_version": "1",
+          "id": "a",
+          "month": "2026-11",
+          "plant_id": "P",
+          "stem_diameter": 8,
+          "unit": "mm"
+        },
+        {
+          "house": "h",
+          "cycle": "c",
+          "method": "caliper",
+          "method_version": "1",
+          "id": "a",
+          "month": "2026-11",
+          "plant_id": "P",
+          "stem_diameter": 9,
+          "unit": "mm"
+        }
+      ],
+      "weighting": "equal_per_plant"
+    },
+    "expected": {
+      "rules": "0.3.0",
+      "reason": "measurement_conflict",
+      "groups": []
+    }
+  },
+  {
+    "name": "missing value",
+    "input": {
+      "observations": [
+        {
+          "house": "h",
+          "cycle": "c",
+          "method": "caliper",
+          "method_version": "1",
+          "id": "a",
+          "month": "2026-11",
+          "plant_id": "P",
+          "stem_diameter": null,
+          "unit": "mm"
+        }
+      ],
+      "weighting": "equal_per_plant"
+    },
+    "expected": {
+      "rules": "0.3.0",
+      "reason": "invalid_measurement",
+      "groups": []
+    }
+  },
+  {
+    "name": "wrong unit",
+    "input": {
+      "observations": [
+        {
+          "house": "h",
+          "cycle": "c",
+          "method": "caliper",
+          "method_version": "1",
+          "id": "b",
+          "month": "2026-11",
+          "plant_id": "Q",
+          "stem_diameter": 12,
+          "unit": "cm"
+        }
+      ],
+      "weighting": "per_measurement"
+    },
+    "expected": {
+      "rules": "0.3.0",
+      "reason": "invalid_measurement",
+      "groups": []
+    }
+  },
+  {
+    "name": "invalid month",
+    "input": {
+      "observations": [
+        {
+          "house": "h",
+          "cycle": "c",
+          "method": "caliper",
+          "method_version": "1",
+          "id": "c",
+          "month": "2026-13",
+          "plant_id": "P",
+          "stem_diameter": 9,
+          "unit": "mm"
+        }
+      ],
+      "weighting": "equal_per_plant"
+    },
+    "expected": {
+      "rules": "0.3.0",
+      "reason": "invalid_measurement",
+      "groups": []
+    }
+  },
+  {
+    "name": "empty measurements",
+    "input": {
+      "observations": [],
+      "weighting": "equal_per_plant"
+    },
+    "expected": {
+      "rules": "0.3.0",
+      "reason": "invalid_measurement",
+      "groups": []
+    }
+  },
+  {
+    "name": "weighting must be explicit",
+    "input": {
+      "observations": [
+        {
+          "house": "h",
+          "cycle": "c",
+          "method": "caliper",
+          "method_version": "1",
+          "id": "a",
+          "month": "2026-11",
+          "plant_id": "P",
+          "stem_diameter": 8,
+          "unit": "mm"
+        },
+        {
+          "house": "h",
+          "cycle": "c",
+          "method": "caliper",
+          "method_version": "1",
+          "id": "b",
+          "month": "2026-11",
+          "plant_id": "Q",
+          "stem_diameter": 12,
+          "unit": "mm"
+        }
+      ],
+      "weighting": null
+    },
+    "expected": {
+      "rules": "0.3.0",
+      "reason": "invalid_weighting",
+      "groups": []
+    }
+  }
+]

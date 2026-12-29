@@ -1,0 +1,42 @@
+{
+  "plot": "tomato-a",
+  "house": "Greenhouse A",
+  "crop": "tomato",
+  "crop_name": "Tomato",
+  "observations": [
+    {
+      "crop": "tomato",
+      "cycle": "c1",
+      "method": "visual",
+      "method_version": "1",
+      "id": "O-07",
+      "survey_id": "S-07",
+      "revision": 1,
+      "at": "2026-12-07T10:00:00+09:00",
+      "plant_set": "set-1",
+      "plants": 10,
+      "fruit_count": 112
+    },
+    {
+      "crop": "tomato",
+      "cycle": "c1",
+      "method": "visual",
+      "method_version": "1",
+      "id": "O-14",
+      "survey_id": "S-14",
+      "revision": 1,
+      "at": "2026-12-14T10:00:00+09:00",
+      "plant_set": "set-1",
+      "plants": 10,
+      "fruit_count": 128
+    }
+  ],
+  "harvest_reports": [
+    {
+      "id": "H-17",
+      "revision": 1,
+      "status": "draft",
+      "kg": 30
+    }
+  ]
+}

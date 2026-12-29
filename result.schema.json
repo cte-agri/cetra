@@ -1,0 +1,292 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://cte-agri.com/schemas/nounou/cetra/result/0.3",
+  "type": "object",
+  "properties": {
+    "rules": {
+      "const": "0.3.0"
+    },
+    "mode": {
+      "enum": ["strict", "compat", null]
+    },
+    "plot": {
+      "anyOf": [
+        {
+          "$ref": "#/$defs/id"
+        },
+        {
+          "type": "null"
+        }
+      ]
+    },
+    "series": {
+      "$ref": "#/$defs/series"
+    },
+    "fruit": {
+      "$ref": "#/$defs/fruit"
+    },
+    "harvest": {
+      "$ref": "#/$defs/harvest"
+    },
+    "checks": {
+      "type": "array",
+      "items": {
+        "enum": [
+          "specify_plot",
+          "verify_mode",
+          "verify_series",
+          "verify_survey",
+          "review_observations",
+          "add_observation",
+          "verify_observation",
+          "check_observation",
+          "recount_same_plants",
+          "verify_method",
+          "verify_crop",
+          "verify_cycle",
+          "verify_conditions",
+          "review_harvest_reports",
+          "request_harvest_report",
+          "confirm_harvest_report",
+          "select_series",
+          "review_resolution"
+        ]
+      }
+    }
+  },
+  "required": ["rules", "mode", "plot", "fruit", "harvest", "checks"],
+  "additionalProperties": false,
+  "$defs": {
+    "id": {
+      "type": "string",
+      "minLength": 1,
+      "pattern": "^(?![\\s\\uFEFF])[\\s\\S]*(?<![\\s\\uFEFF])$"
+    },
+    "series": {
+      "type": "object",
+      "properties": {
+        "plant_set": {
+          "$ref": "#/$defs/id"
+        },
+        "crop": {
+          "$ref": "#/$defs/id"
+        },
+        "cycle": {
+          "$ref": "#/$defs/id"
+        },
+        "method": {
+          "$ref": "#/$defs/id"
+        },
+        "method_version": {
+          "$ref": "#/$defs/id"
+        }
+      },
+      "required": [],
+      "additionalProperties": false,
+      "minProperties": 1,
+      "dependentRequired": {
+        "method": ["method_version"],
+        "method_version": ["method"]
+      }
+    },
+    "refs": {
+      "type": "array",
+      "items": {
+        "type": "string",
+        "pattern": "^[\\s\\S]+@[1-9][0-9]*$"
+      }
+    },
+    "fruit": {
+      "type": "object",
+      "properties": {
+        "change": {
+          "type": ["integer", "null"]
+        },
+        "reason": {
+          "enum": [
+            "invalid_mode",
+            "invalid_series",
+            "invalid_plot",
+            "invalid_observation",
+            "revision_conflict",
+            "conditions_missing",
+            "survey_missing",
+            "ambiguous_observation",
+            "insufficient_history",
+            "observation_missing",
+            "crop_changed",
+            "cycle_changed",
+            "method_changed",
+            "plants_changed",
+            "comparable",
+            "series_required",
+            "series_not_found",
+            "invalid_resolution"
+          ]
+        },
+        "evidence": {
+          "$ref": "#/$defs/refs"
+        },
+        "notes": {
+          "type": "array",
+          "items": {
+            "enum": ["time_only", "conditions_assumed"]
+          }
+        },
+        "superseded": {
+          "$ref": "#/$defs/refs"
+        },
+        "ignored_invalid": {
+          "$ref": "#/$defs/refs"
+        },
+        "invalid_fields": {
+          "type": "array",
+          "items": {
+            "enum": ["row", "plot", "id", "revision"]
+          }
+        },
+        "available_series": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/series"
+          },
+          "uniqueItems": true
+        },
+        "resolution": {
+          "$ref": "#/$defs/resolution"
+        }
+      },
+      "required": ["change", "reason", "evidence"],
+      "additionalProperties": false,
+      "if": {
+        "properties": {
+          "reason": {
+            "const": "comparable"
+          }
+        }
+      },
+      "then": {
+        "properties": {
+          "change": {
+            "type": "integer"
+          },
+          "evidence": {
+            "minItems": 2,
+            "maxItems": 2
+          }
+        }
+      },
+      "else": {
+        "properties": {
+          "change": {
+            "type": "null"
+          }
+        }
+      },
+      "allOf": [
+        {
+          "if": {
+            "properties": {
+              "reason": {
+                "enum": ["series_required", "series_not_found"]
+              }
+            }
+          },
+          "then": {
+            "required": ["available_series"]
+          },
+          "else": {
+            "not": {
+              "required": ["available_series"]
+            }
+          }
+        }
+      ]
+    },
+    "harvest": {
+      "type": "object",
+      "properties": {
+        "confirmed_kg": {
+          "type": ["number", "null"],
+          "minimum": 0,
+          "maximum": 1000000000
+        },
+        "reason": {
+          "enum": [
+            "confirmed",
+            "confirmed_zero",
+            "corrected",
+            "not_received",
+            "draft_excluded",
+            "revision_conflict",
+            "invalid_report",
+            "invalid_plot"
+          ]
+        },
+        "included": {
+          "$ref": "#/$defs/refs"
+        },
+        "excluded": {
+          "$ref": "#/$defs/refs"
+        },
+        "notes": {
+          "type": "array",
+          "items": {
+            "enum": ["corrected", "confirmed_zero", "rounded_to_zero"]
+          }
+        },
+        "invalid_fields": {
+          "type": "array",
+          "items": {
+            "enum": ["row", "plot", "id", "revision"]
+          }
+        }
+      },
+      "required": ["confirmed_kg", "reason", "included", "excluded"],
+      "additionalProperties": false,
+      "if": {
+        "properties": {
+          "confirmed_kg": {
+            "type": "number"
+          }
+        }
+      },
+      "then": {
+        "properties": {
+          "included": {
+            "minItems": 1
+          }
+        }
+      }
+    },
+    "resolution": {
+      "type": "object",
+      "properties": {
+        "survey_id": {
+          "$ref": "#/$defs/id"
+        },
+        "accepted": {
+          "type": "string",
+          "pattern": "^[\\s\\S]+@[1-9][0-9]*$"
+        },
+        "rejected": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "pattern": "^[\\s\\S]+@[1-9][0-9]*$"
+          },
+          "minItems": 1,
+          "uniqueItems": true
+        },
+        "reason": {
+          "const": "duplicate_count"
+        },
+        "resolved_by": {
+          "$ref": "#/$defs/id"
+        }
+      },
+      "required": ["survey_id", "accepted", "rejected", "reason", "resolved_by"],
+      "additionalProperties": false
+    }
+  }
+}
