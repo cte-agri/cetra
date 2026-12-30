@@ -1,0 +1,21 @@
+[
+  {
+    "metric": "visible_fruit@1", "unit": "fruit", "kind": "count",
+    "entity": "plant", "requires": ["plot", "cycle"],
+    "limits": ["not_new_fruit_set"]
+  },
+  {
+    "metric": "stem_diameter@1", "unit": "mm", "kind": "measurement",
+    "entity": "plant", "requires": ["plot", "cycle"],
+    "nonnegative": true, "conversions": {"cm": "10"}
+  },
+  {
+    "metric": "harvest_mass@1", "unit": "kg", "kind": "amount",
+    "entity": "plant", "requires": ["plot", "cycle"],
+    "conversions": {"g": "0.001"}, "limits": ["not_confirmed_harvest"]
+  },
+  {
+    "metric": "air_temperature@1", "unit": "degC", "kind": "measurement",
+    "entity": "time", "requires": ["point"]
+  }
+]

@@ -1,0 +1,21 @@
+[build-system]
+requires = ["setuptools>=61"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "cetra-observation-kernel"
+version = "0.1.0.dev1"
+description = "Local evidence-based comparison of agricultural observations"
+requires-python = ">=3.9"
+readme = "README.md"
+license = {file = "LICENSE"}
+dependencies = []
+
+[project.scripts]
+cetra-kernel = "cetra_kernel.__main__:main"
+
+[tool.setuptools]
+packages = ["cetra_kernel"]
+
+[tool.setuptools.package-data]
+cetra_kernel = ["metrics.json"]

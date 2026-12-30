@@ -1,0 +1,76 @@
+[
+  {
+    "ref": "field-sheet/R1@1#fruit",
+    "mapping": "field-sheet@1",
+    "metric": "stem_diameter@1",
+    "unit": "mm",
+    "statistic": "individuals",
+    "over": "plant",
+    "scope": {
+      "plot": "demo/Z",
+      "cycle": "demo/C1"
+    },
+    "sample": {
+      "complete": true,
+      "values": {
+        "a": [
+          "8"
+        ],
+        "b": [
+          "12",
+          "12",
+          "12",
+          "12",
+          "12",
+          "12",
+          "12",
+          "12",
+          "12"
+        ]
+      }
+    },
+    "time": {
+      "day": "2026-06-01",
+      "zone": "Asia/Tokyo"
+    },
+    "survey": "round-1",
+    "method": "caliper@1"
+  },
+  {
+    "ref": "field-sheet/R2@1#fruit",
+    "mapping": "field-sheet@1",
+    "metric": "stem_diameter@1",
+    "unit": "mm",
+    "statistic": "individuals",
+    "over": "plant",
+    "scope": {
+      "plot": "demo/Z",
+      "cycle": "demo/C1"
+    },
+    "sample": {
+      "complete": true,
+      "values": {
+        "a": [
+          "9",
+          "9",
+          "9",
+          "9",
+          "9",
+          "9",
+          "9",
+          "9",
+          "9"
+        ],
+        "b": [
+          "13"
+        ]
+      }
+    },
+    "time": {
+      "day": "2026-06-08",
+      "zone": "Asia/Tokyo"
+    },
+    "survey": "round-2",
+    "method": "caliper@1"
+  }
+]

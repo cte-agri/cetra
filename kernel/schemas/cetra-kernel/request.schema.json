@@ -1,0 +1,400 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://cte-agri.com/schemas/nounou/cetra-kernel/request/1.0",
+  "type": "object",
+  "properties": {
+    "schema": {
+      "const": "cetra.kernel.request/1"
+    },
+    "question": {
+      "enum": [
+        "reported_delta",
+        "sample_mean_delta",
+        "baseline_total_delta",
+        "common_total_delta",
+        "time_mean",
+        "measurement_mean_delta",
+        "baseline_direction"
+      ]
+    },
+    "observations": {
+      "type": "array",
+      "items": {
+        "$ref": "#/$defs/observation"
+      },
+      "minItems": 1
+    },
+    "pair": {
+      "type": "array",
+      "items": {
+        "$ref": "#/$defs/text"
+      },
+      "minItems": 2,
+      "maxItems": 2,
+      "uniqueItems": true
+    },
+    "window": {
+      "$ref": "#/$defs/interval"
+    },
+    "profiles": {
+      "type": "array",
+      "items": {
+        "$ref": "#/$defs/profile"
+      }
+    }
+  },
+  "required": [
+    "schema",
+    "question",
+    "observations"
+  ],
+  "additionalProperties": false,
+  "if": {
+    "properties": {
+      "question": {
+        "const": "time_mean"
+      }
+    }
+  },
+  "then": {
+    "not": {
+      "required": [
+        "pair"
+      ]
+    }
+  },
+  "else": {
+    "not": {
+      "required": [
+        "window"
+      ]
+    }
+  },
+  "$defs": {
+    "text": {
+      "type": "string",
+      "minLength": 1,
+      "pattern": "^\\S(?:.*\\S)?$"
+    },
+    "number": {
+      "oneOf": [
+        {
+          "type": "string",
+          "pattern": "^-?[0-9]{1,24}(?:\\.[0-9]{1,18})?$"
+        },
+        {
+          "type": "integer",
+          "minimum": -999999999999999999999999,
+          "maximum": 999999999999999999999999
+        }
+      ]
+    },
+    "instant": {
+      "type": "string",
+      "pattern": "^[0-9]{4}-[0-9]{2}-[0-9]{2}T[0-9]{2}:[0-9]{2}:[0-9]{2}(\\.[0-9]{1,6})?(Z|[+-][0-9]{2}:[0-9]{2})$"
+    },
+    "interval": {
+      "type": "object",
+      "properties": {
+        "start": {
+          "$ref": "#/$defs/instant"
+        },
+        "end": {
+          "$ref": "#/$defs/instant"
+        }
+      },
+      "required": [
+        "start",
+        "end"
+      ],
+      "additionalProperties": false
+    },
+    "sample": {
+      "type": "object",
+      "properties": {
+        "n": {
+          "type": "integer",
+          "minimum": 1,
+          "maximum": 999999999999999999999999
+        },
+        "members": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/text"
+          },
+          "minItems": 1,
+          "uniqueItems": true
+        },
+        "complete": {
+          "type": "boolean"
+        },
+        "design": {
+          "$ref": "#/$defs/text"
+        },
+        "identity": {
+          "enum": [
+            "round_local",
+            "stable"
+          ]
+        },
+        "values": {
+          "type": "object",
+          "minProperties": 1,
+          "propertyNames": {
+            "$ref": "#/$defs/text"
+          },
+          "additionalProperties": {
+            "oneOf": [
+              {
+                "$ref": "#/$defs/number"
+              },
+              {
+                "type": "array",
+                "items": {
+                  "$ref": "#/$defs/number"
+                },
+                "minItems": 1
+              }
+            ]
+          }
+        }
+      },
+      "required": [],
+      "additionalProperties": false
+    },
+    "observation": {
+      "type": "object",
+      "properties": {
+        "ref": {
+          "$ref": "#/$defs/text"
+        },
+        "source_refs": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/text"
+          },
+          "minItems": 1,
+          "uniqueItems": true
+        },
+        "mapping": {
+          "$ref": "#/$defs/text"
+        },
+        "origin": {
+          "type": "object",
+          "propertyNames": {
+            "$ref": "#/$defs/text"
+          },
+          "additionalProperties": {
+            "$ref": "#/$defs/text"
+          }
+        },
+        "metric": {
+          "$ref": "#/$defs/text"
+        },
+        "unit": {
+          "$ref": "#/$defs/text"
+        },
+        "value": {
+          "oneOf": [
+            {
+              "$ref": "#/$defs/number"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "statistic": {
+          "enum": [
+            "sum",
+            "mean",
+            "reading",
+            "individuals"
+          ]
+        },
+        "over": {
+          "type": "string",
+          "pattern": "^[a-z][a-z0-9_]*$"
+        },
+        "scope": {
+          "type": "object",
+          "propertyNames": {
+            "type": "string",
+            "pattern": "^[a-z][a-z0-9_]*$"
+          },
+          "additionalProperties": {
+            "$ref": "#/$defs/text"
+          }
+        },
+        "sample": {
+          "$ref": "#/$defs/sample"
+        },
+        "time": {
+          "oneOf": [
+            {
+              "type": "object",
+              "properties": {
+                "day": {
+                  "type": "string",
+                  "format": "date"
+                },
+                "zone": {
+                  "$ref": "#/$defs/text"
+                }
+              },
+              "required": [
+                "day"
+              ],
+              "additionalProperties": false
+            },
+            {
+              "type": "object",
+              "properties": {
+                "at": {
+                  "$ref": "#/$defs/instant"
+                }
+              },
+              "required": [
+                "at"
+              ],
+              "additionalProperties": false
+            },
+            {
+              "$ref": "#/$defs/interval"
+            }
+          ]
+        },
+        "method": {
+          "$ref": "#/$defs/text"
+        },
+        "survey": {
+          "$ref": "#/$defs/text"
+        },
+        "part_of": {
+          "$ref": "#/$defs/text"
+        },
+        "missing_reason": {
+          "$ref": "#/$defs/text"
+        }
+      },
+      "required": [
+        "ref",
+        "mapping",
+        "metric",
+        "unit",
+        "statistic",
+        "over"
+      ],
+      "additionalProperties": false,
+      "if": {
+        "properties": {
+          "statistic": {
+            "const": "individuals"
+          }
+        }
+      },
+      "then": {
+        "required": [
+          "sample"
+        ],
+        "properties": {
+          "sample": {
+            "required": [
+              "values"
+            ]
+          },
+          "value": {
+            "type": "null"
+          }
+        },
+        "not": {
+          "required": [
+            "missing_reason"
+          ]
+        }
+      },
+      "else": {
+        "required": [
+          "value"
+        ],
+        "if": {
+          "properties": {
+            "value": {
+              "type": "null"
+            }
+          }
+        },
+        "then": {
+          "required": [
+            "missing_reason"
+          ]
+        },
+        "else": {
+          "not": {
+            "required": [
+              "missing_reason"
+            ]
+          }
+        }
+      }
+    },
+    "profile": {
+      "type": "object",
+      "properties": {
+        "metric": {
+          "type": "string",
+          "pattern": "^[^@]+@[^@]+$"
+        },
+        "kind": {
+          "enum": [
+            "count",
+            "amount",
+            "measurement"
+          ]
+        },
+        "unit": {
+          "$ref": "#/$defs/text"
+        },
+        "entity": {
+          "type": "string",
+          "pattern": "^[a-z][a-z0-9_]*$"
+        },
+        "requires": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "pattern": "^[a-z][a-z0-9_]*$"
+          },
+          "uniqueItems": true,
+          "minItems": 1
+        },
+        "limits": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "pattern": "^[a-z][a-z0-9_]*$"
+          },
+          "uniqueItems": true
+        },
+        "nonnegative": {
+          "type": "boolean"
+        },
+        "conversions": {
+          "type": "object",
+          "additionalProperties": {
+            "type": "string",
+            "pattern": "^-?[0-9]{1,24}(?:\\.[0-9]{1,18})?$"
+          }
+        }
+      },
+      "required": [
+        "metric",
+        "kind",
+        "unit",
+        "entity",
+        "requires"
+      ],
+      "additionalProperties": false
+    }
+  }
+}

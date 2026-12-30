@@ -1,0 +1,72 @@
+[
+  {
+    "ref": "field-sheet/R1@1#fruit",
+    "mapping": "field-sheet@1",
+    "metric": "visible_fruit@1",
+    "unit": "fruit",
+    "value": "112",
+    "statistic": "sum",
+    "over": "plant",
+    "scope": {
+      "plot": "demo/Z",
+      "cycle": "demo/C1"
+    },
+    "sample": {
+      "complete": true,
+      "n": 10,
+      "values": {
+        "A": "12",
+        "B": "12",
+        "C": "12",
+        "D": "12",
+        "E": "12",
+        "F": "12",
+        "G": "12",
+        "H": "12",
+        "I": "12",
+        "J": "4"
+      }
+    },
+    "time": {
+      "day": "2026-06-01",
+      "zone": "Asia/Tokyo"
+    },
+    "survey": "round-1",
+    "method": "visual@1"
+  },
+  {
+    "ref": "field-sheet/R2@1#fruit",
+    "mapping": "field-sheet@1",
+    "metric": "visible_fruit@1",
+    "unit": "fruit",
+    "value": "128",
+    "statistic": "sum",
+    "over": "plant",
+    "scope": {
+      "plot": "demo/Z",
+      "cycle": "demo/C1"
+    },
+    "sample": {
+      "complete": true,
+      "n": 10,
+      "values": {
+        "A": "11",
+        "B": "11",
+        "C": "11",
+        "D": "11",
+        "E": "11",
+        "F": "11",
+        "G": "11",
+        "H": "11",
+        "I": "11",
+        "K": "29"
+      }
+    },
+    "time": {
+      "day": "2026-06-08",
+      "zone": "Asia/Tokyo"
+    },
+    "survey": "round-2",
+    "method": "visual@1"
+  }
+]

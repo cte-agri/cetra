@@ -1,0 +1,6 @@
+{
+  "id": "service-export@2",
+  "items": "samples",
+  "fields": {"ref":"key","time.day":"date","value":"stat.cm","sample.n":"stat.n"},
+  "constants": {"metric":"stem_diameter@1","time.zone":"Asia/Tokyo","unit":"cm","statistic":"mean","over":"plant"}
+}

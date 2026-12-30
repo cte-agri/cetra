@@ -1,0 +1,10 @@
+[
+  {
+    "metric": "insects_on_card@1",
+    "kind": "count",
+    "unit": "insects",
+    "entity": "trap",
+    "requires": ["block", "species"],
+    "limits": ["not_new_arrivals"]
+  }
+]

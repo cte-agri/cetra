@@ -1,0 +1,80 @@
+{
+  "schema": "cetra.kernel.request/1",
+  "observations": [
+    {
+      "ref": "field-sheet/R1@1#fruit",
+      "mapping": "field-sheet@1",
+      "metric": "visible_fruit@1",
+      "unit": "fruit",
+      "value": "112",
+      "statistic": "sum",
+      "over": "plant",
+      "scope": {
+        "plot": "demo/Z",
+        "cycle": "demo/C1"
+      },
+      "sample": {
+        "n": 10,
+        "complete": true,
+        "design": "panel_with_additions",
+        "members": [
+          "demo/P1",
+          "demo/P2",
+          "demo/P3",
+          "demo/P4",
+          "demo/P5",
+          "demo/P6",
+          "demo/P7",
+          "demo/P8",
+          "demo/P9",
+          "demo/P10"
+        ]
+      },
+      "time": {
+        "day": "2026-06-01",
+        "zone": "Asia/Tokyo"
+      },
+      "survey": "round-1",
+      "method": "visual@1"
+    },
+    {
+      "ref": "field-sheet/R2@1#fruit",
+      "mapping": "field-sheet@1",
+      "metric": "visible_fruit@1",
+      "unit": "fruit",
+      "value": "95",
+      "statistic": "sum",
+      "over": "plant",
+      "scope": {
+        "plot": "demo/Z",
+        "cycle": "demo/C1"
+      },
+      "sample": {
+        "n": 12,
+        "complete": true,
+        "design": "panel_with_additions",
+        "members": [
+          "demo/P1",
+          "demo/P2",
+          "demo/P3",
+          "demo/P4",
+          "demo/P5",
+          "demo/P6",
+          "demo/P7",
+          "demo/P8",
+          "demo/P9",
+          "demo/P10",
+          "demo/P11",
+          "demo/P12"
+        ]
+      },
+      "time": {
+        "day": "2026-06-08",
+        "zone": "Asia/Tokyo"
+      },
+      "survey": "round-2",
+      "method": "visual@1"
+    }
+  ],
+  "question": "baseline_direction"
+}

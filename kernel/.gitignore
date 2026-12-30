@@ -1,0 +1,6 @@
+!examples/counts.csv
+!examples/weekly.csv
+build/
+dist/
+*.egg-info/
+!examples/traps.csv

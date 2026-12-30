@@ -1,0 +1,14 @@
+{
+  "id": "card-export@1",
+  "layout": "readings",
+  "fields": {
+    "ref": "reading", "group": "batch", "survey": "round", "member": "trap",
+    "scope.block": "zone", "scope.species": "species", "time.day": "date",
+    "value": "visible"
+  },
+  "constants": {
+    "time.zone": "Asia/Tokyo", "metric": "insects_on_card@1",
+    "unit": "insects", "over": "trap", "method": "manual@1",
+    "sample.identity": "stable", "sample.complete": true
+  }
+}
