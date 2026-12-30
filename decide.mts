@@ -1,5 +1,5 @@
 // Local tomato example. Pass one plot and one reporting period.
-const RULES = '0.4.0';
+const RULES = '0.5.0';
 type Mode = 'strict' | 'compat';
 type Revision = { plot?: string; id: string; revision: number };
 export type Observation = Revision & {
@@ -31,7 +31,22 @@ export type Plot = {
   observations?: Observation[];
   harvest_reports?: HarvestReport[];
 };
+export type Status =
+  | 'answered'
+  | 'insufficient_data'
+  | 'selection_required'
+  | 'review_required'
+  | 'invalid_input';
+export type Basis = {
+  membership: 'member_ids' | 'plant_set_and_count';
+  survey_identity: 'explicit_id' | 'time_only';
+  temporal_order: 'survey_at' | 'disjoint_intervals' | 'observation_time';
+  method: 'same_version' | 'assumed';
+  assumed_conditions: string[];
+};
 type Fruit = {
+  status: Status;
+  basis?: Basis;
   resolution?: Resolution | Resolution[];
   available_series?: Series[];
   superseded?: string[];
@@ -44,6 +59,7 @@ type Fruit = {
   evidence: string[];
 };
 type Harvest = {
+  status: Status;
   invalid_fields?: string[];
   confirmed_kg: number | null;
   reason: string;
@@ -118,8 +134,37 @@ function latest<T extends Revision>(rows: T[]): T[] {
   return [...current.values()];
 }
 
+function holdStatus(reason: string): Exclude<Status, 'answered'> {
+  if (['series_required', 'series_not_found', 'invalid_weighting'].includes(reason))
+    return 'selection_required';
+  if (
+    [
+      'insufficient_history',
+      'observation_missing',
+      'conditions_missing',
+      'survey_missing',
+      'not_received',
+    ].includes(reason)
+  )
+    return 'insufficient_data';
+  if (
+    [
+      'invalid_plot',
+      'invalid_mode',
+      'invalid_series',
+      'invalid_observation',
+      'invalid_report',
+      'invalid_measurement',
+      'unsupported_as_of',
+    ].includes(reason)
+  )
+    return 'invalid_input';
+  return 'review_required';
+}
+
 const holdFruit = (reason: string, evidence: string[] = []): Fruit => ({
   change: null,
+  status: holdStatus(reason),
   reason,
   evidence,
 });
@@ -439,6 +484,15 @@ function comparePair(pair: Observation[], timeCount: number, mode: Mode, surveys
   return {
     change: b.fruit_count - a.fruit_count,
     reason: 'comparable',
+    status: 'answered',
+    basis: {
+      membership: 'members' in a ? 'member_ids' : 'plant_set_and_count',
+      survey_identity: surveys ? 'explicit_id' : 'time_only',
+      temporal_order:
+        'survey_at' in a ? 'survey_at' : surveys ? 'disjoint_intervals' : 'observation_time',
+      method: 'method' in a ? 'same_version' : 'assumed',
+      assumed_conditions: conditions.filter((k) => !(k in a)),
+    },
     evidence,
     ...(notes.length ? { notes } : {}),
   };
@@ -453,6 +507,7 @@ function grams(kg: number) {
 }
 const holdHarvest = (reason: string, excluded: string[] = []): Harvest => ({
   confirmed_kg: null,
+  status: holdStatus(reason),
   reason,
   included: [],
   excluded,
@@ -493,6 +548,7 @@ function totalHarvest(reports: HarvestReport[], plot: string): Harvest {
   if (rounded) notes.push('rounded_to_zero');
   return {
     confirmed_kg: used.size ? sum / 1000 : null,
+    status: used.size ? 'answered' : 'review_required',
     reason,
     included: [...used].map(ref),
     excluded: rows
@@ -591,6 +647,7 @@ export function aggregate(observations: StemReading[], options: { weighting: Wei
     rules: RULES,
     reason,
     groups: [],
+    status: holdStatus(reason),
     checks: [action],
     evidence: [...new Set(evidence)].sort(),
     ...(fields ? { invalid_fields: [...fields].sort() } : {}),
@@ -685,6 +742,7 @@ export function aggregate(observations: StemReading[], options: { weighting: Wei
   return {
     rules: RULES,
     reason: 'aggregated',
+    status: 'answered' as const,
     groups,
     definition: {
       metric: 'stem_diameter',

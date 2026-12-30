@@ -16,6 +16,7 @@ Use Python to report what the tomato records can and cannot tell a grower.
 
 ## Rules to keep with any farm data
 
+- Show status, reason, notes and checks for each metric. Read fruit.basis before describing a numeric comparison. Do not claim individual plant identity from plant_set_and_count or separate surveys from time_only.
 - Require survey IDs in strict mode. Never invent them from timestamps. Show time_only if the user chooses compat and every ID is missing. Display ignored_resolutions separately from applied choices.
 - Keep every candidate when checking survey order. On survey_order_uncertain or survey_time_conflict, ask for the survey reference times. Never infer survey_at from the chosen count. Use members when fixed plant IDs are known. A review array is valid only as a whole.
 - Compare counts only for the same plot, crop, counting method and plants. Use the chosen series when the file has multiple plant sets.

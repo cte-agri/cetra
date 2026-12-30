@@ -1,10 +1,10 @@
 {
   "$schema": "https://json-schema.org/draft/2020-12/schema",
-  "$id": "https://cte-agri.com/schemas/nounou/cetra/result/0.4",
+  "$id": "https://cte-agri.com/schemas/nounou/cetra/result/0.5",
   "type": "object",
   "properties": {
     "rules": {
-      "const": "0.4.0"
+      "const": "0.5.0"
     },
     "mode": {
       "enum": ["strict", "compat", null]
@@ -180,9 +180,21 @@
           },
           "minItems": 1,
           "uniqueItems": true
+        },
+        "status": {
+          "enum": [
+            "answered",
+            "insufficient_data",
+            "selection_required",
+            "invalid_input",
+            "review_required"
+          ]
+        },
+        "basis": {
+          "$ref": "#/$defs/basis"
         }
       },
-      "required": ["change", "reason", "evidence"],
+      "required": ["change", "reason", "evidence", "status"],
       "additionalProperties": false,
       "if": {
         "properties": {
@@ -199,15 +211,157 @@
           "evidence": {
             "minItems": 2,
             "maxItems": 2
+          },
+          "status": {
+            "const": "answered"
           }
-        }
+        },
+        "required": ["basis"],
+        "allOf": [
+          {
+            "if": {
+              "properties": {
+                "basis": {
+                  "properties": {
+                    "survey_identity": {
+                      "const": "time_only"
+                    }
+                  }
+                }
+              }
+            },
+            "then": {
+              "properties": {
+                "notes": {
+                  "contains": {
+                    "const": "time_only"
+                  }
+                }
+              },
+              "required": ["notes"]
+            },
+            "else": {
+              "not": {
+                "properties": {
+                  "notes": {
+                    "contains": {
+                      "const": "time_only"
+                    }
+                  }
+                },
+                "required": ["notes"]
+              }
+            }
+          },
+          {
+            "if": {
+              "properties": {
+                "basis": {
+                  "properties": {
+                    "assumed_conditions": {
+                      "minItems": 1
+                    }
+                  }
+                }
+              }
+            },
+            "then": {
+              "properties": {
+                "notes": {
+                  "contains": {
+                    "const": "conditions_assumed"
+                  }
+                }
+              },
+              "required": ["notes"]
+            },
+            "else": {
+              "not": {
+                "properties": {
+                  "notes": {
+                    "contains": {
+                      "const": "conditions_assumed"
+                    }
+                  }
+                },
+                "required": ["notes"]
+              }
+            }
+          }
+        ]
       },
       "else": {
         "properties": {
           "change": {
             "type": "null"
           }
-        }
+        },
+        "not": {
+          "required": ["basis"]
+        },
+        "oneOf": [
+          {
+            "properties": {
+              "reason": {
+                "enum": [
+                  "insufficient_history",
+                  "observation_missing",
+                  "conditions_missing",
+                  "survey_missing"
+                ]
+              },
+              "status": {
+                "const": "insufficient_data"
+              }
+            }
+          },
+          {
+            "properties": {
+              "reason": {
+                "enum": ["series_required", "series_not_found"]
+              },
+              "status": {
+                "const": "selection_required"
+              }
+            }
+          },
+          {
+            "properties": {
+              "reason": {
+                "enum": [
+                  "invalid_plot",
+                  "invalid_mode",
+                  "invalid_series",
+                  "invalid_observation",
+                  "unsupported_as_of"
+                ]
+              },
+              "status": {
+                "const": "invalid_input"
+              }
+            }
+          },
+          {
+            "properties": {
+              "reason": {
+                "enum": [
+                  "revision_conflict",
+                  "ambiguous_observation",
+                  "crop_changed",
+                  "cycle_changed",
+                  "method_changed",
+                  "plants_changed",
+                  "invalid_resolution",
+                  "survey_time_conflict",
+                  "survey_order_uncertain"
+                ]
+              },
+              "status": {
+                "const": "review_required"
+              }
+            }
+          }
+        ]
       },
       "allOf": [
         {
@@ -267,9 +421,18 @@
           "items": {
             "enum": ["row", "plot", "id", "revision"]
           }
+        },
+        "status": {
+          "enum": [
+            "answered",
+            "insufficient_data",
+            "selection_required",
+            "invalid_input",
+            "review_required"
+          ]
         }
       },
-      "required": ["confirmed_kg", "reason", "included", "excluded"],
+      "required": ["confirmed_kg", "reason", "included", "excluded", "status"],
       "additionalProperties": false,
       "if": {
         "properties": {
@@ -282,8 +445,48 @@
         "properties": {
           "included": {
             "minItems": 1
+          },
+          "status": {
+            "const": "answered"
+          },
+          "reason": {
+            "enum": ["confirmed", "confirmed_zero", "corrected", "draft_excluded"]
           }
         }
+      },
+      "else": {
+        "oneOf": [
+          {
+            "properties": {
+              "reason": {
+                "const": "not_received"
+              },
+              "status": {
+                "const": "insufficient_data"
+              }
+            }
+          },
+          {
+            "properties": {
+              "reason": {
+                "enum": ["invalid_plot", "invalid_report", "unsupported_as_of"]
+              },
+              "status": {
+                "const": "invalid_input"
+              }
+            }
+          },
+          {
+            "properties": {
+              "reason": {
+                "enum": ["revision_conflict", "draft_excluded"]
+              },
+              "status": {
+                "const": "review_required"
+              }
+            }
+          }
+        ]
       }
     },
     "resolution": {
@@ -314,6 +517,116 @@
       },
       "required": ["survey_id", "accepted", "rejected", "reason", "resolved_by"],
       "additionalProperties": false
+    },
+    "basis": {
+      "type": "object",
+      "required": ["membership", "survey_identity", "temporal_order", "method", "assumed_conditions"],
+      "additionalProperties": false,
+      "properties": {
+        "membership": {
+          "enum": ["member_ids", "plant_set_and_count"]
+        },
+        "survey_identity": {
+          "enum": ["explicit_id", "time_only"]
+        },
+        "temporal_order": {
+          "enum": ["survey_at", "disjoint_intervals", "observation_time"]
+        },
+        "method": {
+          "enum": ["same_version", "assumed"]
+        },
+        "assumed_conditions": {
+          "type": "array",
+          "uniqueItems": true,
+          "items": {
+            "enum": ["crop", "cycle", "method", "method_version"]
+          }
+        }
+      },
+      "if": {
+        "properties": {
+          "survey_identity": {
+            "const": "time_only"
+          }
+        }
+      },
+      "then": {
+        "properties": {
+          "temporal_order": {
+            "const": "observation_time"
+          }
+        }
+      },
+      "else": {
+        "properties": {
+          "temporal_order": {
+            "enum": ["survey_at", "disjoint_intervals"]
+          }
+        }
+      },
+      "allOf": [
+        {
+          "if": {
+            "properties": {
+              "method": {
+                "const": "assumed"
+              }
+            }
+          },
+          "then": {
+            "properties": {
+              "assumed_conditions": {
+                "allOf": [
+                  {
+                    "contains": {
+                      "const": "method"
+                    }
+                  },
+                  {
+                    "contains": {
+                      "const": "method_version"
+                    }
+                  }
+                ]
+              }
+            }
+          },
+          "else": {
+            "properties": {
+              "assumed_conditions": {
+                "items": {
+                  "enum": ["crop", "cycle"]
+                }
+              }
+            }
+          }
+        }
+      ]
+    }
+  },
+  "if": {
+    "properties": {
+      "mode": {
+        "const": "strict"
+      }
+    }
+  },
+  "then": {
+    "properties": {
+      "fruit": {
+        "properties": {
+          "basis": {
+            "properties": {
+              "survey_identity": {
+                "const": "explicit_id"
+              },
+              "assumed_conditions": {
+                "maxItems": 0
+              }
+            }
+          }
+        }
+      }
     }
   }
 }

@@ -227,7 +227,7 @@
       "weighting": "equal_per_plant"
     },
     "expected": {
-      "rules": "0.4.0",
+      "rules": "0.5.0",
       "reason": "aggregated",
       "groups": [
         {
@@ -282,7 +282,8 @@
         "aggregation_unit": "plant",
         "weighting": "equal_per_plant",
         "population": "fixed_sample"
-      }
+      },
+      "status": "answered"
     }
   },
   {
@@ -513,7 +514,7 @@
       "weighting": "per_measurement"
     },
     "expected": {
-      "rules": "0.4.0",
+      "rules": "0.5.0",
       "reason": "aggregated",
       "groups": [
         {
@@ -568,7 +569,8 @@
         "aggregation_unit": "measurement",
         "weighting": "per_measurement",
         "population": "fixed_sample"
-      }
+      },
+      "status": "answered"
     }
   },
   {
@@ -623,7 +625,7 @@
       "weighting": "equal_per_plant"
     },
     "expected": {
-      "rules": "0.4.0",
+      "rules": "0.5.0",
       "reason": "aggregated",
       "groups": [
         {
@@ -649,7 +651,8 @@
         "aggregation_unit": "plant",
         "weighting": "equal_per_plant",
         "population": "fixed_sample"
-      }
+      },
+      "status": "answered"
     }
   },
   {
@@ -704,7 +707,7 @@
       "weighting": "equal_per_plant"
     },
     "expected": {
-      "rules": "0.4.0",
+      "rules": "0.5.0",
       "reason": "aggregated",
       "groups": [
         {
@@ -755,7 +758,8 @@
         "aggregation_unit": "plant",
         "weighting": "equal_per_plant",
         "population": "fixed_sample"
-      }
+      },
+      "status": "answered"
     }
   },
   {
@@ -810,7 +814,7 @@
       "weighting": "equal_per_plant"
     },
     "expected": {
-      "rules": "0.4.0",
+      "rules": "0.5.0",
       "reason": "plants_changed",
       "groups": [],
       "evidence": [
@@ -821,7 +825,8 @@
       ],
       "checks": [
         "verify_plants"
-      ]
+      ],
+      "status": "review_required"
     }
   },
   {
@@ -865,7 +870,7 @@
       "weighting": "per_measurement"
     },
     "expected": {
-      "rules": "0.4.0",
+      "rules": "0.5.0",
       "reason": "plants_changed",
       "groups": [],
       "evidence": [
@@ -875,7 +880,8 @@
       ],
       "checks": [
         "verify_plants"
-      ]
+      ],
+      "status": "review_required"
     }
   },
   {
@@ -908,7 +914,7 @@
       "weighting": "equal_per_plant"
     },
     "expected": {
-      "rules": "0.4.0",
+      "rules": "0.5.0",
       "reason": "method_changed",
       "groups": [],
       "evidence": [
@@ -917,7 +923,8 @@
       ],
       "checks": [
         "verify_method"
-      ]
+      ],
+      "status": "review_required"
     }
   },
   {
@@ -950,7 +957,7 @@
       "weighting": "equal_per_plant"
     },
     "expected": {
-      "rules": "0.4.0",
+      "rules": "0.5.0",
       "reason": "measurement_conflict",
       "groups": [],
       "evidence": [
@@ -958,7 +965,8 @@
       ],
       "checks": [
         "review_measurements"
-      ]
+      ],
+      "status": "review_required"
     }
   },
   {
@@ -980,7 +988,7 @@
       "weighting": "equal_per_plant"
     },
     "expected": {
-      "rules": "0.4.0",
+      "rules": "0.5.0",
       "reason": "invalid_measurement",
       "groups": [],
       "evidence": [
@@ -991,7 +999,8 @@
       ],
       "invalid_fields": [
         "stem_diameter"
-      ]
+      ],
+      "status": "invalid_input"
     },
     "input_schema_valid": false
   },
@@ -1014,7 +1023,7 @@
       "weighting": "per_measurement"
     },
     "expected": {
-      "rules": "0.4.0",
+      "rules": "0.5.0",
       "reason": "invalid_measurement",
       "groups": [],
       "evidence": [
@@ -1025,7 +1034,8 @@
       ],
       "invalid_fields": [
         "unit"
-      ]
+      ],
+      "status": "invalid_input"
     },
     "input_schema_valid": false
   },
@@ -1048,7 +1058,7 @@
       "weighting": "equal_per_plant"
     },
     "expected": {
-      "rules": "0.4.0",
+      "rules": "0.5.0",
       "reason": "invalid_measurement",
       "groups": [],
       "evidence": [
@@ -1059,7 +1069,8 @@
       ],
       "invalid_fields": [
         "month"
-      ]
+      ],
+      "status": "invalid_input"
     },
     "input_schema_valid": false
   },
@@ -1070,7 +1081,7 @@
       "weighting": "equal_per_plant"
     },
     "expected": {
-      "rules": "0.4.0",
+      "rules": "0.5.0",
       "reason": "invalid_measurement",
       "groups": [],
       "evidence": [],
@@ -1079,7 +1090,8 @@
       ],
       "invalid_fields": [
         "observations"
-      ]
+      ],
+      "status": "invalid_input"
     },
     "input_schema_valid": false
   },
@@ -1113,13 +1125,14 @@
       "weighting": null
     },
     "expected": {
-      "rules": "0.4.0",
+      "rules": "0.5.0",
       "reason": "invalid_weighting",
       "groups": [],
       "evidence": [],
       "checks": [
         "select_weighting"
-      ]
+      ],
+      "status": "selection_required"
     },
     "input_schema_valid": false
   },
@@ -1165,7 +1178,7 @@
       ]
     },
     "expected": {
-      "rules": "0.4.0",
+      "rules": "0.5.0",
       "reason": "invalid_measurement",
       "groups": [],
       "evidence": [
@@ -1181,7 +1194,8 @@
         "plant_id",
         "row",
         "unit"
-      ]
+      ],
+      "status": "invalid_input"
     },
     "input_schema_valid": false
   },
@@ -1226,7 +1240,7 @@
       ]
     },
     "expected": {
-      "rules": "0.4.0",
+      "rules": "0.5.0",
       "reason": "method_changed",
       "groups": [],
       "evidence": [
@@ -1235,7 +1249,8 @@
       ],
       "checks": [
         "verify_method"
-      ]
+      ],
+      "status": "review_required"
     }
   },
   {
@@ -1279,7 +1294,7 @@
       ]
     },
     "expected": {
-      "rules": "0.4.0",
+      "rules": "0.5.0",
       "reason": "plants_changed",
       "groups": [],
       "evidence": [
@@ -1288,7 +1303,8 @@
       ],
       "checks": [
         "verify_plants"
-      ]
+      ],
+      "status": "review_required"
     }
   },
   {
@@ -1343,7 +1359,7 @@
       ]
     },
     "expected": {
-      "rules": "0.4.0",
+      "rules": "0.5.0",
       "reason": "measurement_conflict",
       "groups": [],
       "evidence": [
@@ -1352,7 +1368,8 @@
       ],
       "checks": [
         "review_measurements"
-      ]
+      ],
+      "status": "review_required"
     }
   }
 ]

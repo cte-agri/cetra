@@ -1,8 +1,27 @@
-# Cetra tomato comparison 0.4.0
+# Cetra tomato comparison 0.5.0
 
 The `decide` function answers two independent questions for one plot. How did the **visible** fruit count change? How many kilograms were confirmed for the supplied reporting period? The caller chooses that period, crop cycle and yield class before sending harvest reports. This sample cannot infer new fruit set, yield, or a historical state at a particular receipt time.
 
 [Input schema](input.schema.json) describes well-formed requests. [Result schema](result.schema.json) describes the full JSON decision. [Cases](cases.json) include deliberately invalid requests. Run every case through the decision function, including inputs rejected by the schema. A fixture with `input_schema_valid: false` deliberately violates the input schema. The schema checks the entire submitted document. The decision function checks survey presence only on current rows in the requested series, so it can still answer if only a superseded or filtered row lacks a survey ID. The rules below also check dates, identity and relationships across rows. [Verify your implementation](CONTRIBUTING.md).
+
+## Outcome classification and evidence
+
+The comparison and aggregation rules retain the 0.4.0 decision criteria. Each metric carries its own required `status`. Never infer success for one metric from the other. Preserve `reason`, `checks`, references, review history and `notes`. Consumers must hold unknown codes for review.
+
+| Status | When it applies |
+|---|---|
+| `answered` | Numeric fruit change or confirmed kg (including zero), or `aggregated` stem results. A numeric subtotal with `draft_excluded` still excludes pending drafts. |
+| `insufficient_data` | `insufficient_history`, `observation_missing`, `conditions_missing`, `survey_missing` or `not_received`. |
+| `selection_required` | `series_required`, `series_not_found` or `invalid_weighting`. Choose an explicit series or weighting. |
+| `invalid_input` | `invalid_plot`, `invalid_mode`, `invalid_series`, `invalid_observation`, `invalid_report`, `invalid_measurement` or `unsupported_as_of`. |
+| `review_required` | All other holds, including a stale review, competing readings, changes in method or plants, uncertain order and drafts with no confirmed subtotal. |
+
+Only an answered fruit comparison includes `fruit.basis`. These are facts about the selected records, not a confidence score or proof of physical identity. Never emit plant IDs here.
+
+- `membership` is `member_ids` for equal explicit ID sets and `plant_set_and_count` when both lists are absent.
+- `survey_identity` is `explicit_id` when the surveys have IDs, otherwise `time_only`. The latter is possible only in compat with the same note.
+- `temporal_order` is `survey_at` for agreed reference times, `disjoint_intervals` for strictly separated survey windows (including points), or `observation_time` when grouping by time alone.
+- `method` is `same_version` if both method and version match, otherwise `assumed`. `assumed_conditions` lists all omitted fields in crop, cycle, method, method_version order. An empty array means none. A nonempty array requires the `conditions_assumed` note.
 
 ## Which observations count?
 
@@ -17,7 +36,7 @@ A survey is a counting round. Multiple records may describe the same round. A re
 
 ## 1. Identity and order
 
-- Return `rules` equal to `"0.4.0"`, the effective `mode` (default `strict`, or `compat`, otherwise null), `plot`, `fruit`, `harvest` and `checks`. Echo a valid explicit `series` when mode and plot are valid unless `as_of` is present. After plot validation, any top-level `as_of` (including null) holds both metrics with `unsupported_as_of` and just `provide_snapshot`. Supply the relevant historical snapshot upstream. Never silently interpret the current revisions as a past answer.
+- Return `rules` equal to `"0.5.0"`, the effective `mode` (default `strict`, or `compat`, otherwise null), `plot`, `fruit`, `harvest` and `checks`. Echo a valid explicit `series` when mode and plot are valid unless `as_of` is present. After plot validation, any top-level `as_of` (including null) holds both metrics with `unsupported_as_of` and just `provide_snapshot`. Supply the relevant historical snapshot upstream. Never silently interpret the current revisions as a past answer.
 - A non-object request or invalid plot produces a null plot and two `invalid_plot` holds. Omitted arrays mean empty. Explicit null or a non-array invalidates that metric. Handle the two metrics separately. Extra display fields such as `crop_name` are ignored. The machine crop is the observation's `crop`.
 - A record is identified within (plot, metric) by a case-sensitive string ID and a positive integer revision. Text keys must be nonempty with no surrounding whitespace (ECMAScript trim characters). Never trim or merge IDs. Reject a nested plot different from the request. Report malformed identity fields in sorted, deduplicated `invalid_fields` (row, id, revision or plot). Cite only identifiable mismatched-plot rows at this step. Never invent a record ID.
 - Integers must be safe JavaScript integers. Booleans are not numbers. Order raw strings by UTF-16 code units. References are ID followed by @ and the decimal revision. Sort lists of problem references lexically, deduplicate replays. For valid selected records sort by ID then numeric revision within each group.
@@ -103,7 +122,7 @@ Append at most one check per metric, observations first. Omit unused optional fi
 
 1. Require `equal_per_plant` or `per_measurement`, otherwise return `invalid_weighting`. Require a nonempty array. Each measurement needs text `id`, `house`, `cycle`, `plant_id`, `method`, `method_version`, local `month` (YYYY-MM, 1000–9999, 01–12), `unit` equal to `mm` and numeric `stem_diameter` from 0 through 10⁹ inclusive. The ceiling is a numerical guard. Reject the entire request on a bad row (`invalid_measurement`). Ignore extra display fields.
 2. Collapse identical replays by ID within the whole call. Different required values for one ID give `measurement_conflict`. Repeated measurements must use distinct IDs. Within each house and cycle require the same method and version (`method_changed`), then identical sets of plant IDs in every represented month (`plants_changed`), even for pooled results.
-3. Each hold returns `rules`, `reason`, empty `groups`, `evidence` and `checks` as described below. Success returns `rules`, `reason` equal to `aggregated`, `definition` and `groups`. Use rules 0.4.0. The definition fixes `metric` to `stem_diameter`, `unit` to `mm`, `observation_unit` to `measurement`, `population` to `fixed_sample` and echoes `weighting`.
+3. Each hold returns `rules`, `reason`, empty `groups`, `evidence` and `checks` as described below. Success returns `rules`, `reason` equal to `aggregated`, `definition` and `groups`. Use rules 0.5.0. The definition fixes `metric` to `stem_diameter`, `unit` to `mm`, `observation_unit` to `measurement`, `population` to `fixed_sample` and echoes `weighting`.
 4. Group by (house, cycle, month), sorted lexically by that tuple. Within each group order by ID. Use sequential binary64 addition starting at zero and divide by the count without rounding. With `per_measurement` average all readings (aggregation_unit = measurement). With `equal_per_plant` average within each plant first, then average the plant means in order of first appearance (aggregation_unit = plant). The first describes a typical reading. The second describes an equally weighted plant in this fixed sample.
 5. Each group returns `house`, `cycle`, `month`, `method`, `method_version`, distinct plant count `plants`, measurement count `readings`, `mean_mm` and sorted measurement IDs in `evidence`. Neither estimate corrects for unobserved plants, within-month timing or instrument bias.
 
@@ -122,6 +141,8 @@ Return a single check. Sort and deduplicate evidence IDs and field names by UTF-
 Only `invalid_measurement` adds `invalid_fields`. Collect every invalid or missing required field, `row` for a non-object, or `observations` for an empty or malformed collection. Never use row indices as identifiers.
 
 ## 日本語の実装要点
+
+各指標の `status` は回答あり、データ不足、選択待ち、入力不正、要確認の5種類です。着果差を回答できたときだけ `fruit.basis` に照合した株、調査の識別方法、順序、計数方法、仮定した条件を記録します。
 
 1. 区画と各行の ID・版を検査します。文字列の前後の空白は入力不正です。観測は ID ごとの最新版を選び、同一版で内容が異なれば保留します。古い版は `superseded` に残します。
 2. 比較対象を絞る場合は `series` を明示します。訂正を反映した後で絞ります。該当しなければ `series_not_found`、複数の株集合が混在して3件以上または同一時点なら `series_required` と候補一覧を返します。2時点に1件ずつなら株の変更を検査します。収穫は別に集計します。

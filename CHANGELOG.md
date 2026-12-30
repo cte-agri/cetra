@@ -1,5 +1,12 @@
 # Sample history / サンプルの変更履歴
 
+## 0.5.0 · 2026-12-31 JST
+
+- Added per-metric `status` and evidence in `fruit.basis` for numeric comparisons. The 0.4.0 values, reasons, notes and checks remain unchanged for the 149 existing fixtures. Switch output schemas together with the implementation. Input schemas are unchanged.
+- Added a read-only `audit.py` for strict CSV migration checks, with separate row diagnostics and one decision per plot. The default summary omits IDs.
+- 指標ごとの判定分類と着果数の比較根拠、CSV の移行診断を追加しました。0.4.0 の入力を維持し、出力スキーマを更新しました。
+- The source archive includes the separate Observation Kernel developer preview (`0.1.0.dev1`). Its contract is independent of the tomato rules in `cetra-samples.zip`.
+
 ## 0.4.0 · 2026-12-30 JST
 
 - **Recheck reviewed comparisons.** In 0.3.0 a rejected candidate could change the order of two surveys or displace one of them. Replay the full original input, including rejected records and nearby surveys. Overlapping intervals affecting either of the latest two surveys now hold with `survey_order_uncertain`. Use `survey_at` only when the survey reference times are known. Missing or inconsistent references give `survey_time_conflict`.
