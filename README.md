@@ -41,6 +41,12 @@ To use your own data, keep it outside the repository and follow the [CSV guide](
 - [Stem diameter](https://cetra.nounou.dev/#stem) · `aggregate` computes a monthly mean per measurement or per plant. In the example both plants grow by 1 mm, yet the mean across readings falls by 2.2 mm. [Run both calculations](GUIDE.md#stem-diameter--茎径).
 - [Input](input.schema.json) and [result](result.schema.json) schemas describe `decide`. The [stem input](stem-input.schema.json) and [stem result](stem-result.schema.json) schemas describe `aggregate`. [Decision cases](cases.json) and [stem cases](stem-cases.json) include expected results for independent implementations.
 
+## Observation kernel · development preview
+
+Can you prove a decrease even when the amount is unknown? The [observation kernel](kernel/README.md) answers seven questions about reported values, matched groups, sampling weights and sensor intervals. It has separate input and result schemas. Run it locally with synthetic data. The existing tomato CLI and versioned downloads are unchanged.
+
+[日本語ガイド](kernel/README.md) · [Kernel specification](kernel/SPEC.md) · [Conformance cases](kernel/cases.json)
+
 ## Run the checks
 
 With Python 3.9+ and Node.js 24 installed, run the offline tests. They include seeded comparisons across the three implementations.

@@ -1,0 +1,239 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://cte-agri.com/schemas/nounou/cetra-kernel/result/1.0",
+  "type": "object",
+  "properties": {
+    "schema": {
+      "const": "cetra.kernel.result/1"
+    },
+    "rules": {
+      "const": "cetra.kernel/0.1.0-dev.1"
+    },
+    "question": {
+      "type": [
+        "string",
+        "null"
+      ]
+    },
+    "status": {
+      "enum": [
+        "answered",
+        "invalid_input",
+        "selection_required",
+        "insufficient_data",
+        "review_required"
+      ]
+    },
+    "reason": {
+      "$ref": "#/$defs/text"
+    },
+    "value": {
+      "type": [
+        "string",
+        "null"
+      ]
+    },
+    "unit": {
+      "type": [
+        "string",
+        "null"
+      ]
+    },
+    "evidence": {
+      "type": "array",
+      "items": {
+        "$ref": "#/$defs/text"
+      },
+      "uniqueItems": true
+    },
+    "limits": {
+      "type": "array",
+      "items": {
+        "$ref": "#/$defs/text"
+      }
+    },
+    "basis": {
+      "type": "object",
+      "properties": {
+        "possible_delta": {
+          "type": "object",
+          "properties": {
+            "min": {
+              "$ref": "#/$defs/text"
+            },
+            "max": {
+              "$ref": "#/$defs/text"
+            },
+            "unit": {
+              "$ref": "#/$defs/text"
+            }
+          },
+          "required": [
+            "min",
+            "max",
+            "unit"
+          ],
+          "additionalProperties": false
+        },
+        "possible_directions": {
+          "type": "array",
+          "items": {
+            "enum": [
+              "decreased",
+              "unchanged",
+              "increased"
+            ]
+          },
+          "minItems": 1,
+          "uniqueItems": true
+        }
+      }
+    },
+    "checks": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "code": {
+            "$ref": "#/$defs/text"
+          },
+          "field": {
+            "$ref": "#/$defs/text"
+          },
+          "refs": {
+            "type": "array",
+            "items": {
+              "$ref": "#/$defs/text"
+            }
+          },
+          "action": {
+            "enum": [
+              "correct_input",
+              "select_target",
+              "review_evidence",
+              "supply_evidence"
+            ]
+          }
+        },
+        "required": [
+          "code",
+          "field",
+          "refs",
+          "action"
+        ],
+        "additionalProperties": false
+      }
+    }
+  },
+  "required": [
+    "schema",
+    "rules",
+    "question",
+    "status",
+    "reason",
+    "value",
+    "unit",
+    "evidence",
+    "limits",
+    "basis",
+    "checks"
+  ],
+  "additionalProperties": false,
+  "$defs": {
+    "text": {
+      "type": "string",
+      "minLength": 1,
+      "pattern": "^\\S(?:.*\\S)?$"
+    }
+  },
+  "if": {
+    "properties": {
+      "status": {
+        "const": "answered"
+      }
+    }
+  },
+  "then": {
+    "properties": {
+      "evidence": {
+        "minItems": 1
+      },
+      "checks": {
+        "maxItems": 0
+      },
+      "question": {
+        "enum": [
+          "reported_delta",
+          "sample_mean_delta",
+          "baseline_total_delta",
+          "common_total_delta",
+          "time_mean",
+          "measurement_mean_delta",
+          "baseline_direction"
+        ]
+      },
+      "basis": {
+        "required": [
+          "profile",
+          "sources"
+        ]
+      }
+    },
+    "if": {
+      "properties": {
+        "question": {
+          "const": "baseline_direction"
+        }
+      }
+    },
+    "then": {
+      "properties": {
+        "value": {
+          "enum": [
+            "decreased",
+            "unchanged",
+            "increased"
+          ]
+        },
+        "unit": {
+          "type": "null"
+        },
+        "basis": {
+          "required": [
+            "possible_delta",
+            "possible_directions"
+          ]
+        }
+      }
+    },
+    "else": {
+      "properties": {
+        "value": {
+          "type": "string",
+          "pattern": "^-?[0-9]+(\\.[0-9]+)?$"
+        },
+        "unit": {
+          "$ref": "#/$defs/text"
+        },
+        "basis": {
+          "required": [
+            "exact"
+          ]
+        }
+      }
+    }
+  },
+  "else": {
+    "properties": {
+      "value": {
+        "type": "null"
+      },
+      "unit": {
+        "type": "null"
+      },
+      "checks": {
+        "minItems": 1
+      }
+    }
+  }
+}

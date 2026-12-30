@@ -1,0 +1,6 @@
+{
+  "id": "weekly-sheet@1",
+  "snapshot": "weekly-sheet/june@1",
+  "fields": {"time.day":"調査日","value":"平均茎径","sample.n":"株数"},
+  "constants": {"metric":"stem_diameter@1","time.zone":"Asia/Tokyo","unit":"mm","statistic":"mean","over":"plant"}
+}

@@ -1,0 +1,36 @@
+[
+  {
+    "ref": "meter-A/1@1#air",
+    "mapping": "meter-export@1",
+    "metric": "air_temperature@1",
+    "unit": "degC",
+    "value": "20",
+    "statistic": "mean",
+    "over": "time",
+    "scope": {
+      "point": "demo/T"
+    },
+    "method": "probe@1",
+    "time": {
+      "start": "2026-06-01T00:00:00+09:00",
+      "end": "2026-06-01T01:00:00+09:00"
+    }
+  },
+  {
+    "ref": "meter-A/2@1#air",
+    "mapping": "meter-export@1",
+    "metric": "air_temperature@1",
+    "unit": "degC",
+    "value": "24",
+    "statistic": "mean",
+    "over": "time",
+    "scope": {
+      "point": "demo/T"
+    },
+    "method": "probe@1",
+    "time": {
+      "start": "2026-06-01T01:00:00+09:00",
+      "end": "2026-06-01T04:00:00+09:00"
+    }
+  }
+]

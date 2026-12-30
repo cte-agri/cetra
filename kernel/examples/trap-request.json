@@ -1,0 +1,127 @@
+{
+  "schema": "cetra.kernel.request/1",
+  "observations": [
+    {
+      "mapping": "card-export@1",
+      "origin": {
+        "group": "source:batch",
+        "member": "source:trap",
+        "method": "declared",
+        "metric": "declared",
+        "over": "declared",
+        "ref": "source:reading",
+        "sample.complete": "declared",
+        "sample.identity": "declared",
+        "scope.block": "source:zone",
+        "scope.species": "source:species",
+        "survey": "source:round",
+        "time.day": "source:date",
+        "time.zone": "declared",
+        "unit": "declared",
+        "value": "source:visible"
+      },
+      "method": "manual@1",
+      "metric": "insects_on_card@1",
+      "over": "trap",
+      "sample": {
+        "complete": true,
+        "identity": "stable",
+        "values": {
+          "T1": [
+            "20"
+          ],
+          "T2": [
+            "10"
+          ]
+        }
+      },
+      "scope": {
+        "block": "B1",
+        "species": "whitefly"
+      },
+      "survey": "S1",
+      "time": {
+        "day": "2026-07-01",
+        "zone": "Asia/Tokyo"
+      },
+      "unit": "insects",
+      "statistic": "individuals",
+      "ref": "G1@1",
+      "source_refs": [
+        "R1@1",
+        "R2@1"
+      ]
+    },
+    {
+      "mapping": "card-export@1",
+      "origin": {
+        "group": "source:batch",
+        "member": "source:trap",
+        "method": "declared",
+        "metric": "declared",
+        "over": "declared",
+        "ref": "source:reading",
+        "sample.complete": "declared",
+        "sample.identity": "declared",
+        "scope.block": "source:zone",
+        "scope.species": "source:species",
+        "survey": "source:round",
+        "time.day": "source:date",
+        "time.zone": "declared",
+        "unit": "declared",
+        "value": "source:visible"
+      },
+      "method": "manual@1",
+      "metric": "insects_on_card@1",
+      "over": "trap",
+      "sample": {
+        "complete": true,
+        "identity": "stable",
+        "values": {
+          "T2": [
+            "9"
+          ],
+          "T1": [
+            "15"
+          ],
+          "T3": [
+            "18"
+          ]
+        }
+      },
+      "scope": {
+        "block": "B1",
+        "species": "whitefly"
+      },
+      "survey": "S2",
+      "time": {
+        "day": "2026-07-08",
+        "zone": "Asia/Tokyo"
+      },
+      "unit": "insects",
+      "statistic": "individuals",
+      "ref": "G2@1",
+      "source_refs": [
+        "R3@1",
+        "R4@1",
+        "R5@1"
+      ]
+    }
+  ],
+  "question": "baseline_total_delta",
+  "profiles": [
+    {
+      "metric": "insects_on_card@1",
+      "kind": "count",
+      "unit": "insects",
+      "entity": "trap",
+      "requires": [
+        "block",
+        "species"
+      ],
+      "limits": [
+        "not_new_arrivals"
+      ]
+    }
+  ]
+}

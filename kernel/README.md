@@ -1,0 +1,104 @@
+# Cetra Observation Kernel
+
+**開発版 / Developer preview**　同じ記録でも、報告値の差、同じ個体の変化、増減の方向はそれぞれ必要な根拠が違います。問いを指定すると、計算できる値、言える範囲、保留した理由を返します。
+
+[判定仕様 / Specification](SPEC.md) ・ [入力](schemas/cetra-kernel/request.schema.json) ・ [結果](schemas/cetra-kernel/result.schema.json) ・ [適合例](cases.json)
+
+このディレクトリだけで実行できます。Python 3.9 以上と OS のタイムゾーン情報を使用します。通常の実行に追加ライブラリ・ネットワーク・アカウントは不要です。既存のトマト比較サンプルと異なる名前空間・規則版を使います。
+
+## 1. まず合成データで試す
+
+以下はこの README のあるディレクトリで実行します。
+
+```sh
+python3 -m cetra_kernel inspect examples/decline.json
+python3 -m cetra_kernel evaluate examples/decline.json baseline_direction --details
+python3 -m cetra_kernel run examples/direction-request.json
+```
+
+前回の10株に112果。今回はその10株と追加の2株で95果。区画・作期・計数方法が一致し、重複のない非負の個数です。
+
+| 問い | 結果 | 根拠 |
+|---|---|---|
+| 記録合計の差 | −17果 | 95 − 112。調査株数が異なる |
+| 前回の10株だけの変化量 | 保留 | 追加2株の内訳が不明 |
+| 前回の10株だけの増減方向 | 減少 | 今回の元の10株は最大95果。差は−112〜−17果 |
+
+今回の合計が112果なら「変化なし」もあり得ます。128果なら増加も減少もあり得ます。前回の10株がすべて含まれるか分からなければ、同じ推論はできません。返す範囲は記録から成立する上下限です。測定誤差や信頼区間は扱いません。
+
+## 2. Python から使う
+
+```python
+import cetra_kernel as cetra
+
+rows = cetra.read("examples/counts.csv", "examples/counts.map.json")
+for result in cetra.inspect(rows):
+    print(result["question"], result["status"], result["value"], result["unit"])
+
+answer = cetra.evaluate(rows, "baseline_total_delta")
+print(answer["basis"], answer["limits"], answer["evidence"])
+```
+
+この例は今回の合計が128果で、追加2株が30果です。合計差は＋16果、調査株の平均差は約−0.53果/株、元の10株の差は−14果です。内訳を新しい調査として足しません。
+
+| 問い | 何を対象にするか |
+|---|---|
+| `reported_delta` | 報告の数値だけを比較。帳票上の平均差を同じ個体の生育に読み替えない |
+| `sample_mean_delta` | 各個体の反復測定を先に平均し、各個体を同じ重みにする。完全な合計と有効標本数からも計算可能 |
+| `measurement_mean_delta` | 測定1回を同じ重みにする。個体による測定回数の偏りを注記 |
+| `baseline_total_delta` | 前回の全個体に限定した合計の差 |
+| `common_total_delta` | 両回に共通する個体に限定した合計の差。対象数と除外個体を表示 |
+| `baseline_direction` | 前回の全個体の合計が増加・不変・減少のどれか一つに決まるか |
+| `time_mean` | 欠測も重複もない区間平均を、継続時間で加重した値 |
+
+`inspect` は該当しそうな問いを列挙します。個別指定には `inspect(rows, questions=["reported_delta"])` を使います。3件以上の親記録から比較する2件を選ぶ場合は `pair=["ref1", "ref2"]` または CLI の `--pair ref1 ref2` を使います。先後は観測時点で決めます。
+
+## 3. 自分の記録を対応づける
+
+```sh
+python3 -m cetra_kernel inspect examples/weekly.csv --map examples/weekly.map.json
+python3 -m cetra_kernel inspect examples/service.json --map examples/service.map.json
+python3 -m cetra_kernel inspect examples/frequency.json --details
+python3 -m cetra_kernel evaluate examples/unequal_duration.json time_mean --window 2026-06-01T00:00:00+09:00 2026-06-01T04:00:00+09:00
+```
+
+[日本語の CSV](examples/weekly.csv) は mm、[JSON](examples/service.json) は cm で逆順です。どちらも報告平均は＋1.0 mm。個体値がないため株別の再集計は保留します。ファイル名や列名から指標の意味を推定しません。
+
+- [CSV対応表](examples/weekly.map.json) の `fields` は左が共通項目、右が元の列名です。UTF-8 の CSV は BOM 付きでも読めます。[JSON対応表](examples/service.map.json) では `items` で配列を、`stat.cm` などで項目を指定します。
+- `constants` には帳票や手順書で確認済みの項目だけを指定します。変換の意味を変えたら `id` の版を更新します。値の空欄には `missing_reason` を対応づけます。0は有効な値です。
+- 出典の `ref` は項目と版を一意に特定します。出典列がない通常の表形式では、取込元の固定版を `snapshot` に指定できます。差し替え時には必ず版を更新します。行位置を調査IDや個体IDとして使いません。
+- `sample.complete` は「今回の標本を漏れなく集計した」という宣言です。区画の全数調査を意味しません。調査回内だけの標本番号なら `sample.identity` を `round_local` にします。
+
+## 4. 新しい対象を追加する
+
+[粘着トラップの CSV](examples/traps.csv) は1行1測定です。[対応表](examples/traps.map.json) と [指標定義](examples/traps.profiles.json) を分けます。
+
+```sh
+python3 -m cetra_kernel inspect examples/traps.csv --map examples/traps.map.json --profiles examples/traps.profiles.json --details
+python3 -m cetra_kernel run examples/trap-request.json
+```
+
+今回の3枚のうち前回と同じ2枚では30匹から24匹、変化は−6匹です。新規に飛来した数は分かりません。別の指標を試す場合は測定単位、合計可能性、対象、比較に必要な範囲を宣言します。例えば同じ「匹」でも累積付着数と新規捕獲数は別の指標です。
+
+`layout=readings` では測定行の `ref`、出力する調査記録の `group`、調査回 `survey`、対象 `member` を明示します。初期設定は回内番号です。別の回との照合には台帳で同一性が保証された `stable` を指定します。個体・測定が欠けた行を自動で間引きません。
+
+## 5. 結果を使う
+
+`status` が `answered` のときだけ値を使います。`value` は数値文字列または方向を示す列挙値です。保留は null です。結果をAIや画面に渡すときは、問い・根拠・限界・次の確認を一緒に渡してください。
+
+保留時は `checks` を順に確認します。`action` は入力を直す `correct_input`、対象を選ぶ `select_target`、根拠を照合する `review_evidence`、不足を補う `supply_evidence` のいずれかです。`field` と `refs` で確認先を絞れます。例えば今回の調査だけ種名を欠く場合は今回の参照と `scope.species` が返ります。
+
+通常 CLI は参照を省いた要約です。`--details`、`run`、Python の戻り値には原記録のIDや条件が含まれます。手元で扱い、公開の反例には合成データを使います。入力の不正で終了コード2、保留を含む通常判定は0です。
+
+入力は許可された一つの時点のスナップショットに限ります。訂正・撤回・同意と権限・組織間の隔離・過去時点の復元は提供元の責任です。複数の版をそのまま入力したり、異なる農場の同名IDを同一と見なしたりしないでください。画像の再推論、予測、母集団や原因の推定は含みません。
+
+## 6. 試験と他言語からの利用
+
+```sh
+python3 -m unittest discover -s tests -v
+python3 verify.py --expanded --emit-inputs > inputs.json
+# 自分の実装で各入力を判定し、同じ順の JSON 配列を answers.json に保存
+python3 verify.py --expanded --answers answers.json
+```
+
+[検査器](verify.py) は参照実装を読み込みません。期待結果の抜粋、必須の文脈、順序変更と再送時の結果全体の一致を照合します。完全な独立実装や実サービスでの検証は別途必要です。開発用のスキーマ検査は `jsonschema` を使い、`python3 scripts/check_schemas.py` で実行できます。

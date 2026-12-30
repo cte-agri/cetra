@@ -1,0 +1,1468 @@
+{
+  "format": "cetra.kernel.cases/1",
+  "examples": [
+    {
+      "name": "different_sample_sizes",
+      "observations": [
+        {
+          "ref": "field-sheet/R1@1#fruit",
+          "mapping": "field-sheet@1",
+          "metric": "visible_fruit@1",
+          "unit": "fruit",
+          "value": "112",
+          "statistic": "sum",
+          "over": "plant",
+          "scope": {
+            "plot": "demo/Z",
+            "cycle": "demo/C1"
+          },
+          "sample": {
+            "n": 10,
+            "complete": true,
+            "design": "unspecified"
+          },
+          "time": {
+            "day": "2026-06-01",
+            "zone": "Asia/Tokyo"
+          },
+          "survey": "round-1",
+          "method": "visual@1"
+        },
+        {
+          "ref": "field-sheet/R2@1#fruit",
+          "mapping": "field-sheet@1",
+          "metric": "visible_fruit@1",
+          "unit": "fruit",
+          "value": "128",
+          "statistic": "sum",
+          "over": "plant",
+          "scope": {
+            "plot": "demo/Z",
+            "cycle": "demo/C1"
+          },
+          "sample": {
+            "n": 12,
+            "complete": true,
+            "design": "unspecified"
+          },
+          "time": {
+            "day": "2026-06-08",
+            "zone": "Asia/Tokyo"
+          },
+          "survey": "round-2",
+          "method": "visual@1"
+        }
+      ],
+      "tests": [
+        {
+          "question": "reported_delta",
+          "expect": {
+            "status": "answered",
+            "value": "16",
+            "unit": "fruit"
+          }
+        },
+        {
+          "question": "sample_mean_delta",
+          "expect": {
+            "status": "answered",
+            "value": "-0.53",
+            "unit": "fruit/plant"
+          }
+        },
+        {
+          "question": "baseline_total_delta",
+          "expect": {
+            "status": "insufficient_data",
+            "value": null,
+            "reason": "membership_missing"
+          }
+        }
+      ]
+    },
+    {
+      "name": "known_members_missing_breakdown",
+      "observations": [
+        {
+          "ref": "field-sheet/R1@1#fruit",
+          "mapping": "field-sheet@1",
+          "metric": "visible_fruit@1",
+          "unit": "fruit",
+          "value": "112",
+          "statistic": "sum",
+          "over": "plant",
+          "scope": {
+            "plot": "demo/Z",
+            "cycle": "demo/C1"
+          },
+          "sample": {
+            "n": 10,
+            "complete": true,
+            "design": "panel_with_additions",
+            "members": [
+              "demo/P1",
+              "demo/P2",
+              "demo/P3",
+              "demo/P4",
+              "demo/P5",
+              "demo/P6",
+              "demo/P7",
+              "demo/P8",
+              "demo/P9",
+              "demo/P10"
+            ]
+          },
+          "time": {
+            "day": "2026-06-01",
+            "zone": "Asia/Tokyo"
+          },
+          "survey": "round-1",
+          "method": "visual@1"
+        },
+        {
+          "ref": "field-sheet/R2@1#fruit",
+          "mapping": "field-sheet@1",
+          "metric": "visible_fruit@1",
+          "unit": "fruit",
+          "value": "128",
+          "statistic": "sum",
+          "over": "plant",
+          "scope": {
+            "plot": "demo/Z",
+            "cycle": "demo/C1"
+          },
+          "sample": {
+            "n": 12,
+            "complete": true,
+            "design": "panel_with_additions",
+            "members": [
+              "demo/P1",
+              "demo/P2",
+              "demo/P3",
+              "demo/P4",
+              "demo/P5",
+              "demo/P6",
+              "demo/P7",
+              "demo/P8",
+              "demo/P9",
+              "demo/P10",
+              "demo/P11",
+              "demo/P12"
+            ]
+          },
+          "time": {
+            "day": "2026-06-08",
+            "zone": "Asia/Tokyo"
+          },
+          "survey": "round-2",
+          "method": "visual@1"
+        }
+      ],
+      "tests": [
+        {
+          "question": "reported_delta",
+          "expect": {
+            "status": "answered",
+            "value": "16",
+            "unit": "fruit"
+          }
+        },
+        {
+          "question": "sample_mean_delta",
+          "expect": {
+            "status": "answered",
+            "value": "-0.53",
+            "unit": "fruit/plant"
+          }
+        },
+        {
+          "question": "baseline_total_delta",
+          "expect": {
+            "status": "insufficient_data",
+            "value": null,
+            "reason": "component_missing"
+          }
+        }
+      ]
+    },
+    {
+      "name": "added_10",
+      "observations": [
+        {
+          "ref": "field-sheet/R1@1#fruit",
+          "mapping": "field-sheet@1",
+          "metric": "visible_fruit@1",
+          "unit": "fruit",
+          "value": "112",
+          "statistic": "sum",
+          "over": "plant",
+          "scope": {
+            "plot": "demo/Z",
+            "cycle": "demo/C1"
+          },
+          "sample": {
+            "n": 10,
+            "complete": true,
+            "design": "panel_with_additions",
+            "members": [
+              "demo/P1",
+              "demo/P2",
+              "demo/P3",
+              "demo/P4",
+              "demo/P5",
+              "demo/P6",
+              "demo/P7",
+              "demo/P8",
+              "demo/P9",
+              "demo/P10"
+            ]
+          },
+          "time": {
+            "day": "2026-06-01",
+            "zone": "Asia/Tokyo"
+          },
+          "survey": "round-1",
+          "method": "visual@1"
+        },
+        {
+          "ref": "field-sheet/R2@1#fruit",
+          "mapping": "field-sheet@1",
+          "metric": "visible_fruit@1",
+          "unit": "fruit",
+          "value": "128",
+          "statistic": "sum",
+          "over": "plant",
+          "scope": {
+            "plot": "demo/Z",
+            "cycle": "demo/C1"
+          },
+          "sample": {
+            "n": 12,
+            "complete": true,
+            "design": "panel_with_additions",
+            "members": [
+              "demo/P1",
+              "demo/P2",
+              "demo/P3",
+              "demo/P4",
+              "demo/P5",
+              "demo/P6",
+              "demo/P7",
+              "demo/P8",
+              "demo/P9",
+              "demo/P10",
+              "demo/P11",
+              "demo/P12"
+            ]
+          },
+          "time": {
+            "day": "2026-06-08",
+            "zone": "Asia/Tokyo"
+          },
+          "survey": "round-2",
+          "method": "visual@1"
+        },
+        {
+          "ref": "field-sheet/R3@1#fruit",
+          "mapping": "field-sheet@1",
+          "metric": "visible_fruit@1",
+          "unit": "fruit",
+          "value": "10",
+          "statistic": "sum",
+          "over": "plant",
+          "scope": {
+            "plot": "demo/Z",
+            "cycle": "demo/C1"
+          },
+          "sample": {
+            "n": 2,
+            "complete": true,
+            "design": "panel_with_additions",
+            "members": [
+              "demo/P11",
+              "demo/P12"
+            ]
+          },
+          "time": {
+            "day": "2026-06-08",
+            "zone": "Asia/Tokyo"
+          },
+          "survey": "round-2",
+          "method": "visual@1",
+          "part_of": "field-sheet/R2@1#fruit"
+        }
+      ],
+      "tests": [
+        {
+          "question": "reported_delta",
+          "expect": {
+            "status": "answered",
+            "value": "16",
+            "unit": "fruit"
+          }
+        },
+        {
+          "question": "sample_mean_delta",
+          "expect": {
+            "status": "answered",
+            "value": "-0.53",
+            "unit": "fruit/plant"
+          }
+        },
+        {
+          "question": "baseline_total_delta",
+          "expect": {
+            "status": "answered",
+            "value": "6",
+            "unit": "fruit"
+          }
+        },
+        {
+          "question": "common_total_delta",
+          "expect": {
+            "status": "answered",
+            "value": "6",
+            "unit": "fruit"
+          }
+        }
+      ]
+    },
+    {
+      "name": "added_16",
+      "observations": [
+        {
+          "ref": "field-sheet/R1@1#fruit",
+          "mapping": "field-sheet@1",
+          "metric": "visible_fruit@1",
+          "unit": "fruit",
+          "value": "112",
+          "statistic": "sum",
+          "over": "plant",
+          "scope": {
+            "plot": "demo/Z",
+            "cycle": "demo/C1"
+          },
+          "sample": {
+            "n": 10,
+            "complete": true,
+            "design": "panel_with_additions",
+            "members": [
+              "demo/P1",
+              "demo/P2",
+              "demo/P3",
+              "demo/P4",
+              "demo/P5",
+              "demo/P6",
+              "demo/P7",
+              "demo/P8",
+              "demo/P9",
+              "demo/P10"
+            ]
+          },
+          "time": {
+            "day": "2026-06-01",
+            "zone": "Asia/Tokyo"
+          },
+          "survey": "round-1",
+          "method": "visual@1"
+        },
+        {
+          "ref": "field-sheet/R2@1#fruit",
+          "mapping": "field-sheet@1",
+          "metric": "visible_fruit@1",
+          "unit": "fruit",
+          "value": "128",
+          "statistic": "sum",
+          "over": "plant",
+          "scope": {
+            "plot": "demo/Z",
+            "cycle": "demo/C1"
+          },
+          "sample": {
+            "n": 12,
+            "complete": true,
+            "design": "panel_with_additions",
+            "members": [
+              "demo/P1",
+              "demo/P2",
+              "demo/P3",
+              "demo/P4",
+              "demo/P5",
+              "demo/P6",
+              "demo/P7",
+              "demo/P8",
+              "demo/P9",
+              "demo/P10",
+              "demo/P11",
+              "demo/P12"
+            ]
+          },
+          "time": {
+            "day": "2026-06-08",
+            "zone": "Asia/Tokyo"
+          },
+          "survey": "round-2",
+          "method": "visual@1"
+        },
+        {
+          "ref": "field-sheet/R3@1#fruit",
+          "mapping": "field-sheet@1",
+          "metric": "visible_fruit@1",
+          "unit": "fruit",
+          "value": "16",
+          "statistic": "sum",
+          "over": "plant",
+          "scope": {
+            "plot": "demo/Z",
+            "cycle": "demo/C1"
+          },
+          "sample": {
+            "n": 2,
+            "complete": true,
+            "design": "panel_with_additions",
+            "members": [
+              "demo/P11",
+              "demo/P12"
+            ]
+          },
+          "time": {
+            "day": "2026-06-08",
+            "zone": "Asia/Tokyo"
+          },
+          "survey": "round-2",
+          "method": "visual@1",
+          "part_of": "field-sheet/R2@1#fruit"
+        }
+      ],
+      "tests": [
+        {
+          "question": "reported_delta",
+          "expect": {
+            "status": "answered",
+            "value": "16",
+            "unit": "fruit"
+          }
+        },
+        {
+          "question": "sample_mean_delta",
+          "expect": {
+            "status": "answered",
+            "value": "-0.53",
+            "unit": "fruit/plant"
+          }
+        },
+        {
+          "question": "baseline_total_delta",
+          "expect": {
+            "status": "answered",
+            "value": "0",
+            "unit": "fruit"
+          }
+        },
+        {
+          "question": "common_total_delta",
+          "expect": {
+            "status": "answered",
+            "value": "0",
+            "unit": "fruit"
+          }
+        }
+      ]
+    },
+    {
+      "name": "added_30",
+      "observations": [
+        {
+          "ref": "field-sheet/R1@1#fruit",
+          "mapping": "field-sheet@1",
+          "metric": "visible_fruit@1",
+          "unit": "fruit",
+          "value": "112",
+          "statistic": "sum",
+          "over": "plant",
+          "scope": {
+            "plot": "demo/Z",
+            "cycle": "demo/C1"
+          },
+          "sample": {
+            "n": 10,
+            "complete": true,
+            "design": "panel_with_additions",
+            "members": [
+              "demo/P1",
+              "demo/P2",
+              "demo/P3",
+              "demo/P4",
+              "demo/P5",
+              "demo/P6",
+              "demo/P7",
+              "demo/P8",
+              "demo/P9",
+              "demo/P10"
+            ]
+          },
+          "time": {
+            "day": "2026-06-01",
+            "zone": "Asia/Tokyo"
+          },
+          "survey": "round-1",
+          "method": "visual@1"
+        },
+        {
+          "ref": "field-sheet/R2@1#fruit",
+          "mapping": "field-sheet@1",
+          "metric": "visible_fruit@1",
+          "unit": "fruit",
+          "value": "128",
+          "statistic": "sum",
+          "over": "plant",
+          "scope": {
+            "plot": "demo/Z",
+            "cycle": "demo/C1"
+          },
+          "sample": {
+            "n": 12,
+            "complete": true,
+            "design": "panel_with_additions",
+            "members": [
+              "demo/P1",
+              "demo/P2",
+              "demo/P3",
+              "demo/P4",
+              "demo/P5",
+              "demo/P6",
+              "demo/P7",
+              "demo/P8",
+              "demo/P9",
+              "demo/P10",
+              "demo/P11",
+              "demo/P12"
+            ]
+          },
+          "time": {
+            "day": "2026-06-08",
+            "zone": "Asia/Tokyo"
+          },
+          "survey": "round-2",
+          "method": "visual@1"
+        },
+        {
+          "ref": "field-sheet/R3@1#fruit",
+          "mapping": "field-sheet@1",
+          "metric": "visible_fruit@1",
+          "unit": "fruit",
+          "value": "30",
+          "statistic": "sum",
+          "over": "plant",
+          "scope": {
+            "plot": "demo/Z",
+            "cycle": "demo/C1"
+          },
+          "sample": {
+            "n": 2,
+            "complete": true,
+            "design": "panel_with_additions",
+            "members": [
+              "demo/P11",
+              "demo/P12"
+            ]
+          },
+          "time": {
+            "day": "2026-06-08",
+            "zone": "Asia/Tokyo"
+          },
+          "survey": "round-2",
+          "method": "visual@1",
+          "part_of": "field-sheet/R2@1#fruit"
+        }
+      ],
+      "tests": [
+        {
+          "question": "reported_delta",
+          "expect": {
+            "status": "answered",
+            "value": "16",
+            "unit": "fruit",
+            "evidence": [
+              "field-sheet/R1@1#fruit",
+              "field-sheet/R2@1#fruit",
+              "field-sheet/R3@1#fruit"
+            ]
+          }
+        },
+        {
+          "question": "sample_mean_delta",
+          "expect": {
+            "status": "answered",
+            "value": "-0.53",
+            "unit": "fruit/plant",
+            "evidence": [
+              "field-sheet/R1@1#fruit",
+              "field-sheet/R2@1#fruit",
+              "field-sheet/R3@1#fruit"
+            ]
+          }
+        },
+        {
+          "question": "baseline_total_delta",
+          "expect": {
+            "status": "answered",
+            "value": "-14",
+            "unit": "fruit",
+            "evidence": [
+              "field-sheet/R1@1#fruit",
+              "field-sheet/R2@1#fruit",
+              "field-sheet/R3@1#fruit"
+            ]
+          }
+        },
+        {
+          "question": "common_total_delta",
+          "expect": {
+            "status": "answered",
+            "value": "-14",
+            "unit": "fruit",
+            "evidence": [
+              "field-sheet/R1@1#fruit",
+              "field-sheet/R2@1#fruit",
+              "field-sheet/R3@1#fruit"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "reported_means",
+      "observations": [
+        {
+          "ref": "sheet-A/row-17@1#diameter",
+          "mapping": "growth-sheet@1",
+          "metric": "stem_diameter@1",
+          "value": "10.0",
+          "unit": "mm",
+          "statistic": "mean",
+          "over": "plant",
+          "time": {
+            "day": "2026-06-01",
+            "zone": "Asia/Tokyo"
+          },
+          "sample": {
+            "n": 8
+          },
+          "origin": {
+            "statistic": "declared",
+            "over": "declared"
+          }
+        },
+        {
+          "ref": "sheet-A/row-25@1#diameter",
+          "mapping": "growth-sheet@1",
+          "metric": "stem_diameter@1",
+          "value": "11.0",
+          "unit": "mm",
+          "statistic": "mean",
+          "over": "plant",
+          "time": {
+            "day": "2026-06-08",
+            "zone": "Asia/Tokyo"
+          },
+          "sample": {
+            "n": 8
+          },
+          "origin": {
+            "statistic": "declared",
+            "over": "declared"
+          }
+        }
+      ],
+      "tests": [
+        {
+          "question": "reported_delta",
+          "expect": {
+            "status": "answered",
+            "value": "1.0",
+            "unit": "mm",
+            "reason": "reported_values_only"
+          }
+        },
+        {
+          "question": "baseline_total_delta",
+          "expect": {
+            "status": "insufficient_data",
+            "value": null,
+            "reason": "individual_values_missing"
+          }
+        }
+      ]
+    },
+    {
+      "name": "converted_unit",
+      "observations": [
+        {
+          "ref": "sheet-A/row-17@1#diameter",
+          "mapping": "growth-sheet@1",
+          "metric": "stem_diameter@1",
+          "value": "1.0",
+          "unit": "cm",
+          "statistic": "mean",
+          "over": "plant",
+          "time": {
+            "day": "2026-06-01",
+            "zone": "Asia/Tokyo"
+          },
+          "sample": {
+            "n": 8
+          },
+          "origin": {
+            "statistic": "declared",
+            "over": "declared"
+          }
+        },
+        {
+          "ref": "sheet-A/row-25@1#diameter",
+          "mapping": "growth-sheet@1",
+          "metric": "stem_diameter@1",
+          "value": "11.0",
+          "unit": "mm",
+          "statistic": "mean",
+          "over": "plant",
+          "time": {
+            "day": "2026-06-08",
+            "zone": "Asia/Tokyo"
+          },
+          "sample": {
+            "n": 8
+          },
+          "origin": {
+            "statistic": "declared",
+            "over": "declared"
+          }
+        }
+      ],
+      "tests": [
+        {
+          "question": "reported_delta",
+          "expect": {
+            "status": "answered",
+            "value": "1.0",
+            "unit": "mm",
+            "reason": "reported_values_only"
+          }
+        }
+      ]
+    },
+    {
+      "name": "different_dimensions",
+      "observations": [
+        {
+          "ref": "field-sheet/R1@1#fruit",
+          "mapping": "field-sheet@1",
+          "metric": "visible_fruit@1",
+          "unit": "fruit",
+          "value": "112",
+          "statistic": "sum",
+          "over": "plant",
+          "scope": {
+            "plot": "demo/Z",
+            "cycle": "demo/C1"
+          },
+          "sample": {
+            "n": 10,
+            "complete": true,
+            "design": "unspecified"
+          },
+          "time": {
+            "day": "2026-06-01",
+            "zone": "Asia/Tokyo"
+          },
+          "survey": "round-1",
+          "method": "visual@1"
+        },
+        {
+          "ref": "field-sheet/R2@1#fruit",
+          "mapping": "field-sheet@1",
+          "metric": "harvest_mass@1",
+          "unit": "kg",
+          "value": "128",
+          "statistic": "sum",
+          "over": "plant",
+          "scope": {
+            "plot": "demo/Z",
+            "cycle": "demo/C1"
+          },
+          "sample": {
+            "n": 12,
+            "complete": true,
+            "design": "unspecified"
+          },
+          "time": {
+            "day": "2026-06-08",
+            "zone": "Asia/Tokyo"
+          },
+          "survey": "round-2",
+          "method": "visual@1"
+        }
+      ],
+      "tests": [
+        {
+          "question": "reported_delta",
+          "expect": {
+            "status": "review_required",
+            "value": null,
+            "reason": "metric_changed"
+          }
+        }
+      ]
+    },
+    {
+      "name": "recount_same_day",
+      "observations": [
+        {
+          "ref": "sheet-A/row-17@1#diameter",
+          "mapping": "growth-sheet@1",
+          "metric": "stem_diameter@1",
+          "value": "10",
+          "unit": "mm",
+          "statistic": "mean",
+          "over": "plant",
+          "time": {
+            "day": "2026-06-01",
+            "zone": "Asia/Tokyo"
+          },
+          "sample": {
+            "n": 8
+          },
+          "origin": {
+            "statistic": "declared",
+            "over": "declared"
+          }
+        },
+        {
+          "ref": "sheet-A/row-25@1#diameter",
+          "mapping": "growth-sheet@1",
+          "metric": "stem_diameter@1",
+          "value": "11",
+          "unit": "mm",
+          "statistic": "mean",
+          "over": "plant",
+          "time": {
+            "day": "2026-06-01",
+            "zone": "Asia/Tokyo"
+          },
+          "sample": {
+            "n": 8
+          },
+          "origin": {
+            "statistic": "declared",
+            "over": "declared"
+          }
+        }
+      ],
+      "tests": [
+        {
+          "question": "reported_delta",
+          "expect": {
+            "status": "review_required",
+            "value": null,
+            "reason": "order_uncertain"
+          }
+        }
+      ]
+    },
+    {
+      "name": "unequal_duration",
+      "observations": [
+        {
+          "ref": "meter-A/1@1#air",
+          "mapping": "meter-export@1",
+          "metric": "air_temperature@1",
+          "unit": "degC",
+          "value": "20",
+          "statistic": "mean",
+          "over": "time",
+          "scope": {
+            "point": "demo/T"
+          },
+          "method": "probe@1",
+          "time": {
+            "start": "2026-06-01T00:00:00+09:00",
+            "end": "2026-06-01T01:00:00+09:00"
+          }
+        },
+        {
+          "ref": "meter-A/2@1#air",
+          "mapping": "meter-export@1",
+          "metric": "air_temperature@1",
+          "unit": "degC",
+          "value": "24",
+          "statistic": "mean",
+          "over": "time",
+          "scope": {
+            "point": "demo/T"
+          },
+          "method": "probe@1",
+          "time": {
+            "start": "2026-06-01T01:00:00+09:00",
+            "end": "2026-06-01T04:00:00+09:00"
+          }
+        }
+      ],
+      "tests": [
+        {
+          "question": "time_mean",
+          "expect": {
+            "status": "answered",
+            "value": "23",
+            "unit": "degC"
+          },
+          "window": {
+            "start": "2026-06-01T00:00:00+09:00",
+            "end": "2026-06-01T04:00:00+09:00"
+          }
+        }
+      ]
+    },
+    {
+      "name": "gap",
+      "observations": [
+        {
+          "ref": "meter-A/1@1#air",
+          "mapping": "meter-export@1",
+          "metric": "air_temperature@1",
+          "unit": "degC",
+          "value": "20",
+          "statistic": "mean",
+          "over": "time",
+          "scope": {
+            "point": "demo/T"
+          },
+          "method": "probe@1",
+          "time": {
+            "start": "2026-06-01T00:00:00+09:00",
+            "end": "2026-06-01T01:00:00+09:00"
+          }
+        },
+        {
+          "ref": "meter-A/2@1#air",
+          "mapping": "meter-export@1",
+          "metric": "air_temperature@1",
+          "unit": "degC",
+          "value": "24",
+          "statistic": "mean",
+          "over": "time",
+          "scope": {
+            "point": "demo/T"
+          },
+          "method": "probe@1",
+          "time": {
+            "start": "2026-06-01T02:00:00+09:00",
+            "end": "2026-06-01T04:00:00+09:00"
+          }
+        }
+      ],
+      "tests": [
+        {
+          "question": "time_mean",
+          "expect": {
+            "status": "insufficient_data",
+            "value": null,
+            "reason": "coverage_gap",
+            "evidence": [
+              "meter-A/1@1#air",
+              "meter-A/2@1#air"
+            ]
+          },
+          "window": {
+            "start": "2026-06-01T00:00:00+09:00",
+            "end": "2026-06-01T04:00:00+09:00"
+          }
+        }
+      ]
+    },
+    {
+      "name": "decline",
+      "observations": [
+        {
+          "ref": "field-sheet/R1@1#fruit",
+          "mapping": "field-sheet@1",
+          "metric": "visible_fruit@1",
+          "unit": "fruit",
+          "value": "112",
+          "statistic": "sum",
+          "over": "plant",
+          "scope": {
+            "plot": "demo/Z",
+            "cycle": "demo/C1"
+          },
+          "sample": {
+            "n": 10,
+            "complete": true,
+            "design": "panel_with_additions",
+            "members": [
+              "demo/P1",
+              "demo/P2",
+              "demo/P3",
+              "demo/P4",
+              "demo/P5",
+              "demo/P6",
+              "demo/P7",
+              "demo/P8",
+              "demo/P9",
+              "demo/P10"
+            ]
+          },
+          "time": {
+            "day": "2026-06-01",
+            "zone": "Asia/Tokyo"
+          },
+          "survey": "round-1",
+          "method": "visual@1"
+        },
+        {
+          "ref": "field-sheet/R2@1#fruit",
+          "mapping": "field-sheet@1",
+          "metric": "visible_fruit@1",
+          "unit": "fruit",
+          "value": "95",
+          "statistic": "sum",
+          "over": "plant",
+          "scope": {
+            "plot": "demo/Z",
+            "cycle": "demo/C1"
+          },
+          "sample": {
+            "n": 12,
+            "complete": true,
+            "design": "panel_with_additions",
+            "members": [
+              "demo/P1",
+              "demo/P2",
+              "demo/P3",
+              "demo/P4",
+              "demo/P5",
+              "demo/P6",
+              "demo/P7",
+              "demo/P8",
+              "demo/P9",
+              "demo/P10",
+              "demo/P11",
+              "demo/P12"
+            ]
+          },
+          "time": {
+            "day": "2026-06-08",
+            "zone": "Asia/Tokyo"
+          },
+          "survey": "round-2",
+          "method": "visual@1"
+        }
+      ],
+      "tests": [
+        {
+          "question": "baseline_total_delta",
+          "expect": {
+            "status": "insufficient_data",
+            "value": null,
+            "unit": null,
+            "reason": "component_missing",
+            "evidence": [
+              "field-sheet/R1@1#fruit",
+              "field-sheet/R2@1#fruit"
+            ]
+          }
+        },
+        {
+          "question": "baseline_direction",
+          "expect": {
+            "status": "answered",
+            "value": "decreased",
+            "unit": null,
+            "reason": "direction_from_bounds",
+            "evidence": [
+              "field-sheet/R1@1#fruit",
+              "field-sheet/R2@1#fruit"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "frequency",
+      "observations": [
+        {
+          "ref": "field-sheet/R1@1#fruit",
+          "mapping": "field-sheet@1",
+          "metric": "stem_diameter@1",
+          "unit": "mm",
+          "statistic": "individuals",
+          "over": "plant",
+          "scope": {
+            "plot": "demo/Z",
+            "cycle": "demo/C1"
+          },
+          "sample": {
+            "complete": true,
+            "values": {
+              "a": [
+                "8"
+              ],
+              "b": [
+                "12",
+                "12",
+                "12",
+                "12",
+                "12",
+                "12",
+                "12",
+                "12",
+                "12"
+              ]
+            }
+          },
+          "time": {
+            "day": "2026-06-01",
+            "zone": "Asia/Tokyo"
+          },
+          "survey": "round-1",
+          "method": "caliper@1"
+        },
+        {
+          "ref": "field-sheet/R2@1#fruit",
+          "mapping": "field-sheet@1",
+          "metric": "stem_diameter@1",
+          "unit": "mm",
+          "statistic": "individuals",
+          "over": "plant",
+          "scope": {
+            "plot": "demo/Z",
+            "cycle": "demo/C1"
+          },
+          "sample": {
+            "complete": true,
+            "values": {
+              "a": [
+                "9",
+                "9",
+                "9",
+                "9",
+                "9",
+                "9",
+                "9",
+                "9",
+                "9"
+              ],
+              "b": [
+                "13"
+              ]
+            }
+          },
+          "time": {
+            "day": "2026-06-08",
+            "zone": "Asia/Tokyo"
+          },
+          "survey": "round-2",
+          "method": "caliper@1"
+        }
+      ],
+      "tests": [
+        {
+          "question": "sample_mean_delta",
+          "expect": {
+            "status": "answered",
+            "value": "1.0",
+            "unit": "mm",
+            "reason": "sample_averages",
+            "evidence": [
+              "field-sheet/R1@1#fruit",
+              "field-sheet/R2@1#fruit"
+            ]
+          }
+        },
+        {
+          "question": "measurement_mean_delta",
+          "expect": {
+            "status": "answered",
+            "value": "-2.2",
+            "unit": "mm",
+            "reason": "measurement_averages",
+            "evidence": [
+              "field-sheet/R1@1#fruit",
+              "field-sheet/R2@1#fruit"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "replacement",
+      "observations": [
+        {
+          "ref": "field-sheet/R1@1#fruit",
+          "mapping": "field-sheet@1",
+          "metric": "visible_fruit@1",
+          "unit": "fruit",
+          "value": "112",
+          "statistic": "sum",
+          "over": "plant",
+          "scope": {
+            "plot": "demo/Z",
+            "cycle": "demo/C1"
+          },
+          "sample": {
+            "complete": true,
+            "n": 10,
+            "values": {
+              "A": "12",
+              "B": "12",
+              "C": "12",
+              "D": "12",
+              "E": "12",
+              "F": "12",
+              "G": "12",
+              "H": "12",
+              "I": "12",
+              "J": "4"
+            }
+          },
+          "time": {
+            "day": "2026-06-01",
+            "zone": "Asia/Tokyo"
+          },
+          "survey": "round-1",
+          "method": "visual@1"
+        },
+        {
+          "ref": "field-sheet/R2@1#fruit",
+          "mapping": "field-sheet@1",
+          "metric": "visible_fruit@1",
+          "unit": "fruit",
+          "value": "128",
+          "statistic": "sum",
+          "over": "plant",
+          "scope": {
+            "plot": "demo/Z",
+            "cycle": "demo/C1"
+          },
+          "sample": {
+            "complete": true,
+            "n": 10,
+            "values": {
+              "A": "11",
+              "B": "11",
+              "C": "11",
+              "D": "11",
+              "E": "11",
+              "F": "11",
+              "G": "11",
+              "H": "11",
+              "I": "11",
+              "K": "29"
+            }
+          },
+          "time": {
+            "day": "2026-06-08",
+            "zone": "Asia/Tokyo"
+          },
+          "survey": "round-2",
+          "method": "visual@1"
+        }
+      ],
+      "tests": [
+        {
+          "question": "reported_delta",
+          "expect": {
+            "status": "answered",
+            "value": "16",
+            "unit": "fruit",
+            "reason": "reported_values_only"
+          }
+        },
+        {
+          "question": "baseline_total_delta",
+          "expect": {
+            "status": "review_required",
+            "value": null,
+            "unit": null,
+            "reason": "baseline_members_missing"
+          }
+        },
+        {
+          "question": "common_total_delta",
+          "expect": {
+            "status": "answered",
+            "value": "-9",
+            "unit": "fruit",
+            "reason": "matched_totals"
+          }
+        }
+      ]
+    },
+    {
+      "name": "trap-request",
+      "observations": [
+        {
+          "mapping": "card-export@1",
+          "origin": {
+            "group": "source:batch",
+            "member": "source:trap",
+            "method": "declared",
+            "metric": "declared",
+            "over": "declared",
+            "ref": "source:reading",
+            "sample.complete": "declared",
+            "sample.identity": "declared",
+            "scope.block": "source:zone",
+            "scope.species": "source:species",
+            "survey": "source:round",
+            "time.day": "source:date",
+            "time.zone": "declared",
+            "unit": "declared",
+            "value": "source:visible"
+          },
+          "method": "manual@1",
+          "metric": "insects_on_card@1",
+          "over": "trap",
+          "sample": {
+            "complete": true,
+            "identity": "stable",
+            "values": {
+              "T1": [
+                "20"
+              ],
+              "T2": [
+                "10"
+              ]
+            }
+          },
+          "scope": {
+            "block": "B1",
+            "species": "whitefly"
+          },
+          "survey": "S1",
+          "time": {
+            "day": "2026-07-01",
+            "zone": "Asia/Tokyo"
+          },
+          "unit": "insects",
+          "statistic": "individuals",
+          "ref": "G1@1",
+          "source_refs": [
+            "R1@1",
+            "R2@1"
+          ]
+        },
+        {
+          "mapping": "card-export@1",
+          "origin": {
+            "group": "source:batch",
+            "member": "source:trap",
+            "method": "declared",
+            "metric": "declared",
+            "over": "declared",
+            "ref": "source:reading",
+            "sample.complete": "declared",
+            "sample.identity": "declared",
+            "scope.block": "source:zone",
+            "scope.species": "source:species",
+            "survey": "source:round",
+            "time.day": "source:date",
+            "time.zone": "declared",
+            "unit": "declared",
+            "value": "source:visible"
+          },
+          "method": "manual@1",
+          "metric": "insects_on_card@1",
+          "over": "trap",
+          "sample": {
+            "complete": true,
+            "identity": "stable",
+            "values": {
+              "T2": [
+                "9"
+              ],
+              "T1": [
+                "15"
+              ],
+              "T3": [
+                "18"
+              ]
+            }
+          },
+          "scope": {
+            "block": "B1",
+            "species": "whitefly"
+          },
+          "survey": "S2",
+          "time": {
+            "day": "2026-07-08",
+            "zone": "Asia/Tokyo"
+          },
+          "unit": "insects",
+          "statistic": "individuals",
+          "ref": "G2@1",
+          "source_refs": [
+            "R3@1",
+            "R4@1",
+            "R5@1"
+          ]
+        }
+      ],
+      "tests": [
+        {
+          "question": "baseline_total_delta",
+          "expect": {
+            "status": "answered",
+            "value": "-6",
+            "unit": "insects",
+            "reason": "matched_totals",
+            "evidence": [
+              "G1@1",
+              "G2@1"
+            ]
+          }
+        },
+        {
+          "question": "baseline_direction",
+          "expect": {
+            "status": "answered",
+            "value": "decreased",
+            "unit": null,
+            "reason": "direction_from_exact_delta",
+            "evidence": [
+              "G1@1",
+              "G2@1"
+            ]
+          }
+        },
+        {
+          "question": "sample_mean_delta",
+          "expect": {
+            "status": "answered",
+            "value": "-1",
+            "unit": "insects/trap",
+            "reason": "sample_averages",
+            "evidence": [
+              "G1@1",
+              "G2@1"
+            ]
+          }
+        }
+      ],
+      "profiles": [
+        {
+          "metric": "insects_on_card@1",
+          "kind": "count",
+          "unit": "insects",
+          "entity": "trap",
+          "requires": [
+            "block",
+            "species"
+          ],
+          "limits": [
+            "not_new_arrivals"
+          ]
+        }
+      ]
+    }
+  ]
+}

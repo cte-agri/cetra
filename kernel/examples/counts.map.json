@@ -1,0 +1,5 @@
+{
+  "id":"fruit-register@1",
+  "fields":{"ref":"source","time.day":"day","survey":"round","sample.n":"plants","sample.members":"ids","value":"visible","part_of":"within"},
+  "constants":{"metric":"visible_fruit@1","time.zone":"Asia/Tokyo","unit":"fruit","statistic":"sum","over":"plant","scope.plot":"demo/A","scope.cycle":"demo/C1","method":"visual@1","sample.complete":true}
+}
