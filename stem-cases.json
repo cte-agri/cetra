@@ -227,7 +227,7 @@
       "weighting": "equal_per_plant"
     },
     "expected": {
-      "rules": "0.3.0",
+      "rules": "0.4.0",
       "reason": "aggregated",
       "groups": [
         {
@@ -513,7 +513,7 @@
       "weighting": "per_measurement"
     },
     "expected": {
-      "rules": "0.3.0",
+      "rules": "0.4.0",
       "reason": "aggregated",
       "groups": [
         {
@@ -623,7 +623,7 @@
       "weighting": "equal_per_plant"
     },
     "expected": {
-      "rules": "0.3.0",
+      "rules": "0.4.0",
       "reason": "aggregated",
       "groups": [
         {
@@ -704,7 +704,7 @@
       "weighting": "equal_per_plant"
     },
     "expected": {
-      "rules": "0.3.0",
+      "rules": "0.4.0",
       "reason": "aggregated",
       "groups": [
         {
@@ -810,9 +810,18 @@
       "weighting": "equal_per_plant"
     },
     "expected": {
-      "rules": "0.3.0",
+      "rules": "0.4.0",
       "reason": "plants_changed",
-      "groups": []
+      "groups": [],
+      "evidence": [
+        "a",
+        "b",
+        "c",
+        "d"
+      ],
+      "checks": [
+        "verify_plants"
+      ]
     }
   },
   {
@@ -856,9 +865,17 @@
       "weighting": "per_measurement"
     },
     "expected": {
-      "rules": "0.3.0",
+      "rules": "0.4.0",
       "reason": "plants_changed",
-      "groups": []
+      "groups": [],
+      "evidence": [
+        "a",
+        "b",
+        "c"
+      ],
+      "checks": [
+        "verify_plants"
+      ]
     }
   },
   {
@@ -891,9 +908,16 @@
       "weighting": "equal_per_plant"
     },
     "expected": {
-      "rules": "0.3.0",
+      "rules": "0.4.0",
       "reason": "method_changed",
-      "groups": []
+      "groups": [],
+      "evidence": [
+        "a",
+        "c"
+      ],
+      "checks": [
+        "verify_method"
+      ]
     }
   },
   {
@@ -926,9 +950,15 @@
       "weighting": "equal_per_plant"
     },
     "expected": {
-      "rules": "0.3.0",
+      "rules": "0.4.0",
       "reason": "measurement_conflict",
-      "groups": []
+      "groups": [],
+      "evidence": [
+        "a"
+      ],
+      "checks": [
+        "review_measurements"
+      ]
     }
   },
   {
@@ -950,10 +980,20 @@
       "weighting": "equal_per_plant"
     },
     "expected": {
-      "rules": "0.3.0",
+      "rules": "0.4.0",
       "reason": "invalid_measurement",
-      "groups": []
-    }
+      "groups": [],
+      "evidence": [
+        "a"
+      ],
+      "checks": [
+        "review_measurements"
+      ],
+      "invalid_fields": [
+        "stem_diameter"
+      ]
+    },
+    "input_schema_valid": false
   },
   {
     "name": "wrong unit",
@@ -974,10 +1014,20 @@
       "weighting": "per_measurement"
     },
     "expected": {
-      "rules": "0.3.0",
+      "rules": "0.4.0",
       "reason": "invalid_measurement",
-      "groups": []
-    }
+      "groups": [],
+      "evidence": [
+        "b"
+      ],
+      "checks": [
+        "review_measurements"
+      ],
+      "invalid_fields": [
+        "unit"
+      ]
+    },
+    "input_schema_valid": false
   },
   {
     "name": "invalid month",
@@ -998,10 +1048,20 @@
       "weighting": "equal_per_plant"
     },
     "expected": {
-      "rules": "0.3.0",
+      "rules": "0.4.0",
       "reason": "invalid_measurement",
-      "groups": []
-    }
+      "groups": [],
+      "evidence": [
+        "c"
+      ],
+      "checks": [
+        "review_measurements"
+      ],
+      "invalid_fields": [
+        "month"
+      ]
+    },
+    "input_schema_valid": false
   },
   {
     "name": "empty measurements",
@@ -1010,10 +1070,18 @@
       "weighting": "equal_per_plant"
     },
     "expected": {
-      "rules": "0.3.0",
+      "rules": "0.4.0",
       "reason": "invalid_measurement",
-      "groups": []
-    }
+      "groups": [],
+      "evidence": [],
+      "checks": [
+        "review_measurements"
+      ],
+      "invalid_fields": [
+        "observations"
+      ]
+    },
+    "input_schema_valid": false
   },
   {
     "name": "weighting must be explicit",
@@ -1045,9 +1113,246 @@
       "weighting": null
     },
     "expected": {
-      "rules": "0.3.0",
+      "rules": "0.4.0",
       "reason": "invalid_weighting",
-      "groups": []
+      "groups": [],
+      "evidence": [],
+      "checks": [
+        "select_weighting"
+      ]
+    },
+    "input_schema_valid": false
+  },
+  {
+    "name": "all malformed fields without inventing IDs",
+    "input": {
+      "weighting": "equal_per_plant",
+      "observations": [
+        null,
+        {
+          "house": "h",
+          "cycle": "c",
+          "method": "caliper",
+          "method_version": "1",
+          "id": "",
+          "month": "2026-11",
+          "plant_id": "P",
+          "stem_diameter": 8,
+          "unit": "cm"
+        },
+        {
+          "house": "h",
+          "cycle": "c",
+          "method": "caliper",
+          "method_version": "1",
+          "id": "Z",
+          "month": "2026-13",
+          "plant_id": "P",
+          "stem_diameter": 8,
+          "unit": "mm"
+        },
+        {
+          "house": "h",
+          "cycle": "c",
+          "method": "caliper",
+          "method_version": "1",
+          "id": "B",
+          "month": "2026-11",
+          "plant_id": null,
+          "stem_diameter": 8,
+          "unit": "mm"
+        }
+      ]
+    },
+    "expected": {
+      "rules": "0.4.0",
+      "reason": "invalid_measurement",
+      "groups": [],
+      "evidence": [
+        "B",
+        "Z"
+      ],
+      "checks": [
+        "review_measurements"
+      ],
+      "invalid_fields": [
+        "id",
+        "month",
+        "plant_id",
+        "row",
+        "unit"
+      ]
+    },
+    "input_schema_valid": false
+  },
+  {
+    "name": "cite only affected houses on method change",
+    "input": {
+      "weighting": "equal_per_plant",
+      "observations": [
+        {
+          "house": "unaffected",
+          "cycle": "c",
+          "method": "caliper",
+          "method_version": "1",
+          "id": "X",
+          "month": "2026-11",
+          "plant_id": "P",
+          "stem_diameter": 8,
+          "unit": "mm"
+        },
+        {
+          "house": "h",
+          "cycle": "c",
+          "method": "caliper",
+          "method_version": "1",
+          "id": "B",
+          "month": "2026-11",
+          "plant_id": "P",
+          "stem_diameter": 8,
+          "unit": "mm"
+        },
+        {
+          "house": "h",
+          "cycle": "c",
+          "method": "caliper",
+          "method_version": "2",
+          "id": "C",
+          "month": "2026-11",
+          "plant_id": "P",
+          "stem_diameter": 8,
+          "unit": "mm"
+        }
+      ]
+    },
+    "expected": {
+      "rules": "0.4.0",
+      "reason": "method_changed",
+      "groups": [],
+      "evidence": [
+        "B",
+        "C"
+      ],
+      "checks": [
+        "verify_method"
+      ]
+    }
+  },
+  {
+    "name": "cite only affected cycles on replacement",
+    "input": {
+      "weighting": "equal_per_plant",
+      "observations": [
+        {
+          "house": "h",
+          "cycle": "other",
+          "method": "caliper",
+          "method_version": "1",
+          "id": "X",
+          "month": "2026-11",
+          "plant_id": "P",
+          "stem_diameter": 8,
+          "unit": "mm"
+        },
+        {
+          "house": "h",
+          "cycle": "c",
+          "method": "caliper",
+          "method_version": "1",
+          "id": "B",
+          "month": "2026-11",
+          "plant_id": "P",
+          "stem_diameter": 8,
+          "unit": "mm"
+        },
+        {
+          "house": "h",
+          "cycle": "c",
+          "method": "caliper",
+          "method_version": "1",
+          "id": "C",
+          "month": "2026-12",
+          "plant_id": "R",
+          "stem_diameter": 8,
+          "unit": "mm"
+        }
+      ]
+    },
+    "expected": {
+      "rules": "0.4.0",
+      "reason": "plants_changed",
+      "groups": [],
+      "evidence": [
+        "B",
+        "C"
+      ],
+      "checks": [
+        "verify_plants"
+      ]
+    }
+  },
+  {
+    "name": "two conflicting IDs",
+    "input": {
+      "weighting": "equal_per_plant",
+      "observations": [
+        {
+          "house": "h",
+          "cycle": "c",
+          "method": "caliper",
+          "method_version": "1",
+          "id": "Z",
+          "month": "2026-11",
+          "plant_id": "P",
+          "stem_diameter": 1,
+          "unit": "mm"
+        },
+        {
+          "house": "h",
+          "cycle": "c",
+          "method": "caliper",
+          "method_version": "1",
+          "id": "Z",
+          "month": "2026-11",
+          "plant_id": "P",
+          "stem_diameter": 2,
+          "unit": "mm"
+        },
+        {
+          "house": "h",
+          "cycle": "c",
+          "method": "caliper",
+          "method_version": "1",
+          "id": "A",
+          "month": "2026-11",
+          "plant_id": "P",
+          "stem_diameter": 1,
+          "unit": "mm"
+        },
+        {
+          "house": "h",
+          "cycle": "c",
+          "method": "caliper",
+          "method_version": "1",
+          "id": "A",
+          "month": "2026-11",
+          "plant_id": "P",
+          "stem_diameter": 2,
+          "unit": "mm"
+        }
+      ]
+    },
+    "expected": {
+      "rules": "0.4.0",
+      "reason": "measurement_conflict",
+      "groups": [],
+      "evidence": [
+        "A",
+        "Z"
+      ],
+      "checks": [
+        "review_measurements"
+      ]
     }
   }
 ]

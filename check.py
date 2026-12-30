@@ -22,6 +22,7 @@ OBS = [
     "plants",
     "fruit_count",
 ]
+OPTIONAL = ["survey_id", "survey_at", "members"]
 HARVEST = ["plot", "id", "revision", "status", "kg"]
 
 
@@ -41,8 +42,20 @@ def parse(key, value, line):
         ):
             raise InputError("invalid_integer", key, line)
         return int(value)
-    if key == "at" and instant(value) is None:
+    if key in ("at", "survey_at") and instant(value) is None:
         raise InputError("invalid_timestamp", key, line)
+    if key == "members":
+        try:
+            ids = json.loads(value)
+        except (ValueError, RecursionError):
+            raise InputError("invalid_members", key, line) from None
+        if (
+            not isinstance(ids, list)
+            or not all(map(text, ids))
+            or len(set(ids)) != len(ids)
+        ):
+            raise InputError("invalid_members", key, line)
+        return ids
     if key == "status" and value not in ("draft", "confirmed"):
         raise InputError("invalid_status", key, line)
     if key == "kg":
@@ -62,13 +75,13 @@ def read_rows(path, fields, plot, aliases, mode="strict"):
         if not header or len(set(header)) != len(header):
             raise InputError("invalid_header", line=1)
         indices = {}
-        columns = fields + (["survey_id"] if fields is OBS else [])
+        columns = fields + (OPTIONAL if fields is OBS else [])
         for field in columns:
             name = aliases.get(field, field)
             if (
                 name not in header
                 and field not in aliases
-                and (field == "survey_id" or (mode == "compat" and field in CONDITIONS))
+                and (field in OPTIONAL or (mode == "compat" and field in CONDITIONS))
             ):
                 continue
             if name not in header or header.index(name) in indices.values():
@@ -88,11 +101,26 @@ def read_rows(path, fields, plot, aliases, mode="strict"):
             }
 
 
+def read_resolution(path):
+    # Ambiguous JSON keys could silently change a human decision.
+    def unique(pairs):
+        fields = dict(pairs)
+        if len(fields) != len(pairs):
+            raise ValueError("duplicate field")
+        return fields
+
+    try:
+        with open(path, encoding="utf-8-sig") as stream:
+            return json.load(stream, object_pairs_hook=unique)
+    except (OSError, ValueError, RecursionError):
+        raise InputError("unreadable_resolution") from None
+
+
 def run(args):
     aliases = {}
     for mapping in args.map:
         key, _, name = mapping.partition("=")
-        if key not in OBS + HARVEST + ["survey_id"] or not name or key in aliases:
+        if key not in OBS + HARVEST + OPTIONAL or not name or key in aliases:
             raise InputError("invalid_mapping")
         aliases[key] = name
     if args.plant_set is not None and not text(args.plant_set):
@@ -105,6 +133,8 @@ def run(args):
     if not observations:
         raise InputError("plot_not_found", "plot")
     data = {"plot": args.plot, "observations": observations, "mode": args.mode}
+    if args.resolution is not None:
+        data["resolution"] = read_resolution(args.resolution)
     if args.plant_set is not None:
         data["series"] = {"plant_set": args.plant_set}
     if args.harvest is not None:
@@ -130,10 +160,14 @@ def main():
         "--mode",
         choices=["strict", "compat"],
         default="strict",
-        help="compat accepts missing condition columns with a warning",
+        help="strict requires survey_id. compat allows time-only comparison when all survey IDs are absent",
     )
     parser.add_argument(
         "--plant-set", help="select one exact plant_set after revision resolution"
+    )
+    parser.add_argument(
+        "--resolution",
+        help="JSON file containing one review or a review history (one per survey)",
     )
     parser.add_argument("observations", help="UTF-8 CSV of tomato counts")
     parser.add_argument("--plot", required=True, help="exact plot ID")

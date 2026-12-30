@@ -1,5 +1,14 @@
 # Sample history / サンプルの変更履歴
 
+## 0.4.0 · 2026-12-30 JST
+
+- **Recheck reviewed comparisons.** In 0.3.0 a rejected candidate could change the order of two surveys or displace one of them. Replay the full original input, including rejected records and nearby surveys. Overlapping intervals affecting either of the latest two surveys now hold with `survey_order_uncertain`. Use `survey_at` only when the survey reference times are known. Missing or inconsistent references give `survey_time_conflict`.
+- **Migration.** Default `strict` now requires `survey_id` on selected observations. Missing IDs hold with `survey_missing`. Only `compat` can compare by timestamp alone when all IDs are absent. Check `time_only` before interpreting the result.
+- `resolution` accepts one review or the history of reviews in the selected series. `fruit.resolution` returns applied choices in survey order. `fruit.ignored_resolutions` identifies earlier surveys skipped as new observations arrive. Unknown surveys and stale active reviews still block comparison. The CSV tool accepts `--resolution` and optional `survey_at` and `members` columns.
+- Optional `members` detects a changed fixed sample under a reused set ID. Without lists, the caller must still guarantee set identity. Top-level `as_of` now returns `unsupported_as_of` for both metrics. Supply an upstream snapshot.
+- Stem holds now include `evidence` and `checks`. Malformed readings also identify `invalid_fields`. See the [stem input](stem-input.schema.json) and [stem result](stem-result.schema.json) schemas.
+- 既定では調査 ID が必要です。過去の採否は履歴のまま渡せます。0.3.0 で採否を指定した比較は、棄却した行と前後の調査を含めて再検証してください。調査の順序や対象を確定できない場合は保留します。基準時刻を推定して補わないでください。従来の結果の再現には [0.3.0 の配布物](https://cetra.nounou.dev/samples/0.3.0/cetra-samples.zip) を使用します。
+
 ## 0.3.0 · 2026-12-29 JST
 
 - **Decision change.** Mixed plant sets can now return `series_required`. A valid filter with no matching record returns `series_not_found`. Use `fruit.available_series` to offer a selection. Keep treating unknown reasons as holds. [0.2.0 and its 67 cases](https://cetra.nounou.dev/samples/0.2.0/cetra-samples.zip) remain fixed.

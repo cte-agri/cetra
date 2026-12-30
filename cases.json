@@ -14,7 +14,8 @@
           "at": "2027-02-01T09:00:00+09:00",
           "plant_set": "b-1",
           "plants": 8,
-          "fruit_count": 90
+          "fruit_count": 90,
+          "survey_id": "first"
         },
         {
           "id": "B",
@@ -26,7 +27,8 @@
           "at": "2027-02-08T09:00:00+09:00",
           "plant_set": "b-1",
           "plants": 8,
-          "fruit_count": 75
+          "fruit_count": 75,
+          "survey_id": "second"
         }
       ],
       "harvest_reports": [
@@ -39,13 +41,10 @@
       ]
     },
     "expected": {
-      "rules": "0.3.0",
+      "rules": "0.4.0",
       "mode": "strict",
       "plot": "tomato-b",
       "fruit": {
-        "notes": [
-          "time_only"
-        ],
         "change": -15,
         "reason": "comparable",
         "evidence": [
@@ -79,7 +78,8 @@
           "at": "2027-02-08T09:00:00+09:00",
           "plant_set": "b-1",
           "plants": 8,
-          "fruit_count": 75
+          "fruit_count": 75,
+          "survey_id": "second"
         },
         {
           "id": "A",
@@ -91,7 +91,8 @@
           "at": "2027-02-01T09:00:00+09:00",
           "plant_set": "b-1",
           "plants": 8,
-          "fruit_count": 90
+          "fruit_count": 90,
+          "survey_id": "first"
         }
       ],
       "harvest_reports": [
@@ -104,13 +105,10 @@
       ]
     },
     "expected": {
-      "rules": "0.3.0",
+      "rules": "0.4.0",
       "mode": "strict",
       "plot": "tomato-b",
       "fruit": {
-        "notes": [
-          "time_only"
-        ],
         "change": -15,
         "reason": "comparable",
         "evidence": [
@@ -144,7 +142,8 @@
           "at": "2027-02-08T10:00:00+09:00",
           "plant_set": "b-1",
           "plants": 8,
-          "fruit_count": 90
+          "fruit_count": 90,
+          "survey_id": "first"
         },
         {
           "id": "B",
@@ -156,7 +155,8 @@
           "at": "2027-02-08T02:00:00Z",
           "plant_set": "b-1",
           "plants": 8,
-          "fruit_count": 75
+          "fruit_count": 75,
+          "survey_id": "second"
         }
       ],
       "harvest_reports": [
@@ -169,13 +169,10 @@
       ]
     },
     "expected": {
-      "rules": "0.3.0",
+      "rules": "0.4.0",
       "mode": "strict",
       "plot": "tomato-b",
       "fruit": {
-        "notes": [
-          "time_only"
-        ],
         "change": -15,
         "reason": "comparable",
         "evidence": [
@@ -209,7 +206,8 @@
           "at": "2027-02-01T09:00:00+09:00",
           "plant_set": "b-1",
           "plants": 8,
-          "fruit_count": 90
+          "fruit_count": 90,
+          "survey_id": "first"
         },
         {
           "id": "B",
@@ -221,7 +219,8 @@
           "at": "2027-02-08T09:00:00+09:00",
           "plant_set": "b-1",
           "plants": 8,
-          "fruit_count": 75
+          "fruit_count": 75,
+          "survey_id": "second"
         },
         {
           "id": "B",
@@ -233,7 +232,8 @@
           "at": "2027-02-08T09:00:00+09:00",
           "plant_set": "b-1",
           "plants": 8,
-          "fruit_count": 75
+          "fruit_count": 75,
+          "survey_id": "second"
         }
       ],
       "harvest_reports": [
@@ -246,13 +246,10 @@
       ]
     },
     "expected": {
-      "rules": "0.3.0",
+      "rules": "0.4.0",
       "mode": "strict",
       "plot": "tomato-b",
       "fruit": {
-        "notes": [
-          "time_only"
-        ],
         "change": -15,
         "reason": "comparable",
         "evidence": [
@@ -286,7 +283,8 @@
           "at": "2027-02-01T09:00:00+09:00",
           "plant_set": "b-1",
           "plants": 8,
-          "fruit_count": 90
+          "fruit_count": 90,
+          "survey_id": "first"
         },
         {
           "id": "B",
@@ -298,7 +296,8 @@
           "at": "2027-02-08T09:00:00+09:00",
           "plant_set": "b-1",
           "plants": 8,
-          "fruit_count": 75
+          "fruit_count": 75,
+          "survey_id": "second"
         },
         {
           "id": "B",
@@ -310,7 +309,8 @@
           "at": "2027-02-08T09:00:00+09:00",
           "plant_set": "b-1",
           "plants": 8,
-          "fruit_count": 93
+          "fruit_count": 93,
+          "survey_id": "second"
         }
       ],
       "harvest_reports": [
@@ -323,13 +323,10 @@
       ]
     },
     "expected": {
-      "rules": "0.3.0",
+      "rules": "0.4.0",
       "mode": "strict",
       "plot": "tomato-b",
       "fruit": {
-        "notes": [
-          "time_only"
-        ],
         "superseded": [
           "B@1"
         ],
@@ -366,7 +363,8 @@
           "at": "2027-02-01T09:00:00+09:00",
           "plant_set": "b-1",
           "plants": 8,
-          "fruit_count": 90
+          "fruit_count": 90,
+          "survey_id": "first"
         },
         {
           "id": "B",
@@ -378,7 +376,8 @@
           "at": "2027-02-08T09:00:00+09:00",
           "plant_set": "b-1",
           "plants": 8,
-          "fruit_count": 75
+          "fruit_count": 75,
+          "survey_id": "second"
         },
         {
           "id": "B",
@@ -390,7 +389,8 @@
           "at": "2027-02-08T09:00:00+09:00",
           "plant_set": "b-1",
           "plants": 8,
-          "fruit_count": 80
+          "fruit_count": 80,
+          "survey_id": "second"
         }
       ],
       "harvest_reports": [
@@ -403,7 +403,7 @@
       ]
     },
     "expected": {
-      "rules": "0.3.0",
+      "rules": "0.4.0",
       "mode": "strict",
       "plot": "tomato-b",
       "fruit": {
@@ -441,7 +441,8 @@
           "at": "2027-02-01T09:00:00+09:00",
           "plant_set": "b-1",
           "plants": 8,
-          "fruit_count": 90
+          "fruit_count": 90,
+          "survey_id": "first"
         }
       ],
       "harvest_reports": [
@@ -454,7 +455,7 @@
       ]
     },
     "expected": {
-      "rules": "0.3.0",
+      "rules": "0.4.0",
       "mode": "strict",
       "plot": "tomato-b",
       "fruit": {
@@ -492,7 +493,8 @@
           "at": "2027-02-01T09:00:00+09:00",
           "plant_set": "b-1",
           "plants": 8,
-          "fruit_count": 90
+          "fruit_count": 90,
+          "survey_id": "first"
         },
         {
           "id": "B",
@@ -504,7 +506,8 @@
           "at": "2027-02-08T09:00:00+09:00",
           "plant_set": "b-1",
           "plants": 8,
-          "fruit_count": null
+          "fruit_count": null,
+          "survey_id": "second"
         }
       ],
       "harvest_reports": [
@@ -517,7 +520,7 @@
       ]
     },
     "expected": {
-      "rules": "0.3.0",
+      "rules": "0.4.0",
       "mode": "strict",
       "plot": "tomato-b",
       "fruit": {
@@ -556,7 +559,8 @@
           "at": "2027-02-01T09:00:00+09:00",
           "plant_set": "b-1",
           "plants": 8,
-          "fruit_count": 90
+          "fruit_count": 90,
+          "survey_id": "first"
         },
         {
           "id": "B",
@@ -568,7 +572,8 @@
           "at": "2027-02-08T09:00:00+09:00",
           "plant_set": "b-1",
           "plants": 8,
-          "fruit_count": 0
+          "fruit_count": 0,
+          "survey_id": "second"
         }
       ],
       "harvest_reports": [
@@ -581,13 +586,10 @@
       ]
     },
     "expected": {
-      "rules": "0.3.0",
+      "rules": "0.4.0",
       "mode": "strict",
       "plot": "tomato-b",
       "fruit": {
-        "notes": [
-          "time_only"
-        ],
         "change": -90,
         "reason": "comparable",
         "evidence": [
@@ -621,7 +623,8 @@
           "at": "2027-02-01T09:00:00+09:00",
           "plant_set": "b-1",
           "plants": 8,
-          "fruit_count": 90
+          "fruit_count": 90,
+          "survey_id": "first"
         },
         {
           "id": "B",
@@ -633,7 +636,8 @@
           "at": "2027-02-08T09:00:00+09:00",
           "plant_set": "b-2",
           "plants": 8,
-          "fruit_count": 75
+          "fruit_count": 75,
+          "survey_id": "second"
         }
       ],
       "harvest_reports": [
@@ -646,7 +650,7 @@
       ]
     },
     "expected": {
-      "rules": "0.3.0",
+      "rules": "0.4.0",
       "mode": "strict",
       "plot": "tomato-b",
       "fruit": {
@@ -685,7 +689,8 @@
           "at": "2027-02-01T09:00:00+09:00",
           "plant_set": "b-1",
           "plants": 8,
-          "fruit_count": 90
+          "fruit_count": 90,
+          "survey_id": "first"
         },
         {
           "id": "B",
@@ -697,7 +702,8 @@
           "at": "2027-02-08T09:00:00",
           "plant_set": "b-1",
           "plants": 8,
-          "fruit_count": 75
+          "fruit_count": 75,
+          "survey_id": "second"
         }
       ],
       "harvest_reports": [
@@ -710,7 +716,7 @@
       ]
     },
     "expected": {
-      "rules": "0.3.0",
+      "rules": "0.4.0",
       "mode": "strict",
       "plot": "tomato-b",
       "fruit": {
@@ -731,7 +737,8 @@
       "checks": [
         "review_observations"
       ]
-    }
+    },
+    "input_schema_valid": false
   },
   {
     "name": "negative count",
@@ -748,7 +755,8 @@
           "at": "2027-02-01T09:00:00+09:00",
           "plant_set": "b-1",
           "plants": 8,
-          "fruit_count": 90
+          "fruit_count": 90,
+          "survey_id": "first"
         },
         {
           "id": "B",
@@ -760,7 +768,8 @@
           "at": "2027-02-08T09:00:00+09:00",
           "plant_set": "b-1",
           "plants": 8,
-          "fruit_count": -1
+          "fruit_count": -1,
+          "survey_id": "second"
         }
       ],
       "harvest_reports": [
@@ -773,7 +782,7 @@
       ]
     },
     "expected": {
-      "rules": "0.3.0",
+      "rules": "0.4.0",
       "mode": "strict",
       "plot": "tomato-b",
       "fruit": {
@@ -794,7 +803,8 @@
       "checks": [
         "review_observations"
       ]
-    }
+    },
+    "input_schema_valid": false
   },
   {
     "name": "no harvest report",
@@ -811,7 +821,8 @@
           "at": "2027-02-01T09:00:00+09:00",
           "plant_set": "b-1",
           "plants": 8,
-          "fruit_count": 90
+          "fruit_count": 90,
+          "survey_id": "first"
         },
         {
           "id": "B",
@@ -823,19 +834,17 @@
           "at": "2027-02-08T09:00:00+09:00",
           "plant_set": "b-1",
           "plants": 8,
-          "fruit_count": 75
+          "fruit_count": 75,
+          "survey_id": "second"
         }
       ],
       "harvest_reports": []
     },
     "expected": {
-      "rules": "0.3.0",
+      "rules": "0.4.0",
       "mode": "strict",
       "plot": "tomato-b",
       "fruit": {
-        "notes": [
-          "time_only"
-        ],
         "change": -15,
         "reason": "comparable",
         "evidence": [
@@ -869,7 +878,8 @@
           "at": "2027-02-01T09:00:00+09:00",
           "plant_set": "b-1",
           "plants": 8,
-          "fruit_count": 90
+          "fruit_count": 90,
+          "survey_id": "first"
         },
         {
           "id": "B",
@@ -881,7 +891,8 @@
           "at": "2027-02-08T09:00:00+09:00",
           "plant_set": "b-1",
           "plants": 8,
-          "fruit_count": 75
+          "fruit_count": 75,
+          "survey_id": "second"
         }
       ],
       "harvest_reports": [
@@ -894,13 +905,10 @@
       ]
     },
     "expected": {
-      "rules": "0.3.0",
+      "rules": "0.4.0",
       "mode": "strict",
       "plot": "tomato-b",
       "fruit": {
-        "notes": [
-          "time_only"
-        ],
         "change": -15,
         "reason": "comparable",
         "evidence": [
@@ -934,7 +942,8 @@
           "at": "2027-02-01T09:00:00+09:00",
           "plant_set": "b-1",
           "plants": 8,
-          "fruit_count": 90
+          "fruit_count": 90,
+          "survey_id": "first"
         },
         {
           "id": "B",
@@ -946,7 +955,8 @@
           "at": "2027-02-08T09:00:00+09:00",
           "plant_set": "b-1",
           "plants": 8,
-          "fruit_count": 75
+          "fruit_count": 75,
+          "survey_id": "second"
         }
       ],
       "harvest_reports": [
@@ -965,13 +975,10 @@
       ]
     },
     "expected": {
-      "rules": "0.3.0",
+      "rules": "0.4.0",
       "mode": "strict",
       "plot": "tomato-b",
       "fruit": {
-        "notes": [
-          "time_only"
-        ],
         "change": -15,
         "reason": "comparable",
         "evidence": [
@@ -1009,7 +1016,8 @@
           "at": "2027-02-01T09:00:00+09:00",
           "plant_set": "b-1",
           "plants": 8,
-          "fruit_count": 90
+          "fruit_count": 90,
+          "survey_id": "first"
         },
         {
           "id": "B",
@@ -1021,7 +1029,8 @@
           "at": "2027-02-08T09:00:00+09:00",
           "plant_set": "b-1",
           "plants": 8,
-          "fruit_count": 75
+          "fruit_count": 75,
+          "survey_id": "second"
         }
       ],
       "harvest_reports": [
@@ -1052,13 +1061,10 @@
       ]
     },
     "expected": {
-      "rules": "0.3.0",
+      "rules": "0.4.0",
       "mode": "strict",
       "plot": "tomato-b",
       "fruit": {
-        "notes": [
-          "time_only"
-        ],
         "change": -15,
         "reason": "comparable",
         "evidence": [
@@ -1095,7 +1101,8 @@
           "at": "2027-02-01T09:00:00+09:00",
           "plant_set": "b-1",
           "plants": 8,
-          "fruit_count": 90
+          "fruit_count": 90,
+          "survey_id": "first"
         },
         {
           "id": "B",
@@ -1107,7 +1114,8 @@
           "at": "2027-02-08T09:00:00+09:00",
           "plant_set": "b-1",
           "plants": 8,
-          "fruit_count": 75
+          "fruit_count": 75,
+          "survey_id": "second"
         }
       ],
       "harvest_reports": [
@@ -1126,13 +1134,10 @@
       ]
     },
     "expected": {
-      "rules": "0.3.0",
+      "rules": "0.4.0",
       "mode": "strict",
       "plot": "tomato-b",
       "fruit": {
-        "notes": [
-          "time_only"
-        ],
         "change": -15,
         "reason": "comparable",
         "evidence": [
@@ -1168,7 +1173,8 @@
           "at": "2027-02-01T09:00:00+09:00",
           "plant_set": "b-1",
           "plants": 8,
-          "fruit_count": 90
+          "fruit_count": 90,
+          "survey_id": "first"
         },
         {
           "id": "B",
@@ -1180,7 +1186,8 @@
           "at": "2027-02-08T09:00:00+09:00",
           "plant_set": "b-1",
           "plants": 8,
-          "fruit_count": 75
+          "fruit_count": 75,
+          "survey_id": "second"
         }
       ],
       "harvest_reports": [
@@ -1193,13 +1200,10 @@
       ]
     },
     "expected": {
-      "rules": "0.3.0",
+      "rules": "0.4.0",
       "mode": "strict",
       "plot": "tomato-b",
       "fruit": {
-        "notes": [
-          "time_only"
-        ],
         "change": -15,
         "reason": "comparable",
         "evidence": [
@@ -1218,7 +1222,8 @@
       "checks": [
         "review_harvest_reports"
       ]
-    }
+    },
+    "input_schema_valid": false
   },
   {
     "name": "two candidates at previous instant",
@@ -1269,11 +1274,12 @@
           "status": "confirmed",
           "kg": 12.5
         }
-      ]
+      ],
+      "mode": "compat"
     },
     "expected": {
-      "rules": "0.3.0",
-      "mode": "strict",
+      "rules": "0.4.0",
+      "mode": "compat",
       "plot": "tomato-b",
       "fruit": {
         "change": null,
@@ -1346,11 +1352,12 @@
           "status": "confirmed",
           "kg": 12.5
         }
-      ]
+      ],
+      "mode": "compat"
     },
     "expected": {
-      "rules": "0.3.0",
-      "mode": "strict",
+      "rules": "0.4.0",
+      "mode": "compat",
       "plot": "tomato-b",
       "fruit": {
         "change": null,
@@ -1423,11 +1430,12 @@
           "status": "confirmed",
           "kg": 12.5
         }
-      ]
+      ],
+      "mode": "compat"
     },
     "expected": {
-      "rules": "0.3.0",
-      "mode": "strict",
+      "rules": "0.4.0",
+      "mode": "compat",
       "plot": "tomato-b",
       "fruit": {
         "change": null,
@@ -1488,11 +1496,12 @@
           "status": "confirmed",
           "kg": 12.5
         }
-      ]
+      ],
+      "mode": "compat"
     },
     "expected": {
-      "rules": "0.3.0",
-      "mode": "strict",
+      "rules": "0.4.0",
+      "mode": "compat",
       "plot": "tomato-b",
       "fruit": {
         "change": null,
@@ -1576,11 +1585,12 @@
           "status": "confirmed",
           "kg": 12.5
         }
-      ]
+      ],
+      "mode": "compat"
     },
     "expected": {
-      "rules": "0.3.0",
-      "mode": "strict",
+      "rules": "0.4.0",
+      "mode": "compat",
       "plot": "tomato-b",
       "fruit": {
         "notes": [
@@ -1653,11 +1663,12 @@
           "status": "confirmed",
           "kg": 12.5
         }
-      ]
+      ],
+      "mode": "compat"
     },
     "expected": {
-      "rules": "0.3.0",
-      "mode": "strict",
+      "rules": "0.4.0",
+      "mode": "compat",
       "plot": "tomato-b",
       "fruit": {
         "notes": [
@@ -1718,11 +1729,12 @@
           "status": "confirmed",
           "kg": 12.5
         }
-      ]
+      ],
+      "mode": "compat"
     },
     "expected": {
-      "rules": "0.3.0",
-      "mode": "strict",
+      "rules": "0.4.0",
+      "mode": "compat",
       "plot": "tomato-b",
       "fruit": {
         "notes": [
@@ -1761,7 +1773,8 @@
           "at": "2027-02-01T09:00:00+09:00",
           "plant_set": "b-1",
           "plants": 8,
-          "fruit_count": 90
+          "fruit_count": 90,
+          "survey_id": "first"
         },
         {
           "id": "B",
@@ -1773,7 +1786,8 @@
           "at": "2027-02-01T00:00:00.0011001Z",
           "plant_set": "b-1",
           "plants": 8,
-          "fruit_count": 75
+          "fruit_count": 75,
+          "survey_id": "second"
         }
       ],
       "harvest_reports": [
@@ -1786,7 +1800,7 @@
       ]
     },
     "expected": {
-      "rules": "0.3.0",
+      "rules": "0.4.0",
       "mode": "strict",
       "plot": "tomato-b",
       "fruit": {
@@ -1807,7 +1821,8 @@
       "checks": [
         "review_observations"
       ]
-    }
+    },
+    "input_schema_valid": false
   },
   {
     "name": "blank plant set",
@@ -1824,7 +1839,8 @@
           "at": "2027-02-01T09:00:00+09:00",
           "plant_set": "b-1",
           "plants": 8,
-          "fruit_count": 90
+          "fruit_count": 90,
+          "survey_id": "first"
         },
         {
           "id": "B",
@@ -1836,7 +1852,8 @@
           "at": "2027-02-08T09:00:00+09:00",
           "plant_set": " ",
           "plants": 8,
-          "fruit_count": 75
+          "fruit_count": 75,
+          "survey_id": "second"
         }
       ],
       "harvest_reports": [
@@ -1849,7 +1866,7 @@
       ]
     },
     "expected": {
-      "rules": "0.3.0",
+      "rules": "0.4.0",
       "mode": "strict",
       "plot": "tomato-b",
       "fruit": {
@@ -1870,7 +1887,8 @@
       "checks": [
         "review_observations"
       ]
-    }
+    },
+    "input_schema_valid": false
   },
   {
     "name": "changed method version",
@@ -1887,7 +1905,8 @@
           "at": "2027-02-01T09:00:00+09:00",
           "plant_set": "b-1",
           "plants": 8,
-          "fruit_count": 90
+          "fruit_count": 90,
+          "survey_id": "first"
         },
         {
           "id": "B",
@@ -1899,7 +1918,8 @@
           "at": "2027-02-08T09:00:00+09:00",
           "plant_set": "b-1",
           "plants": 8,
-          "fruit_count": 75
+          "fruit_count": 75,
+          "survey_id": "second"
         }
       ],
       "harvest_reports": [
@@ -1912,7 +1932,7 @@
       ]
     },
     "expected": {
-      "rules": "0.3.0",
+      "rules": "0.4.0",
       "mode": "strict",
       "plot": "tomato-b",
       "fruit": {
@@ -1951,7 +1971,8 @@
           "at": "2027-02-01T09:00:00+09:00",
           "plant_set": "b-1",
           "plants": 8,
-          "fruit_count": 90
+          "fruit_count": 90,
+          "survey_id": "first"
         },
         {
           "id": "B",
@@ -1963,7 +1984,8 @@
           "at": "2027-02-08T09:00:00+09:00",
           "plant_set": "b-1",
           "plants": 8,
-          "fruit_count": 75
+          "fruit_count": 75,
+          "survey_id": "second"
         }
       ],
       "harvest_reports": [
@@ -1976,7 +1998,7 @@
       ]
     },
     "expected": {
-      "rules": "0.3.0",
+      "rules": "0.4.0",
       "mode": "strict",
       "plot": "tomato-b",
       "fruit": {
@@ -2014,7 +2036,8 @@
           "at": "2027-02-01T09:00:00+09:00",
           "plant_set": "b-1",
           "plants": 8,
-          "fruit_count": 90
+          "fruit_count": 90,
+          "survey_id": "first"
         },
         {
           "id": "B",
@@ -2026,7 +2049,8 @@
           "at": "2027-02-08T09:00:00+09:00",
           "plant_set": "b-1",
           "plants": 8,
-          "fruit_count": 75
+          "fruit_count": 75,
+          "survey_id": "second"
         }
       ],
       "harvest_reports": [
@@ -2039,7 +2063,7 @@
       ]
     },
     "expected": {
-      "rules": "0.3.0",
+      "rules": "0.4.0",
       "mode": "strict",
       "plot": "tomato-b",
       "fruit": {
@@ -2061,7 +2085,8 @@
       "checks": [
         "verify_conditions"
       ]
-    }
+    },
+    "input_schema_valid": false
   },
   {
     "name": "rounded decimal grams",
@@ -2078,7 +2103,8 @@
           "at": "2027-02-01T09:00:00+09:00",
           "plant_set": "b-1",
           "plants": 8,
-          "fruit_count": 90
+          "fruit_count": 90,
+          "survey_id": "first"
         },
         {
           "id": "B",
@@ -2090,7 +2116,8 @@
           "at": "2027-02-08T09:00:00+09:00",
           "plant_set": "b-1",
           "plants": 8,
-          "fruit_count": 75
+          "fruit_count": 75,
+          "survey_id": "second"
         }
       ],
       "harvest_reports": [
@@ -2103,13 +2130,10 @@
       ]
     },
     "expected": {
-      "rules": "0.3.0",
+      "rules": "0.4.0",
       "mode": "strict",
       "plot": "tomato-b",
       "fruit": {
-        "notes": [
-          "time_only"
-        ],
         "change": -15,
         "reason": "comparable",
         "evidence": [
@@ -2143,7 +2167,8 @@
           "at": "2027-02-01T09:00:00+09:00",
           "plant_set": "b-1",
           "plants": 8,
-          "fruit_count": 90
+          "fruit_count": 90,
+          "survey_id": "first"
         },
         {
           "id": "B",
@@ -2155,7 +2180,8 @@
           "at": "2027-02-08T09:00:00+09:00",
           "plant_set": "b-1",
           "plants": 8,
-          "fruit_count": 75
+          "fruit_count": 75,
+          "survey_id": "second"
         }
       ],
       "harvest_reports": [
@@ -2174,13 +2200,10 @@
       ]
     },
     "expected": {
-      "rules": "0.3.0",
+      "rules": "0.4.0",
       "mode": "strict",
       "plot": "tomato-b",
       "fruit": {
-        "notes": [
-          "time_only"
-        ],
         "change": -15,
         "reason": "comparable",
         "evidence": [
@@ -2215,7 +2238,8 @@
           "at": "2027-02-01T09:00:00+09:00",
           "plant_set": "b-1",
           "plants": 8,
-          "fruit_count": 90
+          "fruit_count": 90,
+          "survey_id": "first"
         },
         {
           "id": "B",
@@ -2227,7 +2251,8 @@
           "at": "2027-02-08T09:00:00+09:00",
           "plant_set": "b-1",
           "plants": 8,
-          "fruit_count": 75
+          "fruit_count": 75,
+          "survey_id": "second"
         }
       ],
       "harvest_reports": [
@@ -2252,13 +2277,10 @@
       ]
     },
     "expected": {
-      "rules": "0.3.0",
+      "rules": "0.4.0",
       "mode": "strict",
       "plot": "tomato-b",
       "fruit": {
-        "notes": [
-          "time_only"
-        ],
         "change": -15,
         "reason": "comparable",
         "evidence": [
@@ -2300,7 +2322,8 @@
           "at": "2027-02-01T09:00:00+09:00",
           "plant_set": "b-1",
           "plants": 8,
-          "fruit_count": 90
+          "fruit_count": 90,
+          "survey_id": "first"
         },
         {
           "id": "B",
@@ -2312,7 +2335,8 @@
           "at": "2027-02-08T09:00:00+09:00",
           "plant_set": "b-1",
           "plants": 8,
-          "fruit_count": 75
+          "fruit_count": 75,
+          "survey_id": "second"
         }
       ],
       "harvest_reports": [
@@ -2331,13 +2355,10 @@
       ]
     },
     "expected": {
-      "rules": "0.3.0",
+      "rules": "0.4.0",
       "mode": "strict",
       "plot": "tomato-b",
       "fruit": {
-        "notes": [
-          "time_only"
-        ],
         "change": -15,
         "reason": "comparable",
         "evidence": [
@@ -2375,7 +2396,8 @@
           "at": "2027-02-01T09:00:00+09:00",
           "plant_set": "b-1",
           "plants": 8,
-          "fruit_count": 90
+          "fruit_count": 90,
+          "survey_id": "first"
         },
         {
           "id": "B",
@@ -2387,7 +2409,8 @@
           "at": "2027-02-08T09:00:00+09:00",
           "plant_set": "b-1",
           "plants": 8,
-          "fruit_count": 75
+          "fruit_count": 75,
+          "survey_id": "second"
         }
       ],
       "harvest_reports": [
@@ -2400,7 +2423,7 @@
       ]
     },
     "expected": {
-      "rules": "0.3.0",
+      "rules": "0.4.0",
       "mode": "strict",
       "plot": "tomato-b",
       "fruit": {
@@ -2439,7 +2462,8 @@
           "at": "2027-02-08T09:00:00+09:00",
           "plant_set": "b-1",
           "plants": 8,
-          "fruit_count": 75
+          "fruit_count": 75,
+          "survey_id": "second"
         },
         {
           "id": "A",
@@ -2451,7 +2475,8 @@
           "at": "2027-02-01T09:00:00+09:00",
           "plant_set": "b-1",
           "plants": 8,
-          "fruit_count": 90
+          "fruit_count": 90,
+          "survey_id": "first"
         },
         {
           "id": "C",
@@ -2463,7 +2488,8 @@
           "at": "2027-02-01T09:00:00+09:00",
           "plant_set": "b-2",
           "plants": 8,
-          "fruit_count": 60
+          "fruit_count": 60,
+          "survey_id": "first"
         }
       ],
       "harvest_reports": [
@@ -2476,7 +2502,7 @@
       ]
     },
     "expected": {
-      "rules": "0.3.0",
+      "rules": "0.4.0",
       "mode": "strict",
       "plot": "tomato-b",
       "fruit": {
@@ -2532,7 +2558,8 @@
           "at": "2027-02-01T09:00:00+09:00",
           "plant_set": "b-1",
           "plants": 8,
-          "fruit_count": 90
+          "fruit_count": 90,
+          "survey_id": "first"
         },
         {
           "id": "A",
@@ -2544,7 +2571,8 @@
           "at": "2027-02-01T09:00:00+09:00",
           "plant_set": "b-1",
           "plants": 8,
-          "fruit_count": 60
+          "fruit_count": 60,
+          "survey_id": "first"
         },
         {
           "id": "A",
@@ -2556,7 +2584,8 @@
           "at": "2027-02-01T09:00:00+09:00",
           "plant_set": "b-1",
           "plants": 8,
-          "fruit_count": 90
+          "fruit_count": 90,
+          "survey_id": "first"
         },
         {
           "id": "B",
@@ -2568,7 +2597,8 @@
           "at": "2027-02-08T09:00:00+09:00",
           "plant_set": "b-1",
           "plants": 8,
-          "fruit_count": 75
+          "fruit_count": 75,
+          "survey_id": "second"
         }
       ],
       "harvest_reports": [
@@ -2581,13 +2611,10 @@
       ]
     },
     "expected": {
-      "rules": "0.3.0",
+      "rules": "0.4.0",
       "mode": "strict",
       "plot": "tomato-b",
       "fruit": {
-        "notes": [
-          "time_only"
-        ],
         "change": -15,
         "reason": "comparable",
         "evidence": [
@@ -2620,7 +2647,8 @@
           "at": "2027-02-01T09:00:00+09:00",
           "plant_set": "b-1",
           "plants": 8,
-          "fruit_count": 90
+          "fruit_count": 90,
+          "survey_id": "first"
         },
         {
           "id": "B",
@@ -2628,7 +2656,8 @@
           "at": "2027-02-08T09:00:00+09:00",
           "plant_set": "b-1",
           "plants": 8,
-          "fruit_count": 75
+          "fruit_count": 75,
+          "survey_id": "second"
         }
       ],
       "harvest_reports": [
@@ -2641,7 +2670,7 @@
       ]
     },
     "expected": {
-      "rules": "0.3.0",
+      "rules": "0.4.0",
       "mode": "strict",
       "plot": "tomato-b",
       "fruit": {
@@ -2663,7 +2692,8 @@
       "checks": [
         "verify_conditions"
       ]
-    }
+    },
+    "input_schema_valid": false
   },
   {
     "name": "compatibility explains assumed conditions",
@@ -2698,7 +2728,7 @@
       "mode": "compat"
     },
     "expected": {
-      "rules": "0.3.0",
+      "rules": "0.4.0",
       "mode": "compat",
       "plot": "tomato-b",
       "fruit": {
@@ -2761,7 +2791,7 @@
       "mode": "compat"
     },
     "expected": {
-      "rules": "0.3.0",
+      "rules": "0.4.0",
       "mode": "compat",
       "plot": "tomato-b",
       "fruit": {
@@ -2826,7 +2856,7 @@
       "mode": "loose"
     },
     "expected": {
-      "rules": "0.3.0",
+      "rules": "0.4.0",
       "mode": null,
       "plot": "tomato-b",
       "fruit": {
@@ -2845,7 +2875,8 @@
       "checks": [
         "verify_mode"
       ]
-    }
+    },
+    "input_schema_valid": false
   },
   {
     "name": "one microsecond apart",
@@ -2884,11 +2915,12 @@
           "status": "confirmed",
           "kg": 12.5
         }
-      ]
+      ],
+      "mode": "compat"
     },
     "expected": {
-      "rules": "0.3.0",
-      "mode": "strict",
+      "rules": "0.4.0",
+      "mode": "compat",
       "plot": "tomato-b",
       "fruit": {
         "notes": [
@@ -2961,11 +2993,12 @@
           "status": "confirmed",
           "kg": 12.5
         }
-      ]
+      ],
+      "mode": "compat"
     },
     "expected": {
-      "rules": "0.3.0",
-      "mode": "strict",
+      "rules": "0.4.0",
+      "mode": "compat",
       "plot": "tomato-b",
       "fruit": {
         "notes": [
@@ -3044,7 +3077,7 @@
       ]
     },
     "expected": {
-      "rules": "0.3.0",
+      "rules": "0.4.0",
       "mode": "strict",
       "plot": "tomato-b",
       "fruit": {
@@ -3111,7 +3144,7 @@
       ]
     },
     "expected": {
-      "rules": "0.3.0",
+      "rules": "0.4.0",
       "mode": "strict",
       "plot": "tomato-b",
       "fruit": {
@@ -3177,7 +3210,7 @@
       ]
     },
     "expected": {
-      "rules": "0.3.0",
+      "rules": "0.4.0",
       "mode": "strict",
       "plot": "tomato-b",
       "fruit": {
@@ -3240,7 +3273,7 @@
       ]
     },
     "expected": {
-      "rules": "0.3.0",
+      "rules": "0.4.0",
       "mode": "strict",
       "plot": "tomato-b",
       "fruit": {
@@ -3261,7 +3294,8 @@
       "checks": [
         "verify_survey"
       ]
-    }
+    },
+    "input_schema_valid": false
   },
   {
     "name": "different surveys at one instant",
@@ -3305,7 +3339,7 @@
       ]
     },
     "expected": {
-      "rules": "0.3.0",
+      "rules": "0.4.0",
       "mode": "strict",
       "plot": "tomato-b",
       "fruit": {
@@ -3384,7 +3418,7 @@
       ]
     },
     "expected": {
-      "rules": "0.3.0",
+      "rules": "0.4.0",
       "mode": "strict",
       "plot": "tomato-b",
       "fruit": {
@@ -3422,7 +3456,8 @@
           "at": "2027-02-01T09:00:00+09:00",
           "plant_set": "b-1",
           "plants": 8,
-          "fruit_count": 90
+          "fruit_count": 90,
+          "survey_id": "first"
         },
         {
           "id": "C",
@@ -3434,7 +3469,8 @@
           "at": "2027-02-01T09:00:00+09:00",
           "plant_set": "b-2",
           "plants": 8,
-          "fruit_count": 55
+          "fruit_count": 55,
+          "survey_id": "first"
         },
         {
           "id": "B",
@@ -3446,7 +3482,8 @@
           "at": "2027-02-08T09:00:00+09:00",
           "plant_set": "b-1",
           "plants": 8,
-          "fruit_count": 75
+          "fruit_count": 75,
+          "survey_id": "second"
         },
         {
           "id": "D",
@@ -3458,7 +3495,8 @@
           "at": "2027-02-08T09:00:00+09:00",
           "plant_set": "b-2",
           "plants": 8,
-          "fruit_count": 65
+          "fruit_count": 65,
+          "survey_id": "second"
         }
       ],
       "harvest_reports": [
@@ -3471,7 +3509,7 @@
       ]
     },
     "expected": {
-      "rules": "0.3.0",
+      "rules": "0.4.0",
       "mode": "strict",
       "plot": "tomato-b",
       "fruit": {
@@ -3528,7 +3566,8 @@
           "at": "2027-02-01T09:00:00+09:00",
           "plant_set": "b-1",
           "plants": 8,
-          "fruit_count": 90
+          "fruit_count": 90,
+          "survey_id": "first"
         },
         {
           "id": "C",
@@ -3540,7 +3579,8 @@
           "at": "2027-02-01T09:00:00+09:00",
           "plant_set": "b-2",
           "plants": 8,
-          "fruit_count": 55
+          "fruit_count": 55,
+          "survey_id": "first"
         },
         {
           "id": "B",
@@ -3552,7 +3592,8 @@
           "at": "2027-02-08T09:00:00+09:00",
           "plant_set": "b-1",
           "plants": 8,
-          "fruit_count": 75
+          "fruit_count": 75,
+          "survey_id": "second"
         },
         {
           "id": "D",
@@ -3564,7 +3605,8 @@
           "at": "2027-02-08T09:00:00+09:00",
           "plant_set": "b-2",
           "plants": 8,
-          "fruit_count": 65
+          "fruit_count": 65,
+          "survey_id": "second"
         }
       ],
       "harvest_reports": [
@@ -3580,13 +3622,10 @@
       }
     },
     "expected": {
-      "rules": "0.3.0",
+      "rules": "0.4.0",
       "mode": "strict",
       "plot": "tomato-b",
       "fruit": {
-        "notes": [
-          "time_only"
-        ],
         "change": -15,
         "reason": "comparable",
         "evidence": [
@@ -3623,7 +3662,8 @@
           "at": "2027-02-01T09:00:00+09:00",
           "plant_set": "b-1",
           "plants": 8,
-          "fruit_count": 90
+          "fruit_count": 90,
+          "survey_id": "first"
         },
         {
           "id": "C",
@@ -3635,7 +3675,8 @@
           "at": "2027-02-02T00:00:00Z",
           "plant_set": "b-2",
           "plants": 8,
-          "fruit_count": 55
+          "fruit_count": 55,
+          "survey_id": "third"
         },
         {
           "id": "B",
@@ -3647,7 +3688,8 @@
           "at": "2027-02-08T09:00:00+09:00",
           "plant_set": "b-1",
           "plants": 8,
-          "fruit_count": 75
+          "fruit_count": 75,
+          "survey_id": "second"
         },
         {
           "id": "D",
@@ -3659,7 +3701,8 @@
           "at": "2027-02-09T00:00:00Z",
           "plant_set": "b-2",
           "plants": 8,
-          "fruit_count": 65
+          "fruit_count": 65,
+          "survey_id": "fourth"
         }
       ],
       "harvest_reports": [
@@ -3672,7 +3715,7 @@
       ]
     },
     "expected": {
-      "rules": "0.3.0",
+      "rules": "0.4.0",
       "mode": "strict",
       "plot": "tomato-b",
       "fruit": {
@@ -3729,7 +3772,8 @@
           "at": "2027-02-01T09:00:00+09:00",
           "plant_set": "b-1",
           "plants": 8,
-          "fruit_count": 90
+          "fruit_count": 90,
+          "survey_id": "first"
         },
         {
           "id": "C",
@@ -3741,7 +3785,8 @@
           "at": "2027-02-02T00:00:00Z",
           "plant_set": "b-2",
           "plants": 8,
-          "fruit_count": 55
+          "fruit_count": 55,
+          "survey_id": "third"
         },
         {
           "id": "B",
@@ -3753,7 +3798,8 @@
           "at": "2027-02-08T09:00:00+09:00",
           "plant_set": "b-1",
           "plants": 8,
-          "fruit_count": 75
+          "fruit_count": 75,
+          "survey_id": "second"
         },
         {
           "id": "D",
@@ -3765,7 +3811,8 @@
           "at": "2027-02-09T00:00:00Z",
           "plant_set": "b-2",
           "plants": 8,
-          "fruit_count": 65
+          "fruit_count": 65,
+          "survey_id": "fourth"
         }
       ],
       "harvest_reports": [
@@ -3781,13 +3828,10 @@
       }
     },
     "expected": {
-      "rules": "0.3.0",
+      "rules": "0.4.0",
       "mode": "strict",
       "plot": "tomato-b",
       "fruit": {
-        "notes": [
-          "time_only"
-        ],
         "change": -15,
         "reason": "comparable",
         "evidence": [
@@ -3824,7 +3868,8 @@
           "at": "2027-02-01T09:00:00+09:00",
           "plant_set": "b-1",
           "plants": 8,
-          "fruit_count": 90
+          "fruit_count": 90,
+          "survey_id": "first"
         },
         {
           "id": "B",
@@ -3836,7 +3881,8 @@
           "at": "2027-02-08T09:00:00+09:00",
           "plant_set": "b-1",
           "plants": 8,
-          "fruit_count": 75
+          "fruit_count": 75,
+          "survey_id": "second"
         },
         {
           "id": "B",
@@ -3848,7 +3894,8 @@
           "at": "2027-02-08T09:00:00+09:00",
           "plant_set": "b-2",
           "plants": 8,
-          "fruit_count": 75
+          "fruit_count": 75,
+          "survey_id": "second"
         }
       ],
       "harvest_reports": [
@@ -3864,7 +3911,7 @@
       }
     },
     "expected": {
-      "rules": "0.3.0",
+      "rules": "0.4.0",
       "mode": "strict",
       "plot": "tomato-b",
       "fruit": {
@@ -3908,7 +3955,8 @@
           "at": "2027-02-01T09:00:00+09:00",
           "plant_set": "b-1",
           "plants": 8,
-          "fruit_count": 90
+          "fruit_count": 90,
+          "survey_id": "first"
         },
         {
           "id": "B",
@@ -3920,7 +3968,8 @@
           "at": "2027-02-08T09:00:00+09:00",
           "plant_set": "b-1",
           "plants": 8,
-          "fruit_count": 75
+          "fruit_count": 75,
+          "survey_id": "second"
         }
       ],
       "harvest_reports": [
@@ -3936,7 +3985,7 @@
       }
     },
     "expected": {
-      "rules": "0.3.0",
+      "rules": "0.4.0",
       "mode": "strict",
       "plot": "tomato-b",
       "fruit": {
@@ -3955,7 +4004,8 @@
       "checks": [
         "verify_series"
       ]
-    }
+    },
+    "input_schema_valid": false
   },
   {
     "name": "missing selector field",
@@ -3972,7 +4022,8 @@
           "at": "2027-02-01T09:00:00+09:00",
           "plant_set": "b-1",
           "plants": 8,
-          "fruit_count": 90
+          "fruit_count": 90,
+          "survey_id": "first"
         },
         {
           "id": "B",
@@ -3980,7 +4031,8 @@
           "at": "2027-02-08T09:00:00+09:00",
           "plant_set": "b-1",
           "plants": 8,
-          "fruit_count": 75
+          "fruit_count": 75,
+          "survey_id": "second"
         }
       ],
       "harvest_reports": [
@@ -3996,7 +4048,7 @@
       }
     },
     "expected": {
-      "rules": "0.3.0",
+      "rules": "0.4.0",
       "mode": "strict",
       "plot": "tomato-b",
       "fruit": {
@@ -4020,7 +4072,8 @@
       "series": {
         "cycle": "c1"
       }
-    }
+    },
+    "input_schema_valid": false
   },
   {
     "name": "unrelated bad count",
@@ -4037,7 +4090,8 @@
           "at": "2027-01-01T00:00:00Z",
           "plant_set": "b-1",
           "plants": 8,
-          "fruit_count": -1
+          "fruit_count": -1,
+          "survey_id": "old"
         },
         {
           "id": "A",
@@ -4049,7 +4103,8 @@
           "at": "2027-02-01T09:00:00+09:00",
           "plant_set": "b-1",
           "plants": 8,
-          "fruit_count": 90
+          "fruit_count": 90,
+          "survey_id": "first"
         },
         {
           "id": "B",
@@ -4061,7 +4116,8 @@
           "at": "2027-02-08T09:00:00+09:00",
           "plant_set": "b-1",
           "plants": 8,
-          "fruit_count": 75
+          "fruit_count": 75,
+          "survey_id": "second"
         }
       ],
       "harvest_reports": [
@@ -4074,13 +4130,10 @@
       ]
     },
     "expected": {
-      "rules": "0.3.0",
+      "rules": "0.4.0",
       "mode": "strict",
       "plot": "tomato-b",
       "fruit": {
-        "notes": [
-          "time_only"
-        ],
         "change": -15,
         "reason": "comparable",
         "evidence": [
@@ -4100,7 +4153,8 @@
         "excluded": []
       },
       "checks": []
-    }
+    },
+    "input_schema_valid": false
   },
   {
     "name": "no observation id",
@@ -4117,7 +4171,8 @@
           "at": "2027-02-01T09:00:00+09:00",
           "plant_set": "b-1",
           "plants": 8,
-          "fruit_count": 90
+          "fruit_count": 90,
+          "survey_id": "first"
         },
         {
           "crop": "tomato",
@@ -4128,7 +4183,8 @@
           "at": "2027-02-08T09:00:00+09:00",
           "plant_set": "b-1",
           "plants": 8,
-          "fruit_count": 75
+          "fruit_count": 75,
+          "survey_id": "second"
         }
       ],
       "harvest_reports": [
@@ -4141,7 +4197,7 @@
       ]
     },
     "expected": {
-      "rules": "0.3.0",
+      "rules": "0.4.0",
       "mode": "strict",
       "plot": "tomato-b",
       "fruit": {
@@ -4163,7 +4219,8 @@
       "checks": [
         "review_observations"
       ]
-    }
+    },
+    "input_schema_valid": false
   },
   {
     "name": "trailing space on report id",
@@ -4180,7 +4237,8 @@
           "at": "2027-02-01T09:00:00+09:00",
           "plant_set": "b-1",
           "plants": 8,
-          "fruit_count": 90
+          "fruit_count": 90,
+          "survey_id": "first"
         },
         {
           "id": "B",
@@ -4192,7 +4250,8 @@
           "at": "2027-02-08T09:00:00+09:00",
           "plant_set": "b-1",
           "plants": 8,
-          "fruit_count": 75
+          "fruit_count": 75,
+          "survey_id": "second"
         }
       ],
       "harvest_reports": [
@@ -4211,13 +4270,10 @@
       ]
     },
     "expected": {
-      "rules": "0.3.0",
+      "rules": "0.4.0",
       "mode": "strict",
       "plot": "tomato-b",
       "fruit": {
-        "notes": [
-          "time_only"
-        ],
         "change": -15,
         "reason": "comparable",
         "evidence": [
@@ -4237,7 +4293,8 @@
       "checks": [
         "review_harvest_reports"
       ]
-    }
+    },
+    "input_schema_valid": false
   },
   {
     "name": "wrong plot in observation",
@@ -4254,7 +4311,8 @@
           "at": "2027-02-01T09:00:00+09:00",
           "plant_set": "b-1",
           "plants": 8,
-          "fruit_count": 90
+          "fruit_count": 90,
+          "survey_id": "first"
         },
         {
           "id": "B",
@@ -4267,7 +4325,8 @@
           "plant_set": "b-1",
           "plants": 8,
           "fruit_count": 75,
-          "plot": "other"
+          "plot": "other",
+          "survey_id": "second"
         }
       ],
       "harvest_reports": [
@@ -4280,7 +4339,7 @@
       ]
     },
     "expected": {
-      "rules": "0.3.0",
+      "rules": "0.4.0",
       "mode": "strict",
       "plot": "tomato-b",
       "fruit": {
@@ -4321,7 +4380,8 @@
           "at": "2027-02-01T09:00:00+09:00",
           "plant_set": "b-1",
           "plants": 8,
-          "fruit_count": 90
+          "fruit_count": 90,
+          "survey_id": "first"
         },
         {
           "id": "B",
@@ -4333,7 +4393,8 @@
           "at": "2027-02-08T09:00:00+09:00",
           "plant_set": "b-1",
           "plants": 8,
-          "fruit_count": 75
+          "fruit_count": 75,
+          "survey_id": "second"
         }
       ],
       "harvest_reports": [
@@ -4347,13 +4408,10 @@
       ]
     },
     "expected": {
-      "rules": "0.3.0",
+      "rules": "0.4.0",
       "mode": "strict",
       "plot": "tomato-b",
       "fruit": {
-        "notes": [
-          "time_only"
-        ],
         "change": -15,
         "reason": "comparable",
         "evidence": [
@@ -4392,7 +4450,8 @@
           "at": "2027-02-01T09:00:00+09:00",
           "plant_set": "b-1",
           "plants": 8,
-          "fruit_count": 90
+          "fruit_count": 90,
+          "survey_id": "first"
         },
         {
           "id": "B",
@@ -4404,7 +4463,8 @@
           "at": "2027-02-08T09:00:00+09:00",
           "plant_set": "b-1",
           "plants": 8,
-          "fruit_count": 75
+          "fruit_count": 75,
+          "survey_id": "second"
         }
       ],
       "harvest_reports": [
@@ -4423,13 +4483,10 @@
       ]
     },
     "expected": {
-      "rules": "0.3.0",
+      "rules": "0.4.0",
       "mode": "strict",
       "plot": "tomato-b",
       "fruit": {
-        "notes": [
-          "time_only"
-        ],
         "change": -15,
         "reason": "comparable",
         "evidence": [
@@ -4468,7 +4525,8 @@
           "at": "2027-02-01T09:00:00+09:00",
           "plant_set": "b-1",
           "plants": 8,
-          "fruit_count": 90
+          "fruit_count": 90,
+          "survey_id": "first"
         },
         {
           "id": "B",
@@ -4480,7 +4538,8 @@
           "at": "2027-02-08T09:00:00+09:00",
           "plant_set": "b-1",
           "plants": 8,
-          "fruit_count": 75
+          "fruit_count": 75,
+          "survey_id": "second"
         }
       ],
       "harvest_reports": [
@@ -4493,13 +4552,10 @@
       ]
     },
     "expected": {
-      "rules": "0.3.0",
+      "rules": "0.4.0",
       "mode": "strict",
       "plot": "tomato-b",
       "fruit": {
-        "notes": [
-          "time_only"
-        ],
         "change": -15,
         "reason": "comparable",
         "evidence": [
@@ -4536,7 +4592,8 @@
           "at": "2027-02-01T09:00:00+09:00",
           "plant_set": "b-1",
           "plants": 8,
-          "fruit_count": 90
+          "fruit_count": 90,
+          "survey_id": "first"
         },
         {
           "id": "B",
@@ -4548,7 +4605,8 @@
           "at": "2027-02-08T09:00:00+09:00",
           "plant_set": "b-1",
           "plants": 8,
-          "fruit_count": 75
+          "fruit_count": 75,
+          "survey_id": "second"
         }
       ],
       "harvest_reports": [
@@ -4573,13 +4631,10 @@
       ]
     },
     "expected": {
-      "rules": "0.3.0",
+      "rules": "0.4.0",
       "mode": "strict",
       "plot": "tomato-b",
       "fruit": {
-        "notes": [
-          "time_only"
-        ],
         "change": -15,
         "reason": "comparable",
         "evidence": [
@@ -4622,7 +4677,7 @@
       ]
     },
     "expected": {
-      "rules": "0.3.0",
+      "rules": "0.4.0",
       "mode": "strict",
       "plot": "tomato-b",
       "fruit": {
@@ -4641,7 +4696,8 @@
       "checks": [
         "review_observations"
       ]
-    }
+    },
+    "input_schema_valid": false
   },
   {
     "name": "null reports",
@@ -4658,7 +4714,8 @@
           "at": "2027-02-01T09:00:00+09:00",
           "plant_set": "b-1",
           "plants": 8,
-          "fruit_count": 90
+          "fruit_count": 90,
+          "survey_id": "first"
         },
         {
           "id": "B",
@@ -4670,19 +4727,17 @@
           "at": "2027-02-08T09:00:00+09:00",
           "plant_set": "b-1",
           "plants": 8,
-          "fruit_count": 75
+          "fruit_count": 75,
+          "survey_id": "second"
         }
       ],
       "harvest_reports": null
     },
     "expected": {
-      "rules": "0.3.0",
+      "rules": "0.4.0",
       "mode": "strict",
       "plot": "tomato-b",
       "fruit": {
-        "notes": [
-          "time_only"
-        ],
         "change": -15,
         "reason": "comparable",
         "evidence": [
@@ -4699,7 +4754,8 @@
       "checks": [
         "review_harvest_reports"
       ]
-    }
+    },
+    "input_schema_valid": false
   },
   {
     "name": "missing plot",
@@ -4715,7 +4771,8 @@
           "at": "2027-02-01T09:00:00+09:00",
           "plant_set": "b-1",
           "plants": 8,
-          "fruit_count": 90
+          "fruit_count": 90,
+          "survey_id": "first"
         },
         {
           "id": "B",
@@ -4727,7 +4784,8 @@
           "at": "2027-02-08T09:00:00+09:00",
           "plant_set": "b-1",
           "plants": 8,
-          "fruit_count": 75
+          "fruit_count": 75,
+          "survey_id": "second"
         }
       ],
       "harvest_reports": [
@@ -4740,7 +4798,7 @@
       ]
     },
     "expected": {
-      "rules": "0.3.0",
+      "rules": "0.4.0",
       "mode": "strict",
       "plot": null,
       "fruit": {
@@ -4757,7 +4815,8 @@
       "checks": [
         "specify_plot"
       ]
-    }
+    },
+    "input_schema_valid": false
   },
   {
     "name": "selector matches no current set",
@@ -4774,7 +4833,8 @@
           "at": "2027-02-01T09:00:00+09:00",
           "plant_set": "b-1",
           "plants": 8,
-          "fruit_count": 90
+          "fruit_count": 90,
+          "survey_id": "first"
         },
         {
           "id": "C",
@@ -4786,7 +4846,8 @@
           "at": "2027-02-01T09:00:00+09:00",
           "plant_set": "b-2",
           "plants": 8,
-          "fruit_count": 55
+          "fruit_count": 55,
+          "survey_id": "first"
         },
         {
           "id": "B",
@@ -4798,7 +4859,8 @@
           "at": "2027-02-08T09:00:00+09:00",
           "plant_set": "b-1",
           "plants": 8,
-          "fruit_count": 75
+          "fruit_count": 75,
+          "survey_id": "second"
         },
         {
           "id": "D",
@@ -4810,7 +4872,8 @@
           "at": "2027-02-08T09:00:00+09:00",
           "plant_set": "b-2",
           "plants": 8,
-          "fruit_count": 65
+          "fruit_count": 65,
+          "survey_id": "second"
         }
       ],
       "harvest_reports": [
@@ -4826,7 +4889,7 @@
       }
     },
     "expected": {
-      "rules": "0.3.0",
+      "rules": "0.4.0",
       "mode": "strict",
       "plot": "tomato-b",
       "fruit": {
@@ -4889,7 +4952,7 @@
       }
     },
     "expected": {
-      "rules": "0.3.0",
+      "rules": "0.4.0",
       "mode": "strict",
       "plot": "tomato-b",
       "fruit": {
@@ -4929,7 +4992,8 @@
           "at": "2027-02-01T09:00:00+09:00",
           "plant_set": "b-1",
           "plants": 8,
-          "fruit_count": 90
+          "fruit_count": 90,
+          "survey_id": "first"
         },
         {
           "id": "C",
@@ -4941,7 +5005,8 @@
           "at": "2027-02-01T09:00:00+09:00",
           "plant_set": "b-2",
           "plants": 8,
-          "fruit_count": 55
+          "fruit_count": 55,
+          "survey_id": "first"
         }
       ],
       "harvest_reports": [
@@ -4954,7 +5019,7 @@
       ]
     },
     "expected": {
-      "rules": "0.3.0",
+      "rules": "0.4.0",
       "mode": "strict",
       "plot": "tomato-b",
       "fruit": {
@@ -5009,7 +5074,8 @@
           "at": "2027-02-01T09:00:00+09:00",
           "plant_set": "b-1",
           "plants": 8,
-          "fruit_count": 90
+          "fruit_count": 90,
+          "survey_id": "first"
         },
         {
           "id": "C",
@@ -5021,7 +5087,8 @@
           "at": "2027-02-02T00:00:00Z",
           "plant_set": "b-2",
           "plants": 8,
-          "fruit_count": 55
+          "fruit_count": 55,
+          "survey_id": "third"
         },
         {
           "id": "B",
@@ -5033,7 +5100,8 @@
           "at": "2027-02-08T09:00:00+09:00",
           "plant_set": "b-1",
           "plants": 8,
-          "fruit_count": 75
+          "fruit_count": 75,
+          "survey_id": "second"
         },
         {
           "id": "D",
@@ -5045,7 +5113,8 @@
           "at": "2027-02-09T00:00:00Z",
           "plant_set": "b-2",
           "plants": 8,
-          "fruit_count": 65
+          "fruit_count": 65,
+          "survey_id": "fourth"
         }
       ],
       "harvest_reports": [
@@ -5061,7 +5130,7 @@
       }
     },
     "expected": {
-      "rules": "0.3.0",
+      "rules": "0.4.0",
       "mode": "strict",
       "plot": "tomato-b",
       "fruit": {
@@ -5170,7 +5239,7 @@
       }
     },
     "expected": {
-      "rules": "0.3.0",
+      "rules": "0.4.0",
       "mode": "strict",
       "plot": "tomato-b",
       "fruit": {
@@ -5265,7 +5334,7 @@
       }
     },
     "expected": {
-      "rules": "0.3.0",
+      "rules": "0.4.0",
       "mode": "strict",
       "plot": "tomato-b",
       "fruit": {
@@ -5364,7 +5433,7 @@
       ]
     },
     "expected": {
-      "rules": "0.3.0",
+      "rules": "0.4.0",
       "mode": "strict",
       "plot": "tomato-b",
       "fruit": {
@@ -5469,7 +5538,7 @@
       }
     },
     "expected": {
-      "rules": "0.3.0",
+      "rules": "0.4.0",
       "mode": "strict",
       "plot": "tomato-b",
       "fruit": {
@@ -5574,7 +5643,7 @@
       }
     },
     "expected": {
-      "rules": "0.3.0",
+      "rules": "0.4.0",
       "mode": "strict",
       "plot": "tomato-b",
       "fruit": {
@@ -5672,7 +5741,7 @@
       }
     },
     "expected": {
-      "rules": "0.3.0",
+      "rules": "0.4.0",
       "mode": "strict",
       "plot": "tomato-b",
       "fruit": {
@@ -5695,7 +5764,8 @@
       "checks": [
         "review_resolution"
       ]
-    }
+    },
+    "input_schema_valid": false
   },
   {
     "name": "other survey",
@@ -5761,7 +5831,7 @@
       }
     },
     "expected": {
-      "rules": "0.3.0",
+      "rules": "0.4.0",
       "mode": "strict",
       "plot": "tomato-b",
       "fruit": {
@@ -5848,7 +5918,7 @@
       }
     },
     "expected": {
-      "rules": "0.3.0",
+      "rules": "0.4.0",
       "mode": "strict",
       "plot": "tomato-b",
       "fruit": {
@@ -5871,7 +5941,8 @@
       "checks": [
         "review_resolution"
       ]
-    }
+    },
+    "input_schema_valid": false
   },
   {
     "name": "cannot reject the accepted record",
@@ -5937,7 +6008,7 @@
       }
     },
     "expected": {
-      "rules": "0.3.0",
+      "rules": "0.4.0",
       "mode": "strict",
       "plot": "tomato-b",
       "fruit": {
@@ -6026,7 +6097,7 @@
       }
     },
     "expected": {
-      "rules": "0.3.0",
+      "rules": "0.4.0",
       "mode": "strict",
       "plot": "tomato-b",
       "fruit": {
@@ -6049,7 +6120,8 @@
       "checks": [
         "review_resolution"
       ]
-    }
+    },
+    "input_schema_valid": false
   },
   {
     "name": "explicit null review",
@@ -6107,7 +6179,7 @@
       "resolution": null
     },
     "expected": {
-      "rules": "0.3.0",
+      "rules": "0.4.0",
       "mode": "strict",
       "plot": "tomato-b",
       "fruit": {
@@ -6130,7 +6202,8 @@
       "checks": [
         "review_resolution"
       ]
-    }
+    },
+    "input_schema_valid": false
   },
   {
     "name": "different protocol cannot be dismissed as a duplicate",
@@ -6196,7 +6269,7 @@
       }
     },
     "expected": {
-      "rules": "0.3.0",
+      "rules": "0.4.0",
       "mode": "strict",
       "plot": "tomato-b",
       "fruit": {
@@ -6285,7 +6358,7 @@
       }
     },
     "expected": {
-      "rules": "0.3.0",
+      "rules": "0.4.0",
       "mode": "strict",
       "plot": "tomato-b",
       "fruit": {
@@ -6388,7 +6461,7 @@
       }
     },
     "expected": {
-      "rules": "0.3.0",
+      "rules": "0.4.0",
       "mode": "strict",
       "plot": "tomato-b",
       "fruit": {
@@ -6419,5 +6492,4062 @@
       },
       "checks": []
     }
+  },
+  {
+    "name": "a rejected time cannot reverse the change",
+    "input": {
+      "plot": "tomato-a",
+      "observations": [
+        {
+          "id": "A",
+          "revision": 1,
+          "survey_id": "S1",
+          "at": "2026-12-14T09:00:00+09:00",
+          "fruit_count": 112,
+          "crop": "tomato",
+          "cycle": "c1",
+          "method": "eye",
+          "method_version": "1",
+          "plant_set": "set-1",
+          "plants": 2
+        },
+        {
+          "id": "B",
+          "revision": 1,
+          "survey_id": "S2",
+          "at": "2026-12-14T10:00:00+09:00",
+          "fruit_count": 128,
+          "crop": "tomato",
+          "cycle": "c1",
+          "method": "eye",
+          "method_version": "1",
+          "plant_set": "set-1",
+          "plants": 2
+        },
+        {
+          "id": "C",
+          "revision": 1,
+          "survey_id": "S1",
+          "at": "2026-12-14T11:00:00+09:00",
+          "fruit_count": 132,
+          "crop": "tomato",
+          "cycle": "c1",
+          "method": "eye",
+          "method_version": "1",
+          "plant_set": "set-1",
+          "plants": 2
+        }
+      ],
+      "resolution": {
+        "survey_id": "S1",
+        "accepted": "A@1",
+        "rejected": [
+          "C@1"
+        ],
+        "reason": "duplicate_count",
+        "resolved_by": "reviewer"
+      }
+    },
+    "expected": {
+      "rules": "0.4.0",
+      "mode": "strict",
+      "plot": "tomato-a",
+      "fruit": {
+        "change": null,
+        "reason": "survey_order_uncertain",
+        "evidence": [
+          "A@1",
+          "B@1",
+          "C@1"
+        ]
+      },
+      "harvest": {
+        "confirmed_kg": null,
+        "reason": "not_received",
+        "included": [],
+        "excluded": []
+      },
+      "checks": [
+        "verify_survey_time",
+        "request_harvest_report"
+      ]
+    }
+  },
+  {
+    "name": "closed survey intervals touch",
+    "input": {
+      "plot": "tomato-a",
+      "observations": [
+        {
+          "id": "A",
+          "revision": 1,
+          "survey_id": "S1",
+          "at": "2026-12-14T09:00:00+09:00",
+          "fruit_count": 112,
+          "crop": "tomato",
+          "cycle": "c1",
+          "method": "eye",
+          "method_version": "1",
+          "plant_set": "set-1",
+          "plants": 2
+        },
+        {
+          "id": "B",
+          "revision": 1,
+          "survey_id": "S2",
+          "at": "2026-12-14T10:00:00+09:00",
+          "fruit_count": 128,
+          "crop": "tomato",
+          "cycle": "c1",
+          "method": "eye",
+          "method_version": "1",
+          "plant_set": "set-1",
+          "plants": 2
+        },
+        {
+          "id": "C",
+          "revision": 1,
+          "survey_id": "S1",
+          "at": "2026-12-14T10:00:00+09:00",
+          "fruit_count": 132,
+          "crop": "tomato",
+          "cycle": "c1",
+          "method": "eye",
+          "method_version": "1",
+          "plant_set": "set-1",
+          "plants": 2
+        }
+      ],
+      "resolution": {
+        "survey_id": "S1",
+        "accepted": "A@1",
+        "rejected": [
+          "C@1"
+        ],
+        "reason": "duplicate_count",
+        "resolved_by": "reviewer"
+      }
+    },
+    "expected": {
+      "rules": "0.4.0",
+      "mode": "strict",
+      "plot": "tomato-a",
+      "fruit": {
+        "change": null,
+        "reason": "survey_order_uncertain",
+        "evidence": [
+          "A@1",
+          "B@1",
+          "C@1"
+        ]
+      },
+      "harvest": {
+        "confirmed_kg": null,
+        "reason": "not_received",
+        "included": [],
+        "excluded": []
+      },
+      "checks": [
+        "verify_survey_time",
+        "request_harvest_report"
+      ]
+    }
+  },
+  {
+    "name": "an overlap cannot replace a more recent survey",
+    "input": {
+      "plot": "tomato-a",
+      "observations": [
+        {
+          "id": "A",
+          "revision": 1,
+          "survey_id": "S1",
+          "at": "2026-12-14T09:00:00+09:00",
+          "fruit_count": 112,
+          "crop": "tomato",
+          "cycle": "c1",
+          "method": "eye",
+          "method_version": "1",
+          "plant_set": "set-1",
+          "plants": 2
+        },
+        {
+          "id": "B",
+          "revision": 1,
+          "survey_id": "S2",
+          "at": "2026-12-14T10:00:00+09:00",
+          "fruit_count": 128,
+          "crop": "tomato",
+          "cycle": "c1",
+          "method": "eye",
+          "method_version": "1",
+          "plant_set": "set-1",
+          "plants": 2
+        },
+        {
+          "id": "C",
+          "revision": 1,
+          "survey_id": "S1",
+          "at": "2026-12-14T11:00:00+09:00",
+          "fruit_count": 132,
+          "crop": "tomato",
+          "cycle": "c1",
+          "method": "eye",
+          "method_version": "1",
+          "plant_set": "set-1",
+          "plants": 2
+        },
+        {
+          "id": "E",
+          "revision": 1,
+          "survey_id": "S3",
+          "at": "2026-12-14T10:30:00+09:00",
+          "fruit_count": 131,
+          "crop": "tomato",
+          "cycle": "c1",
+          "method": "eye",
+          "method_version": "1",
+          "plant_set": "set-1",
+          "plants": 2
+        }
+      ],
+      "resolution": {
+        "survey_id": "S1",
+        "accepted": "A@1",
+        "rejected": [
+          "C@1"
+        ],
+        "reason": "duplicate_count",
+        "resolved_by": "reviewer"
+      }
+    },
+    "expected": {
+      "rules": "0.4.0",
+      "mode": "strict",
+      "plot": "tomato-a",
+      "fruit": {
+        "change": null,
+        "reason": "survey_order_uncertain",
+        "evidence": [
+          "A@1",
+          "B@1",
+          "C@1",
+          "E@1"
+        ]
+      },
+      "harvest": {
+        "confirmed_kg": null,
+        "reason": "not_received",
+        "included": [],
+        "excluded": []
+      },
+      "checks": [
+        "verify_survey_time",
+        "request_harvest_report"
+      ]
+    }
+  },
+  {
+    "name": "overlap crosses the previous survey boundary",
+    "input": {
+      "plot": "tomato-a",
+      "observations": [
+        {
+          "id": "A",
+          "revision": 1,
+          "survey_id": "S1",
+          "at": "2026-12-14T09:00:00+09:00",
+          "fruit_count": 112,
+          "crop": "tomato",
+          "cycle": "c1",
+          "method": "eye",
+          "method_version": "1",
+          "plant_set": "set-1",
+          "plants": 2
+        },
+        {
+          "id": "B",
+          "revision": 1,
+          "survey_id": "S2",
+          "at": "2026-12-14T10:00:00+09:00",
+          "fruit_count": 128,
+          "crop": "tomato",
+          "cycle": "c1",
+          "method": "eye",
+          "method_version": "1",
+          "plant_set": "set-1",
+          "plants": 2
+        },
+        {
+          "id": "C",
+          "revision": 1,
+          "survey_id": "S1",
+          "at": "2026-12-14T11:00:00+09:00",
+          "fruit_count": 132,
+          "crop": "tomato",
+          "cycle": "c1",
+          "method": "eye",
+          "method_version": "1",
+          "plant_set": "set-1",
+          "plants": 2
+        },
+        {
+          "id": "F",
+          "revision": 1,
+          "survey_id": "S4",
+          "at": "2026-12-14T12:00:00+09:00",
+          "fruit_count": 145,
+          "crop": "tomato",
+          "cycle": "c1",
+          "method": "eye",
+          "method_version": "1",
+          "plant_set": "set-1",
+          "plants": 2
+        }
+      ]
+    },
+    "expected": {
+      "rules": "0.4.0",
+      "mode": "strict",
+      "plot": "tomato-a",
+      "fruit": {
+        "change": null,
+        "reason": "survey_order_uncertain",
+        "evidence": [
+          "A@1",
+          "B@1",
+          "C@1",
+          "F@1"
+        ]
+      },
+      "harvest": {
+        "confirmed_kg": null,
+        "reason": "not_received",
+        "included": [],
+        "excluded": []
+      },
+      "checks": [
+        "verify_survey_time",
+        "request_harvest_report"
+      ]
+    }
+  },
+  {
+    "name": "old overlap cannot affect two later surveys",
+    "input": {
+      "plot": "tomato-a",
+      "observations": [
+        {
+          "id": "A",
+          "revision": 1,
+          "survey_id": "S1",
+          "at": "2026-12-14T09:00:00+09:00",
+          "fruit_count": 112,
+          "crop": "tomato",
+          "cycle": "c1",
+          "method": "eye",
+          "method_version": "1",
+          "plant_set": "set-1",
+          "plants": 2
+        },
+        {
+          "id": "B",
+          "revision": 1,
+          "survey_id": "S2",
+          "at": "2026-12-14T10:00:00+09:00",
+          "fruit_count": 128,
+          "crop": "tomato",
+          "cycle": "c1",
+          "method": "eye",
+          "method_version": "1",
+          "plant_set": "set-1",
+          "plants": 2
+        },
+        {
+          "id": "C",
+          "revision": 1,
+          "survey_id": "S1",
+          "at": "2026-12-14T11:00:00+09:00",
+          "fruit_count": 132,
+          "crop": "tomato",
+          "cycle": "c1",
+          "method": "eye",
+          "method_version": "1",
+          "plant_set": "set-1",
+          "plants": 2
+        },
+        {
+          "id": "F",
+          "revision": 1,
+          "survey_id": "S4",
+          "at": "2026-12-14T12:00:00+09:00",
+          "fruit_count": 145,
+          "crop": "tomato",
+          "cycle": "c1",
+          "method": "eye",
+          "method_version": "1",
+          "plant_set": "set-1",
+          "plants": 2
+        },
+        {
+          "id": "G",
+          "revision": 1,
+          "survey_id": "S5",
+          "at": "2026-12-14T13:00:00+09:00",
+          "fruit_count": 140,
+          "crop": "tomato",
+          "cycle": "c1",
+          "method": "eye",
+          "method_version": "1",
+          "plant_set": "set-1",
+          "plants": 2
+        }
+      ]
+    },
+    "expected": {
+      "rules": "0.4.0",
+      "mode": "strict",
+      "plot": "tomato-a",
+      "fruit": {
+        "change": -5,
+        "reason": "comparable",
+        "evidence": [
+          "F@1",
+          "G@1"
+        ]
+      },
+      "harvest": {
+        "confirmed_kg": null,
+        "reason": "not_received",
+        "included": [],
+        "excluded": []
+      },
+      "checks": [
+        "request_harvest_report"
+      ]
+    }
+  },
+  {
+    "name": "a rejected count inside an earlier survey",
+    "input": {
+      "plot": "tomato-a",
+      "observations": [
+        {
+          "id": "A",
+          "revision": 1,
+          "survey_id": "S1",
+          "at": "2026-12-14T09:00:00+09:00",
+          "fruit_count": 112,
+          "crop": "tomato",
+          "cycle": "c1",
+          "method": "eye",
+          "method_version": "1",
+          "plant_set": "set-1",
+          "plants": 2
+        },
+        {
+          "id": "B",
+          "revision": 1,
+          "survey_id": "S2",
+          "at": "2026-12-14T10:00:00+09:00",
+          "fruit_count": 128,
+          "crop": "tomato",
+          "cycle": "c1",
+          "method": "eye",
+          "method_version": "1",
+          "plant_set": "set-1",
+          "plants": 2
+        },
+        {
+          "id": "C",
+          "revision": 1,
+          "survey_id": "S1",
+          "at": "2026-12-14T09:59:00+09:00",
+          "fruit_count": 132,
+          "crop": "tomato",
+          "cycle": "c1",
+          "method": "eye",
+          "method_version": "1",
+          "plant_set": "set-1",
+          "plants": 2
+        }
+      ],
+      "resolution": {
+        "survey_id": "S1",
+        "accepted": "A@1",
+        "rejected": [
+          "C@1"
+        ],
+        "reason": "duplicate_count",
+        "resolved_by": "reviewer"
+      }
+    },
+    "expected": {
+      "rules": "0.4.0",
+      "mode": "strict",
+      "plot": "tomato-a",
+      "fruit": {
+        "change": 16,
+        "reason": "comparable",
+        "evidence": [
+          "A@1",
+          "B@1"
+        ],
+        "resolution": {
+          "survey_id": "S1",
+          "accepted": "A@1",
+          "rejected": [
+            "C@1"
+          ],
+          "reason": "duplicate_count",
+          "resolved_by": "reviewer"
+        }
+      },
+      "harvest": {
+        "confirmed_kg": null,
+        "reason": "not_received",
+        "included": [],
+        "excluded": []
+      },
+      "checks": [
+        "request_harvest_report"
+      ]
+    }
+  },
+  {
+    "name": "agreed survey instants resolve the overlap",
+    "input": {
+      "plot": "tomato-a",
+      "observations": [
+        {
+          "id": "A",
+          "revision": 1,
+          "survey_id": "S1",
+          "at": "2026-12-14T09:00:00+09:00",
+          "fruit_count": 112,
+          "crop": "tomato",
+          "cycle": "c1",
+          "method": "eye",
+          "method_version": "1",
+          "plant_set": "set-1",
+          "plants": 2,
+          "survey_at": "2026-12-14T09:00:00+09:00"
+        },
+        {
+          "id": "B",
+          "revision": 1,
+          "survey_id": "S2",
+          "at": "2026-12-14T10:00:00+09:00",
+          "fruit_count": 128,
+          "crop": "tomato",
+          "cycle": "c1",
+          "method": "eye",
+          "method_version": "1",
+          "plant_set": "set-1",
+          "plants": 2,
+          "survey_at": "2026-12-14T10:00:00+09:00"
+        },
+        {
+          "id": "C",
+          "revision": 1,
+          "survey_id": "S1",
+          "at": "2026-12-14T11:00:00+09:00",
+          "fruit_count": 132,
+          "crop": "tomato",
+          "cycle": "c1",
+          "method": "eye",
+          "method_version": "1",
+          "plant_set": "set-1",
+          "plants": 2,
+          "survey_at": "2026-12-14T00:00:00.000000Z"
+        }
+      ],
+      "resolution": {
+        "survey_id": "S1",
+        "accepted": "A@1",
+        "rejected": [
+          "C@1"
+        ],
+        "reason": "duplicate_count",
+        "resolved_by": "reviewer"
+      }
+    },
+    "expected": {
+      "rules": "0.4.0",
+      "mode": "strict",
+      "plot": "tomato-a",
+      "fruit": {
+        "change": 16,
+        "reason": "comparable",
+        "evidence": [
+          "A@1",
+          "B@1"
+        ],
+        "resolution": {
+          "survey_id": "S1",
+          "accepted": "A@1",
+          "rejected": [
+            "C@1"
+          ],
+          "reason": "duplicate_count",
+          "resolved_by": "reviewer"
+        }
+      },
+      "harvest": {
+        "confirmed_kg": null,
+        "reason": "not_received",
+        "included": [],
+        "excluded": []
+      },
+      "checks": [
+        "request_harvest_report"
+      ]
+    }
+  },
+  {
+    "name": "survey references determine order independently of capture",
+    "input": {
+      "plot": "tomato-a",
+      "observations": [
+        {
+          "id": "A",
+          "revision": 1,
+          "survey_id": "S1",
+          "at": "2026-12-14T09:00:00+09:00",
+          "fruit_count": 112,
+          "crop": "tomato",
+          "cycle": "c1",
+          "method": "eye",
+          "method_version": "1",
+          "plant_set": "set-1",
+          "plants": 2,
+          "survey_at": "2026-12-14T10:30:00+09:00"
+        },
+        {
+          "id": "B",
+          "revision": 1,
+          "survey_id": "S2",
+          "at": "2026-12-14T10:00:00+09:00",
+          "fruit_count": 128,
+          "crop": "tomato",
+          "cycle": "c1",
+          "method": "eye",
+          "method_version": "1",
+          "plant_set": "set-1",
+          "plants": 2,
+          "survey_at": "2026-12-14T10:00:00+09:00"
+        }
+      ]
+    },
+    "expected": {
+      "rules": "0.4.0",
+      "mode": "strict",
+      "plot": "tomato-a",
+      "fruit": {
+        "change": -16,
+        "reason": "comparable",
+        "evidence": [
+          "B@1",
+          "A@1"
+        ]
+      },
+      "harvest": {
+        "confirmed_kg": null,
+        "reason": "not_received",
+        "included": [],
+        "excluded": []
+      },
+      "checks": [
+        "request_harvest_report"
+      ]
+    }
+  },
+  {
+    "name": "missing survey reference",
+    "input": {
+      "plot": "tomato-a",
+      "observations": [
+        {
+          "id": "A",
+          "revision": 1,
+          "survey_id": "S1",
+          "at": "2026-12-14T09:00:00+09:00",
+          "fruit_count": 112,
+          "crop": "tomato",
+          "cycle": "c1",
+          "method": "eye",
+          "method_version": "1",
+          "plant_set": "set-1",
+          "plants": 2,
+          "survey_at": "2026-12-14T09:00:00+09:00"
+        },
+        {
+          "id": "B",
+          "revision": 1,
+          "survey_id": "S2",
+          "at": "2026-12-14T10:00:00+09:00",
+          "fruit_count": 128,
+          "crop": "tomato",
+          "cycle": "c1",
+          "method": "eye",
+          "method_version": "1",
+          "plant_set": "set-1",
+          "plants": 2
+        },
+        {
+          "id": "C",
+          "revision": 1,
+          "survey_id": "S1",
+          "at": "2026-12-14T11:00:00+09:00",
+          "fruit_count": 132,
+          "crop": "tomato",
+          "cycle": "c1",
+          "method": "eye",
+          "method_version": "1",
+          "plant_set": "set-1",
+          "plants": 2,
+          "survey_at": "2026-12-14T00:00:00.000000Z"
+        }
+      ]
+    },
+    "expected": {
+      "rules": "0.4.0",
+      "mode": "strict",
+      "plot": "tomato-a",
+      "fruit": {
+        "change": null,
+        "reason": "survey_time_conflict",
+        "evidence": [
+          "B@1"
+        ]
+      },
+      "harvest": {
+        "confirmed_kg": null,
+        "reason": "not_received",
+        "included": [],
+        "excluded": []
+      },
+      "checks": [
+        "verify_survey_time",
+        "request_harvest_report"
+      ]
+    }
+  },
+  {
+    "name": "inconsistent survey references",
+    "input": {
+      "plot": "tomato-a",
+      "observations": [
+        {
+          "id": "A",
+          "revision": 1,
+          "survey_id": "S1",
+          "at": "2026-12-14T09:00:00+09:00",
+          "fruit_count": 112,
+          "crop": "tomato",
+          "cycle": "c1",
+          "method": "eye",
+          "method_version": "1",
+          "plant_set": "set-1",
+          "plants": 2,
+          "survey_at": "2026-12-14T09:00:00+09:00"
+        },
+        {
+          "id": "B",
+          "revision": 1,
+          "survey_id": "S2",
+          "at": "2026-12-14T10:00:00+09:00",
+          "fruit_count": 128,
+          "crop": "tomato",
+          "cycle": "c1",
+          "method": "eye",
+          "method_version": "1",
+          "plant_set": "set-1",
+          "plants": 2,
+          "survey_at": "2026-12-14T10:00:00+09:00"
+        },
+        {
+          "id": "C",
+          "revision": 1,
+          "survey_id": "S1",
+          "at": "2026-12-14T11:00:00+09:00",
+          "fruit_count": 132,
+          "crop": "tomato",
+          "cycle": "c1",
+          "method": "eye",
+          "method_version": "1",
+          "plant_set": "set-1",
+          "plants": 2,
+          "survey_at": "2026-12-14T09:01:00+09:00"
+        }
+      ]
+    },
+    "expected": {
+      "rules": "0.4.0",
+      "mode": "strict",
+      "plot": "tomato-a",
+      "fruit": {
+        "change": null,
+        "reason": "survey_time_conflict",
+        "evidence": [
+          "A@1",
+          "C@1"
+        ]
+      },
+      "harvest": {
+        "confirmed_kg": null,
+        "reason": "not_received",
+        "included": [],
+        "excluded": []
+      },
+      "checks": [
+        "verify_survey_time",
+        "request_harvest_report"
+      ]
+    }
+  },
+  {
+    "name": "impossible survey date",
+    "input": {
+      "plot": "tomato-a",
+      "observations": [
+        {
+          "id": "A",
+          "revision": 1,
+          "survey_id": "S1",
+          "at": "2026-12-14T09:00:00+09:00",
+          "fruit_count": 112,
+          "crop": "tomato",
+          "cycle": "c1",
+          "method": "eye",
+          "method_version": "1",
+          "plant_set": "set-1",
+          "plants": 2,
+          "survey_at": "2026-02-29T01:00:00Z"
+        },
+        {
+          "id": "B",
+          "revision": 1,
+          "survey_id": "S2",
+          "at": "2026-12-14T10:00:00+09:00",
+          "fruit_count": 128,
+          "crop": "tomato",
+          "cycle": "c1",
+          "method": "eye",
+          "method_version": "1",
+          "plant_set": "set-1",
+          "plants": 2,
+          "survey_at": "2026-12-14T10:00:00+09:00"
+        }
+      ]
+    },
+    "expected": {
+      "rules": "0.4.0",
+      "mode": "strict",
+      "plot": "tomato-a",
+      "fruit": {
+        "change": null,
+        "reason": "invalid_observation",
+        "evidence": [
+          "A@1"
+        ]
+      },
+      "harvest": {
+        "confirmed_kg": null,
+        "reason": "not_received",
+        "included": [],
+        "excluded": []
+      },
+      "checks": [
+        "review_observations",
+        "request_harvest_report"
+      ]
+    }
+  },
+  {
+    "name": "reference needs a survey id",
+    "input": {
+      "plot": "tomato-a",
+      "observations": [
+        {
+          "id": "A",
+          "revision": 1,
+          "at": "2026-12-14T09:00:00+09:00",
+          "fruit_count": 112,
+          "crop": "tomato",
+          "cycle": "c1",
+          "method": "eye",
+          "method_version": "1",
+          "plant_set": "set-1",
+          "plants": 2,
+          "survey_at": "2026-12-14T09:00:00+09:00"
+        },
+        {
+          "id": "B",
+          "revision": 1,
+          "survey_id": "S2",
+          "at": "2026-12-14T10:00:00+09:00",
+          "fruit_count": 128,
+          "crop": "tomato",
+          "cycle": "c1",
+          "method": "eye",
+          "method_version": "1",
+          "plant_set": "set-1",
+          "plants": 2,
+          "survey_at": "2026-12-14T10:00:00+09:00"
+        }
+      ]
+    },
+    "expected": {
+      "rules": "0.4.0",
+      "mode": "strict",
+      "plot": "tomato-a",
+      "fruit": {
+        "change": null,
+        "reason": "invalid_observation",
+        "evidence": [
+          "A@1"
+        ]
+      },
+      "harvest": {
+        "confirmed_kg": null,
+        "reason": "not_received",
+        "included": [],
+        "excluded": []
+      },
+      "checks": [
+        "review_observations",
+        "request_harvest_report"
+      ]
+    },
+    "input_schema_valid": false
+  },
+  {
+    "name": "different survey references for same revision",
+    "input": {
+      "plot": "tomato-a",
+      "observations": [
+        {
+          "id": "A",
+          "revision": 1,
+          "survey_id": "S1",
+          "at": "2026-12-14T09:00:00+09:00",
+          "fruit_count": 112,
+          "crop": "tomato",
+          "cycle": "c1",
+          "method": "eye",
+          "method_version": "1",
+          "plant_set": "set-1",
+          "plants": 2,
+          "survey_at": "2026-12-14T09:00:00+09:00"
+        },
+        {
+          "id": "A",
+          "revision": 1,
+          "survey_id": "S1",
+          "at": "2026-12-14T09:00:00+09:00",
+          "fruit_count": 112,
+          "crop": "tomato",
+          "cycle": "c1",
+          "method": "eye",
+          "method_version": "1",
+          "plant_set": "set-1",
+          "plants": 2,
+          "survey_at": "2026-12-14T10:00:00+09:00"
+        },
+        {
+          "id": "B",
+          "revision": 1,
+          "survey_id": "S2",
+          "at": "2026-12-14T10:00:00+09:00",
+          "fruit_count": 128,
+          "crop": "tomato",
+          "cycle": "c1",
+          "method": "eye",
+          "method_version": "1",
+          "plant_set": "set-1",
+          "plants": 2,
+          "survey_at": "2026-12-14T10:00:00+09:00"
+        }
+      ]
+    },
+    "expected": {
+      "rules": "0.4.0",
+      "mode": "strict",
+      "plot": "tomato-a",
+      "fruit": {
+        "change": null,
+        "reason": "revision_conflict",
+        "evidence": [
+          "A@1"
+        ]
+      },
+      "harvest": {
+        "confirmed_kg": null,
+        "reason": "not_received",
+        "included": [],
+        "excluded": []
+      },
+      "checks": [
+        "review_observations",
+        "request_harvest_report"
+      ]
+    }
+  },
+  {
+    "name": "tied reference instants do not break ties",
+    "input": {
+      "plot": "tomato-a",
+      "observations": [
+        {
+          "id": "A",
+          "revision": 1,
+          "survey_id": "S1",
+          "at": "2026-12-14T09:00:00+09:00",
+          "fruit_count": 112,
+          "crop": "tomato",
+          "cycle": "c1",
+          "method": "eye",
+          "method_version": "1",
+          "plant_set": "set-1",
+          "plants": 2,
+          "survey_at": "2026-12-14T09:00:00+09:00"
+        },
+        {
+          "id": "B",
+          "revision": 1,
+          "survey_id": "S2",
+          "at": "2026-12-14T10:00:00+09:00",
+          "fruit_count": 128,
+          "crop": "tomato",
+          "cycle": "c1",
+          "method": "eye",
+          "method_version": "1",
+          "plant_set": "set-1",
+          "plants": 2,
+          "survey_at": "2026-12-14T09:00:00+09:00"
+        }
+      ]
+    },
+    "expected": {
+      "rules": "0.4.0",
+      "mode": "strict",
+      "plot": "tomato-a",
+      "fruit": {
+        "change": null,
+        "reason": "ambiguous_observation",
+        "evidence": [
+          "A@1",
+          "B@1"
+        ]
+      },
+      "harvest": {
+        "confirmed_kg": null,
+        "reason": "not_received",
+        "included": [],
+        "excluded": []
+      },
+      "checks": [
+        "verify_observation",
+        "request_harvest_report"
+      ]
+    }
+  },
+  {
+    "name": "reviews are returned in survey order",
+    "input": {
+      "plot": "tomato-a",
+      "observations": [
+        {
+          "id": "A",
+          "revision": 1,
+          "survey_id": "S1",
+          "at": "2026-12-14T09:00:00+09:00",
+          "fruit_count": 112,
+          "crop": "tomato",
+          "cycle": "c1",
+          "method": "eye",
+          "method_version": "1",
+          "plant_set": "set-1",
+          "plants": 2
+        },
+        {
+          "id": "B",
+          "revision": 1,
+          "survey_id": "S2",
+          "at": "2026-12-14T10:00:00+09:00",
+          "fruit_count": 128,
+          "crop": "tomato",
+          "cycle": "c1",
+          "method": "eye",
+          "method_version": "1",
+          "plant_set": "set-1",
+          "plants": 2
+        },
+        {
+          "id": "C",
+          "revision": 1,
+          "survey_id": "S1",
+          "at": "2026-12-14T09:00:00+09:00",
+          "fruit_count": 132,
+          "crop": "tomato",
+          "cycle": "c1",
+          "method": "eye",
+          "method_version": "1",
+          "plant_set": "set-1",
+          "plants": 2
+        },
+        {
+          "id": "D",
+          "revision": 1,
+          "survey_id": "S2",
+          "at": "2026-12-14T10:01:00+09:00",
+          "fruit_count": 120,
+          "crop": "tomato",
+          "cycle": "c1",
+          "method": "eye",
+          "method_version": "1",
+          "plant_set": "set-1",
+          "plants": 2
+        }
+      ],
+      "resolution": [
+        {
+          "survey_id": "S2",
+          "accepted": "B@1",
+          "rejected": [
+            "D@1"
+          ],
+          "reason": "duplicate_count",
+          "resolved_by": "reviewer"
+        },
+        {
+          "survey_id": "S1",
+          "accepted": "A@1",
+          "rejected": [
+            "C@1"
+          ],
+          "reason": "duplicate_count",
+          "resolved_by": "reviewer"
+        }
+      ]
+    },
+    "expected": {
+      "rules": "0.4.0",
+      "mode": "strict",
+      "plot": "tomato-a",
+      "fruit": {
+        "change": 16,
+        "reason": "comparable",
+        "evidence": [
+          "A@1",
+          "B@1"
+        ],
+        "resolution": [
+          {
+            "survey_id": "S1",
+            "accepted": "A@1",
+            "rejected": [
+              "C@1"
+            ],
+            "reason": "duplicate_count",
+            "resolved_by": "reviewer"
+          },
+          {
+            "survey_id": "S2",
+            "accepted": "B@1",
+            "rejected": [
+              "D@1"
+            ],
+            "reason": "duplicate_count",
+            "resolved_by": "reviewer"
+          }
+        ]
+      },
+      "harvest": {
+        "confirmed_kg": null,
+        "reason": "not_received",
+        "included": [],
+        "excluded": []
+      },
+      "checks": [
+        "request_harvest_report"
+      ]
+    }
+  },
+  {
+    "name": "one review cannot settle two surveys",
+    "input": {
+      "plot": "tomato-a",
+      "observations": [
+        {
+          "id": "A",
+          "revision": 1,
+          "survey_id": "S1",
+          "at": "2026-12-14T09:00:00+09:00",
+          "fruit_count": 112,
+          "crop": "tomato",
+          "cycle": "c1",
+          "method": "eye",
+          "method_version": "1",
+          "plant_set": "set-1",
+          "plants": 2
+        },
+        {
+          "id": "B",
+          "revision": 1,
+          "survey_id": "S2",
+          "at": "2026-12-14T10:00:00+09:00",
+          "fruit_count": 128,
+          "crop": "tomato",
+          "cycle": "c1",
+          "method": "eye",
+          "method_version": "1",
+          "plant_set": "set-1",
+          "plants": 2
+        },
+        {
+          "id": "C",
+          "revision": 1,
+          "survey_id": "S1",
+          "at": "2026-12-14T09:00:00+09:00",
+          "fruit_count": 132,
+          "crop": "tomato",
+          "cycle": "c1",
+          "method": "eye",
+          "method_version": "1",
+          "plant_set": "set-1",
+          "plants": 2
+        },
+        {
+          "id": "D",
+          "revision": 1,
+          "survey_id": "S2",
+          "at": "2026-12-14T10:01:00+09:00",
+          "fruit_count": 120,
+          "crop": "tomato",
+          "cycle": "c1",
+          "method": "eye",
+          "method_version": "1",
+          "plant_set": "set-1",
+          "plants": 2
+        }
+      ],
+      "resolution": [
+        {
+          "survey_id": "S1",
+          "accepted": "A@1",
+          "rejected": [
+            "C@1"
+          ],
+          "reason": "duplicate_count",
+          "resolved_by": "reviewer"
+        }
+      ]
+    },
+    "expected": {
+      "rules": "0.4.0",
+      "mode": "strict",
+      "plot": "tomato-a",
+      "fruit": {
+        "change": null,
+        "reason": "ambiguous_observation",
+        "evidence": [
+          "A@1",
+          "B@1",
+          "D@1"
+        ],
+        "resolution": [
+          {
+            "survey_id": "S1",
+            "accepted": "A@1",
+            "rejected": [
+              "C@1"
+            ],
+            "reason": "duplicate_count",
+            "resolved_by": "reviewer"
+          }
+        ]
+      },
+      "harvest": {
+        "confirmed_kg": null,
+        "reason": "not_received",
+        "included": [],
+        "excluded": []
+      },
+      "checks": [
+        "verify_observation",
+        "request_harvest_report"
+      ]
+    }
+  },
+  {
+    "name": "stale second choice prevents partial application",
+    "input": {
+      "plot": "tomato-a",
+      "observations": [
+        {
+          "id": "A",
+          "revision": 1,
+          "survey_id": "S1",
+          "at": "2026-12-14T09:00:00+09:00",
+          "fruit_count": 112,
+          "crop": "tomato",
+          "cycle": "c1",
+          "method": "eye",
+          "method_version": "1",
+          "plant_set": "set-1",
+          "plants": 2
+        },
+        {
+          "id": "B",
+          "revision": 1,
+          "survey_id": "S2",
+          "at": "2026-12-14T10:00:00+09:00",
+          "fruit_count": 128,
+          "crop": "tomato",
+          "cycle": "c1",
+          "method": "eye",
+          "method_version": "1",
+          "plant_set": "set-1",
+          "plants": 2
+        },
+        {
+          "id": "C",
+          "revision": 1,
+          "survey_id": "S1",
+          "at": "2026-12-14T09:00:00+09:00",
+          "fruit_count": 132,
+          "crop": "tomato",
+          "cycle": "c1",
+          "method": "eye",
+          "method_version": "1",
+          "plant_set": "set-1",
+          "plants": 2
+        },
+        {
+          "id": "D",
+          "revision": 1,
+          "survey_id": "S2",
+          "at": "2026-12-14T10:01:00+09:00",
+          "fruit_count": 120,
+          "crop": "tomato",
+          "cycle": "c1",
+          "method": "eye",
+          "method_version": "1",
+          "plant_set": "set-1",
+          "plants": 2
+        }
+      ],
+      "resolution": [
+        {
+          "survey_id": "S1",
+          "accepted": "A@1",
+          "rejected": [
+            "C@1"
+          ],
+          "reason": "duplicate_count",
+          "resolved_by": "reviewer"
+        },
+        {
+          "survey_id": "S2",
+          "accepted": "B@1",
+          "rejected": [
+            "D@2"
+          ],
+          "reason": "duplicate_count",
+          "resolved_by": "reviewer"
+        }
+      ]
+    },
+    "expected": {
+      "rules": "0.4.0",
+      "mode": "strict",
+      "plot": "tomato-a",
+      "fruit": {
+        "change": null,
+        "reason": "invalid_resolution",
+        "evidence": [
+          "A@1",
+          "B@1",
+          "C@1",
+          "D@1"
+        ]
+      },
+      "harvest": {
+        "confirmed_kg": null,
+        "reason": "not_received",
+        "included": [],
+        "excluded": []
+      },
+      "checks": [
+        "review_resolution",
+        "request_harvest_report"
+      ]
+    }
+  },
+  {
+    "name": "same survey twice",
+    "input": {
+      "plot": "tomato-a",
+      "observations": [
+        {
+          "id": "A",
+          "revision": 1,
+          "survey_id": "S1",
+          "at": "2026-12-14T09:00:00+09:00",
+          "fruit_count": 112,
+          "crop": "tomato",
+          "cycle": "c1",
+          "method": "eye",
+          "method_version": "1",
+          "plant_set": "set-1",
+          "plants": 2
+        },
+        {
+          "id": "B",
+          "revision": 1,
+          "survey_id": "S2",
+          "at": "2026-12-14T10:00:00+09:00",
+          "fruit_count": 128,
+          "crop": "tomato",
+          "cycle": "c1",
+          "method": "eye",
+          "method_version": "1",
+          "plant_set": "set-1",
+          "plants": 2
+        },
+        {
+          "id": "C",
+          "revision": 1,
+          "survey_id": "S1",
+          "at": "2026-12-14T09:00:00+09:00",
+          "fruit_count": 132,
+          "crop": "tomato",
+          "cycle": "c1",
+          "method": "eye",
+          "method_version": "1",
+          "plant_set": "set-1",
+          "plants": 2
+        },
+        {
+          "id": "D",
+          "revision": 1,
+          "survey_id": "S2",
+          "at": "2026-12-14T10:01:00+09:00",
+          "fruit_count": 120,
+          "crop": "tomato",
+          "cycle": "c1",
+          "method": "eye",
+          "method_version": "1",
+          "plant_set": "set-1",
+          "plants": 2
+        }
+      ],
+      "resolution": [
+        {
+          "survey_id": "S1",
+          "accepted": "A@1",
+          "rejected": [
+            "C@1"
+          ],
+          "reason": "duplicate_count",
+          "resolved_by": "reviewer"
+        },
+        {
+          "survey_id": "S1",
+          "accepted": "A@1",
+          "rejected": [
+            "C@1"
+          ],
+          "reason": "duplicate_count",
+          "resolved_by": "reviewer"
+        }
+      ]
+    },
+    "expected": {
+      "rules": "0.4.0",
+      "mode": "strict",
+      "plot": "tomato-a",
+      "fruit": {
+        "change": null,
+        "reason": "invalid_resolution",
+        "evidence": [
+          "A@1",
+          "B@1",
+          "C@1",
+          "D@1"
+        ]
+      },
+      "harvest": {
+        "confirmed_kg": null,
+        "reason": "not_received",
+        "included": [],
+        "excluded": []
+      },
+      "checks": [
+        "review_resolution",
+        "request_harvest_report"
+      ]
+    },
+    "input_schema_valid": false
+  },
+  {
+    "name": "empty review list",
+    "input": {
+      "plot": "tomato-a",
+      "observations": [
+        {
+          "id": "A",
+          "revision": 1,
+          "survey_id": "S1",
+          "at": "2026-12-14T09:00:00+09:00",
+          "fruit_count": 112,
+          "crop": "tomato",
+          "cycle": "c1",
+          "method": "eye",
+          "method_version": "1",
+          "plant_set": "set-1",
+          "plants": 2
+        },
+        {
+          "id": "B",
+          "revision": 1,
+          "survey_id": "S2",
+          "at": "2026-12-14T10:00:00+09:00",
+          "fruit_count": 128,
+          "crop": "tomato",
+          "cycle": "c1",
+          "method": "eye",
+          "method_version": "1",
+          "plant_set": "set-1",
+          "plants": 2
+        }
+      ],
+      "resolution": []
+    },
+    "expected": {
+      "rules": "0.4.0",
+      "mode": "strict",
+      "plot": "tomato-a",
+      "fruit": {
+        "change": null,
+        "reason": "invalid_resolution",
+        "evidence": [
+          "A@1",
+          "B@1"
+        ]
+      },
+      "harvest": {
+        "confirmed_kg": null,
+        "reason": "not_received",
+        "included": [],
+        "excluded": []
+      },
+      "checks": [
+        "review_resolution",
+        "request_harvest_report"
+      ]
+    },
+    "input_schema_valid": false
+  },
+  {
+    "name": "three choices with a repeated survey are invalid",
+    "input": {
+      "plot": "tomato-a",
+      "observations": [
+        {
+          "id": "A",
+          "revision": 1,
+          "survey_id": "S1",
+          "at": "2026-12-14T09:00:00+09:00",
+          "fruit_count": 112,
+          "crop": "tomato",
+          "cycle": "c1",
+          "method": "eye",
+          "method_version": "1",
+          "plant_set": "set-1",
+          "plants": 2
+        },
+        {
+          "id": "B",
+          "revision": 1,
+          "survey_id": "S2",
+          "at": "2026-12-14T10:00:00+09:00",
+          "fruit_count": 128,
+          "crop": "tomato",
+          "cycle": "c1",
+          "method": "eye",
+          "method_version": "1",
+          "plant_set": "set-1",
+          "plants": 2
+        },
+        {
+          "id": "C",
+          "revision": 1,
+          "survey_id": "S1",
+          "at": "2026-12-14T09:00:00+09:00",
+          "fruit_count": 132,
+          "crop": "tomato",
+          "cycle": "c1",
+          "method": "eye",
+          "method_version": "1",
+          "plant_set": "set-1",
+          "plants": 2
+        },
+        {
+          "id": "D",
+          "revision": 1,
+          "survey_id": "S2",
+          "at": "2026-12-14T10:01:00+09:00",
+          "fruit_count": 120,
+          "crop": "tomato",
+          "cycle": "c1",
+          "method": "eye",
+          "method_version": "1",
+          "plant_set": "set-1",
+          "plants": 2
+        }
+      ],
+      "resolution": [
+        {
+          "survey_id": "S2",
+          "accepted": "B@1",
+          "rejected": [
+            "D@1"
+          ],
+          "reason": "duplicate_count",
+          "resolved_by": "reviewer"
+        },
+        {
+          "survey_id": "S1",
+          "accepted": "A@1",
+          "rejected": [
+            "C@1"
+          ],
+          "reason": "duplicate_count",
+          "resolved_by": "reviewer"
+        },
+        {
+          "survey_id": "S1",
+          "accepted": "A@1",
+          "rejected": [
+            "C@1"
+          ],
+          "reason": "duplicate_count",
+          "resolved_by": "reviewer"
+        }
+      ]
+    },
+    "expected": {
+      "rules": "0.4.0",
+      "mode": "strict",
+      "plot": "tomato-a",
+      "fruit": {
+        "change": null,
+        "reason": "invalid_resolution",
+        "evidence": [
+          "A@1",
+          "B@1",
+          "C@1",
+          "D@1"
+        ]
+      },
+      "harvest": {
+        "confirmed_kg": null,
+        "reason": "not_received",
+        "included": [],
+        "excluded": []
+      },
+      "checks": [
+        "review_resolution",
+        "request_harvest_report"
+      ]
+    },
+    "input_schema_valid": false
+  },
+  {
+    "name": "fixed members ignore ordering on replay",
+    "input": {
+      "plot": "tomato-a",
+      "observations": [
+        {
+          "id": "A",
+          "revision": 1,
+          "survey_id": "S1",
+          "at": "2026-12-14T09:00:00+09:00",
+          "fruit_count": 112,
+          "crop": "tomato",
+          "cycle": "c1",
+          "method": "eye",
+          "method_version": "1",
+          "plant_set": "set-1",
+          "plants": 2,
+          "members": [
+            "P",
+            "Q"
+          ]
+        },
+        {
+          "id": "A",
+          "revision": 1,
+          "survey_id": "S1",
+          "at": "2026-12-14T09:00:00+09:00",
+          "fruit_count": 112,
+          "crop": "tomato",
+          "cycle": "c1",
+          "method": "eye",
+          "method_version": "1",
+          "plant_set": "set-1",
+          "plants": 2,
+          "members": [
+            "Q",
+            "P"
+          ]
+        },
+        {
+          "id": "B",
+          "revision": 1,
+          "survey_id": "S2",
+          "at": "2026-12-14T10:00:00+09:00",
+          "fruit_count": 128,
+          "crop": "tomato",
+          "cycle": "c1",
+          "method": "eye",
+          "method_version": "1",
+          "plant_set": "set-1",
+          "plants": 2,
+          "members": [
+            "Q",
+            "P"
+          ]
+        }
+      ]
+    },
+    "expected": {
+      "rules": "0.4.0",
+      "mode": "strict",
+      "plot": "tomato-a",
+      "fruit": {
+        "change": 16,
+        "reason": "comparable",
+        "evidence": [
+          "A@1",
+          "B@1"
+        ]
+      },
+      "harvest": {
+        "confirmed_kg": null,
+        "reason": "not_received",
+        "included": [],
+        "excluded": []
+      },
+      "checks": [
+        "request_harvest_report"
+      ]
+    }
+  },
+  {
+    "name": "reused set with one replacement",
+    "input": {
+      "plot": "tomato-a",
+      "observations": [
+        {
+          "id": "A",
+          "revision": 1,
+          "survey_id": "S1",
+          "at": "2026-12-14T09:00:00+09:00",
+          "fruit_count": 112,
+          "crop": "tomato",
+          "cycle": "c1",
+          "method": "eye",
+          "method_version": "1",
+          "plant_set": "set-1",
+          "plants": 2,
+          "members": [
+            "P",
+            "Q"
+          ]
+        },
+        {
+          "id": "B",
+          "revision": 1,
+          "survey_id": "S2",
+          "at": "2026-12-14T10:00:00+09:00",
+          "fruit_count": 128,
+          "crop": "tomato",
+          "cycle": "c1",
+          "method": "eye",
+          "method_version": "1",
+          "plant_set": "set-1",
+          "plants": 2,
+          "members": [
+            "Q",
+            "R"
+          ]
+        }
+      ]
+    },
+    "expected": {
+      "rules": "0.4.0",
+      "mode": "strict",
+      "plot": "tomato-a",
+      "fruit": {
+        "change": null,
+        "reason": "plants_changed",
+        "evidence": [
+          "A@1",
+          "B@1"
+        ]
+      },
+      "harvest": {
+        "confirmed_kg": null,
+        "reason": "not_received",
+        "included": [],
+        "excluded": []
+      },
+      "checks": [
+        "recount_same_plants",
+        "request_harvest_report"
+      ]
+    }
+  },
+  {
+    "name": "partial member list coverage",
+    "input": {
+      "plot": "tomato-a",
+      "observations": [
+        {
+          "id": "A",
+          "revision": 1,
+          "survey_id": "S1",
+          "at": "2026-12-14T09:00:00+09:00",
+          "fruit_count": 112,
+          "crop": "tomato",
+          "cycle": "c1",
+          "method": "eye",
+          "method_version": "1",
+          "plant_set": "set-1",
+          "plants": 2,
+          "members": [
+            "P",
+            "Q"
+          ]
+        },
+        {
+          "id": "B",
+          "revision": 1,
+          "survey_id": "S2",
+          "at": "2026-12-14T10:00:00+09:00",
+          "fruit_count": 128,
+          "crop": "tomato",
+          "cycle": "c1",
+          "method": "eye",
+          "method_version": "1",
+          "plant_set": "set-1",
+          "plants": 2
+        }
+      ]
+    },
+    "expected": {
+      "rules": "0.4.0",
+      "mode": "strict",
+      "plot": "tomato-a",
+      "fruit": {
+        "change": null,
+        "reason": "conditions_missing",
+        "evidence": [
+          "A@1",
+          "B@1"
+        ]
+      },
+      "harvest": {
+        "confirmed_kg": null,
+        "reason": "not_received",
+        "included": [],
+        "excluded": []
+      },
+      "checks": [
+        "verify_conditions",
+        "request_harvest_report"
+      ]
+    }
+  },
+  {
+    "name": "missing member for declared size",
+    "input": {
+      "plot": "tomato-a",
+      "observations": [
+        {
+          "id": "A",
+          "revision": 1,
+          "survey_id": "S1",
+          "at": "2026-12-14T09:00:00+09:00",
+          "fruit_count": 112,
+          "crop": "tomato",
+          "cycle": "c1",
+          "method": "eye",
+          "method_version": "1",
+          "plant_set": "set-1",
+          "plants": 2,
+          "members": [
+            "P"
+          ]
+        },
+        {
+          "id": "B",
+          "revision": 1,
+          "survey_id": "S2",
+          "at": "2026-12-14T10:00:00+09:00",
+          "fruit_count": 128,
+          "crop": "tomato",
+          "cycle": "c1",
+          "method": "eye",
+          "method_version": "1",
+          "plant_set": "set-1",
+          "plants": 2,
+          "members": [
+            "Q",
+            "P"
+          ]
+        }
+      ]
+    },
+    "expected": {
+      "rules": "0.4.0",
+      "mode": "strict",
+      "plot": "tomato-a",
+      "fruit": {
+        "change": null,
+        "reason": "invalid_observation",
+        "evidence": [
+          "A@1"
+        ]
+      },
+      "harvest": {
+        "confirmed_kg": null,
+        "reason": "not_received",
+        "included": [],
+        "excluded": []
+      },
+      "checks": [
+        "review_observations",
+        "request_harvest_report"
+      ]
+    }
+  },
+  {
+    "name": "duplicate member",
+    "input": {
+      "plot": "tomato-a",
+      "observations": [
+        {
+          "id": "A",
+          "revision": 1,
+          "survey_id": "S1",
+          "at": "2026-12-14T09:00:00+09:00",
+          "fruit_count": 112,
+          "crop": "tomato",
+          "cycle": "c1",
+          "method": "eye",
+          "method_version": "1",
+          "plant_set": "set-1",
+          "plants": 2,
+          "members": [
+            "P",
+            "P"
+          ]
+        },
+        {
+          "id": "B",
+          "revision": 1,
+          "survey_id": "S2",
+          "at": "2026-12-14T10:00:00+09:00",
+          "fruit_count": 128,
+          "crop": "tomato",
+          "cycle": "c1",
+          "method": "eye",
+          "method_version": "1",
+          "plant_set": "set-1",
+          "plants": 2,
+          "members": [
+            "Q",
+            "P"
+          ]
+        }
+      ]
+    },
+    "expected": {
+      "rules": "0.4.0",
+      "mode": "strict",
+      "plot": "tomato-a",
+      "fruit": {
+        "change": null,
+        "reason": "invalid_observation",
+        "evidence": [
+          "A@1"
+        ]
+      },
+      "harvest": {
+        "confirmed_kg": null,
+        "reason": "not_received",
+        "included": [],
+        "excluded": []
+      },
+      "checks": [
+        "review_observations",
+        "request_harvest_report"
+      ]
+    },
+    "input_schema_valid": false
+  },
+  {
+    "name": "conflicting members in a replay",
+    "input": {
+      "plot": "tomato-a",
+      "observations": [
+        {
+          "id": "A",
+          "revision": 1,
+          "survey_id": "S1",
+          "at": "2026-12-14T09:00:00+09:00",
+          "fruit_count": 112,
+          "crop": "tomato",
+          "cycle": "c1",
+          "method": "eye",
+          "method_version": "1",
+          "plant_set": "set-1",
+          "plants": 2,
+          "members": [
+            "P",
+            "Q"
+          ]
+        },
+        {
+          "id": "A",
+          "revision": 1,
+          "survey_id": "S1",
+          "at": "2026-12-14T09:00:00+09:00",
+          "fruit_count": 112,
+          "crop": "tomato",
+          "cycle": "c1",
+          "method": "eye",
+          "method_version": "1",
+          "plant_set": "set-1",
+          "plants": 2,
+          "members": [
+            "Q",
+            "R"
+          ]
+        },
+        {
+          "id": "B",
+          "revision": 1,
+          "survey_id": "S2",
+          "at": "2026-12-14T10:00:00+09:00",
+          "fruit_count": 128,
+          "crop": "tomato",
+          "cycle": "c1",
+          "method": "eye",
+          "method_version": "1",
+          "plant_set": "set-1",
+          "plants": 2,
+          "members": [
+            "Q",
+            "P"
+          ]
+        }
+      ]
+    },
+    "expected": {
+      "rules": "0.4.0",
+      "mode": "strict",
+      "plot": "tomato-a",
+      "fruit": {
+        "change": null,
+        "reason": "revision_conflict",
+        "evidence": [
+          "A@1"
+        ]
+      },
+      "harvest": {
+        "confirmed_kg": null,
+        "reason": "not_received",
+        "included": [],
+        "excluded": []
+      },
+      "checks": [
+        "review_observations",
+        "request_harvest_report"
+      ]
+    }
+  },
+  {
+    "name": "cannot dismiss another cohort",
+    "input": {
+      "plot": "tomato-a",
+      "observations": [
+        {
+          "id": "A",
+          "revision": 1,
+          "survey_id": "S1",
+          "at": "2026-12-14T09:00:00+09:00",
+          "fruit_count": 112,
+          "crop": "tomato",
+          "cycle": "c1",
+          "method": "eye",
+          "method_version": "1",
+          "plant_set": "set-1",
+          "plants": 2,
+          "members": [
+            "P",
+            "Q"
+          ]
+        },
+        {
+          "id": "B",
+          "revision": 1,
+          "survey_id": "S2",
+          "at": "2026-12-14T10:00:00+09:00",
+          "fruit_count": 128,
+          "crop": "tomato",
+          "cycle": "c1",
+          "method": "eye",
+          "method_version": "1",
+          "plant_set": "set-1",
+          "plants": 2,
+          "members": [
+            "Q",
+            "P"
+          ]
+        },
+        {
+          "id": "C",
+          "revision": 1,
+          "survey_id": "S1",
+          "at": "2026-12-14T09:00:00+09:00",
+          "fruit_count": 132,
+          "crop": "tomato",
+          "cycle": "c1",
+          "method": "eye",
+          "method_version": "1",
+          "plant_set": "set-1",
+          "plants": 2,
+          "members": [
+            "P",
+            "R"
+          ]
+        }
+      ],
+      "resolution": {
+        "survey_id": "S1",
+        "accepted": "A@1",
+        "rejected": [
+          "C@1"
+        ],
+        "reason": "duplicate_count",
+        "resolved_by": "reviewer"
+      }
+    },
+    "expected": {
+      "rules": "0.4.0",
+      "mode": "strict",
+      "plot": "tomato-a",
+      "fruit": {
+        "change": null,
+        "reason": "invalid_resolution",
+        "evidence": [
+          "A@1",
+          "B@1",
+          "C@1"
+        ]
+      },
+      "harvest": {
+        "confirmed_kg": null,
+        "reason": "not_received",
+        "included": [],
+        "excluded": []
+      },
+      "checks": [
+        "review_resolution",
+        "request_harvest_report"
+      ]
+    }
+  },
+  {
+    "name": "a historical query requires an upstream snapshot",
+    "input": {
+      "plot": "tomato-a",
+      "observations": [
+        {
+          "id": "A",
+          "revision": 1,
+          "survey_id": "S1",
+          "at": "2026-12-14T09:00:00+09:00",
+          "fruit_count": 112,
+          "crop": "tomato",
+          "cycle": "c1",
+          "method": "eye",
+          "method_version": "1",
+          "plant_set": "set-1",
+          "plants": 2
+        },
+        {
+          "id": "B",
+          "revision": 1,
+          "survey_id": "S2",
+          "at": "2026-12-14T10:00:00+09:00",
+          "fruit_count": 128,
+          "crop": "tomato",
+          "cycle": "c1",
+          "method": "eye",
+          "method_version": "1",
+          "plant_set": "set-1",
+          "plants": 2
+        }
+      ],
+      "as_of": "2026-12-16T00:00:00Z",
+      "harvest_reports": [
+        {
+          "id": "H",
+          "revision": 1,
+          "status": "confirmed",
+          "kg": 30,
+          "recorded_at": "2026-12-15T09:00:00Z"
+        },
+        {
+          "id": "H",
+          "revision": 2,
+          "status": "confirmed",
+          "kg": 28,
+          "recorded_at": "2026-12-18T09:00:00Z"
+        }
+      ]
+    },
+    "expected": {
+      "rules": "0.4.0",
+      "mode": "strict",
+      "plot": "tomato-a",
+      "fruit": {
+        "change": null,
+        "reason": "unsupported_as_of",
+        "evidence": []
+      },
+      "harvest": {
+        "confirmed_kg": null,
+        "reason": "unsupported_as_of",
+        "included": [],
+        "excluded": []
+      },
+      "checks": [
+        "provide_snapshot"
+      ]
+    },
+    "input_schema_valid": false
+  },
+  {
+    "name": "a stored review applies to the first pair",
+    "input": {
+      "plot": "tomato-a",
+      "observations": [
+        {
+          "id": "A",
+          "revision": 1,
+          "at": "2026-12-07T10:00:00+09:00",
+          "crop": "tomato",
+          "cycle": "c1",
+          "method": "visual",
+          "method_version": "1",
+          "plant_set": "set-1",
+          "plants": 10,
+          "fruit_count": 112,
+          "survey_id": "S1"
+        },
+        {
+          "id": "C",
+          "revision": 1,
+          "at": "2026-12-07T10:30:00+09:00",
+          "crop": "tomato",
+          "cycle": "c1",
+          "method": "visual",
+          "method_version": "1",
+          "plant_set": "set-1",
+          "plants": 10,
+          "fruit_count": 132,
+          "survey_id": "S1"
+        },
+        {
+          "id": "B",
+          "revision": 1,
+          "at": "2026-12-14T10:00:00+09:00",
+          "crop": "tomato",
+          "cycle": "c1",
+          "method": "visual",
+          "method_version": "1",
+          "plant_set": "set-1",
+          "plants": 10,
+          "fruit_count": 128,
+          "survey_id": "S2"
+        }
+      ],
+      "resolution": {
+        "survey_id": "S1",
+        "accepted": "A@1",
+        "rejected": [
+          "C@1"
+        ],
+        "reason": "duplicate_count",
+        "resolved_by": "reviewer"
+      }
+    },
+    "expected": {
+      "rules": "0.4.0",
+      "mode": "strict",
+      "plot": "tomato-a",
+      "fruit": {
+        "change": 16,
+        "reason": "comparable",
+        "evidence": [
+          "A@1",
+          "B@1"
+        ],
+        "resolution": {
+          "survey_id": "S1",
+          "accepted": "A@1",
+          "rejected": [
+            "C@1"
+          ],
+          "reason": "duplicate_count",
+          "resolved_by": "reviewer"
+        }
+      },
+      "harvest": {
+        "confirmed_kg": null,
+        "reason": "not_received",
+        "included": [],
+        "excluded": []
+      },
+      "checks": [
+        "request_harvest_report"
+      ]
+    }
+  },
+  {
+    "name": "third survey retires the first review",
+    "input": {
+      "plot": "tomato-a",
+      "observations": [
+        {
+          "id": "A",
+          "revision": 1,
+          "at": "2026-12-07T10:00:00+09:00",
+          "crop": "tomato",
+          "cycle": "c1",
+          "method": "visual",
+          "method_version": "1",
+          "plant_set": "set-1",
+          "plants": 10,
+          "fruit_count": 112,
+          "survey_id": "S1"
+        },
+        {
+          "id": "C",
+          "revision": 1,
+          "at": "2026-12-07T10:30:00+09:00",
+          "crop": "tomato",
+          "cycle": "c1",
+          "method": "visual",
+          "method_version": "1",
+          "plant_set": "set-1",
+          "plants": 10,
+          "fruit_count": 132,
+          "survey_id": "S1"
+        },
+        {
+          "id": "B",
+          "revision": 1,
+          "at": "2026-12-14T10:00:00+09:00",
+          "crop": "tomato",
+          "cycle": "c1",
+          "method": "visual",
+          "method_version": "1",
+          "plant_set": "set-1",
+          "plants": 10,
+          "fruit_count": 128,
+          "survey_id": "S2"
+        },
+        {
+          "id": "D",
+          "revision": 1,
+          "at": "2026-12-21T10:00:00+09:00",
+          "crop": "tomato",
+          "cycle": "c1",
+          "method": "visual",
+          "method_version": "1",
+          "plant_set": "set-1",
+          "plants": 10,
+          "fruit_count": 140,
+          "survey_id": "S3"
+        }
+      ],
+      "resolution": {
+        "survey_id": "S1",
+        "accepted": "A@1",
+        "rejected": [
+          "C@1"
+        ],
+        "reason": "duplicate_count",
+        "resolved_by": "reviewer"
+      }
+    },
+    "expected": {
+      "rules": "0.4.0",
+      "mode": "strict",
+      "plot": "tomato-a",
+      "fruit": {
+        "change": 12,
+        "reason": "comparable",
+        "evidence": [
+          "B@1",
+          "D@1"
+        ],
+        "ignored_resolutions": [
+          "S1"
+        ]
+      },
+      "harvest": {
+        "confirmed_kg": null,
+        "reason": "not_received",
+        "included": [],
+        "excluded": []
+      },
+      "checks": [
+        "request_harvest_report"
+      ]
+    }
+  },
+  {
+    "name": "an old correction cannot invalidate today's pair",
+    "input": {
+      "plot": "tomato-a",
+      "observations": [
+        {
+          "id": "A",
+          "revision": 1,
+          "at": "2026-12-07T10:00:00+09:00",
+          "crop": "tomato",
+          "cycle": "c1",
+          "method": "visual",
+          "method_version": "1",
+          "plant_set": "set-1",
+          "plants": 10,
+          "fruit_count": 112,
+          "survey_id": "S1"
+        },
+        {
+          "id": "C",
+          "revision": 2,
+          "at": "2026-12-07T10:30:00+09:00",
+          "crop": "tomato",
+          "cycle": "c1",
+          "method": "visual",
+          "method_version": "1",
+          "plant_set": "set-1",
+          "plants": 10,
+          "fruit_count": 132,
+          "survey_id": "S1"
+        },
+        {
+          "id": "B",
+          "revision": 1,
+          "at": "2026-12-14T10:00:00+09:00",
+          "crop": "tomato",
+          "cycle": "c1",
+          "method": "visual",
+          "method_version": "1",
+          "plant_set": "set-1",
+          "plants": 10,
+          "fruit_count": 128,
+          "survey_id": "S2"
+        },
+        {
+          "id": "D",
+          "revision": 1,
+          "at": "2026-12-21T10:00:00+09:00",
+          "crop": "tomato",
+          "cycle": "c1",
+          "method": "visual",
+          "method_version": "1",
+          "plant_set": "set-1",
+          "plants": 10,
+          "fruit_count": 140,
+          "survey_id": "S3"
+        }
+      ],
+      "resolution": {
+        "survey_id": "S1",
+        "accepted": "A@1",
+        "rejected": [
+          "C@1"
+        ],
+        "reason": "duplicate_count",
+        "resolved_by": "reviewer"
+      }
+    },
+    "expected": {
+      "rules": "0.4.0",
+      "mode": "strict",
+      "plot": "tomato-a",
+      "fruit": {
+        "change": 12,
+        "reason": "comparable",
+        "evidence": [
+          "B@1",
+          "D@1"
+        ],
+        "ignored_resolutions": [
+          "S1"
+        ]
+      },
+      "harvest": {
+        "confirmed_kg": null,
+        "reason": "not_received",
+        "included": [],
+        "excluded": []
+      },
+      "checks": [
+        "request_harvest_report"
+      ]
+    }
+  },
+  {
+    "name": "inactive review cannot choose a current duplicate",
+    "input": {
+      "plot": "tomato-a",
+      "observations": [
+        {
+          "id": "A",
+          "revision": 1,
+          "at": "2026-12-07T10:00:00+09:00",
+          "crop": "tomato",
+          "cycle": "c1",
+          "method": "visual",
+          "method_version": "1",
+          "plant_set": "set-1",
+          "plants": 10,
+          "fruit_count": 112,
+          "survey_id": "S1"
+        },
+        {
+          "id": "C",
+          "revision": 1,
+          "at": "2026-12-07T10:30:00+09:00",
+          "crop": "tomato",
+          "cycle": "c1",
+          "method": "visual",
+          "method_version": "1",
+          "plant_set": "set-1",
+          "plants": 10,
+          "fruit_count": 132,
+          "survey_id": "S1"
+        },
+        {
+          "id": "B",
+          "revision": 1,
+          "at": "2026-12-14T10:00:00+09:00",
+          "crop": "tomato",
+          "cycle": "c1",
+          "method": "visual",
+          "method_version": "1",
+          "plant_set": "set-1",
+          "plants": 10,
+          "fruit_count": 128,
+          "survey_id": "S2"
+        },
+        {
+          "id": "E",
+          "revision": 1,
+          "at": "2026-12-14T10:05:00+09:00",
+          "crop": "tomato",
+          "cycle": "c1",
+          "method": "visual",
+          "method_version": "1",
+          "plant_set": "set-1",
+          "plants": 10,
+          "fruit_count": 121,
+          "survey_id": "S2"
+        },
+        {
+          "id": "D",
+          "revision": 1,
+          "at": "2026-12-21T10:00:00+09:00",
+          "crop": "tomato",
+          "cycle": "c1",
+          "method": "visual",
+          "method_version": "1",
+          "plant_set": "set-1",
+          "plants": 10,
+          "fruit_count": 140,
+          "survey_id": "S3"
+        }
+      ],
+      "resolution": {
+        "survey_id": "S1",
+        "accepted": "A@1",
+        "rejected": [
+          "C@1"
+        ],
+        "reason": "duplicate_count",
+        "resolved_by": "reviewer"
+      }
+    },
+    "expected": {
+      "rules": "0.4.0",
+      "mode": "strict",
+      "plot": "tomato-a",
+      "fruit": {
+        "change": null,
+        "reason": "ambiguous_observation",
+        "evidence": [
+          "B@1",
+          "E@1",
+          "D@1"
+        ],
+        "ignored_resolutions": [
+          "S1"
+        ]
+      },
+      "harvest": {
+        "confirmed_kg": null,
+        "reason": "not_received",
+        "included": [],
+        "excluded": []
+      },
+      "checks": [
+        "verify_observation",
+        "request_harvest_report"
+      ]
+    }
+  },
+  {
+    "name": "keep the applied array after skipping an old review",
+    "input": {
+      "plot": "tomato-a",
+      "observations": [
+        {
+          "id": "A",
+          "revision": 1,
+          "at": "2026-12-07T10:00:00+09:00",
+          "crop": "tomato",
+          "cycle": "c1",
+          "method": "visual",
+          "method_version": "1",
+          "plant_set": "set-1",
+          "plants": 10,
+          "fruit_count": 112,
+          "survey_id": "S1"
+        },
+        {
+          "id": "C",
+          "revision": 1,
+          "at": "2026-12-07T10:30:00+09:00",
+          "crop": "tomato",
+          "cycle": "c1",
+          "method": "visual",
+          "method_version": "1",
+          "plant_set": "set-1",
+          "plants": 10,
+          "fruit_count": 132,
+          "survey_id": "S1"
+        },
+        {
+          "id": "B",
+          "revision": 1,
+          "at": "2026-12-14T10:00:00+09:00",
+          "crop": "tomato",
+          "cycle": "c1",
+          "method": "visual",
+          "method_version": "1",
+          "plant_set": "set-1",
+          "plants": 10,
+          "fruit_count": 128,
+          "survey_id": "S2"
+        },
+        {
+          "id": "E",
+          "revision": 1,
+          "at": "2026-12-14T10:05:00+09:00",
+          "crop": "tomato",
+          "cycle": "c1",
+          "method": "visual",
+          "method_version": "1",
+          "plant_set": "set-1",
+          "plants": 10,
+          "fruit_count": 121,
+          "survey_id": "S2"
+        },
+        {
+          "id": "D",
+          "revision": 1,
+          "at": "2026-12-21T10:00:00+09:00",
+          "crop": "tomato",
+          "cycle": "c1",
+          "method": "visual",
+          "method_version": "1",
+          "plant_set": "set-1",
+          "plants": 10,
+          "fruit_count": 140,
+          "survey_id": "S3"
+        }
+      ],
+      "resolution": [
+        {
+          "survey_id": "S2",
+          "accepted": "B@1",
+          "rejected": [
+            "E@1"
+          ],
+          "reason": "duplicate_count",
+          "resolved_by": "reviewer"
+        },
+        {
+          "survey_id": "S1",
+          "accepted": "A@1",
+          "rejected": [
+            "C@1"
+          ],
+          "reason": "duplicate_count",
+          "resolved_by": "reviewer"
+        }
+      ]
+    },
+    "expected": {
+      "rules": "0.4.0",
+      "mode": "strict",
+      "plot": "tomato-a",
+      "fruit": {
+        "change": 12,
+        "reason": "comparable",
+        "evidence": [
+          "B@1",
+          "D@1"
+        ],
+        "ignored_resolutions": [
+          "S1"
+        ],
+        "resolution": [
+          {
+            "survey_id": "S2",
+            "accepted": "B@1",
+            "rejected": [
+              "E@1"
+            ],
+            "reason": "duplicate_count",
+            "resolved_by": "reviewer"
+          }
+        ]
+      },
+      "harvest": {
+        "confirmed_kg": null,
+        "reason": "not_received",
+        "included": [],
+        "excluded": []
+      },
+      "checks": [
+        "request_harvest_report"
+      ]
+    }
+  },
+  {
+    "name": "full review history includes both current choices",
+    "input": {
+      "plot": "tomato-a",
+      "observations": [
+        {
+          "id": "A",
+          "revision": 1,
+          "at": "2026-12-07T10:00:00+09:00",
+          "crop": "tomato",
+          "cycle": "c1",
+          "method": "visual",
+          "method_version": "1",
+          "plant_set": "set-1",
+          "plants": 10,
+          "fruit_count": 112,
+          "survey_id": "S1"
+        },
+        {
+          "id": "C",
+          "revision": 1,
+          "at": "2026-12-07T10:30:00+09:00",
+          "crop": "tomato",
+          "cycle": "c1",
+          "method": "visual",
+          "method_version": "1",
+          "plant_set": "set-1",
+          "plants": 10,
+          "fruit_count": 132,
+          "survey_id": "S1"
+        },
+        {
+          "id": "B",
+          "revision": 1,
+          "at": "2026-12-14T10:00:00+09:00",
+          "crop": "tomato",
+          "cycle": "c1",
+          "method": "visual",
+          "method_version": "1",
+          "plant_set": "set-1",
+          "plants": 10,
+          "fruit_count": 128,
+          "survey_id": "S2"
+        },
+        {
+          "id": "E",
+          "revision": 1,
+          "at": "2026-12-14T10:05:00+09:00",
+          "crop": "tomato",
+          "cycle": "c1",
+          "method": "visual",
+          "method_version": "1",
+          "plant_set": "set-1",
+          "plants": 10,
+          "fruit_count": 121,
+          "survey_id": "S2"
+        },
+        {
+          "id": "D",
+          "revision": 1,
+          "at": "2026-12-21T10:00:00+09:00",
+          "crop": "tomato",
+          "cycle": "c1",
+          "method": "visual",
+          "method_version": "1",
+          "plant_set": "set-1",
+          "plants": 10,
+          "fruit_count": 140,
+          "survey_id": "S3"
+        },
+        {
+          "id": "F",
+          "revision": 1,
+          "at": "2026-12-21T10:15:00+09:00",
+          "crop": "tomato",
+          "cycle": "c1",
+          "method": "visual",
+          "method_version": "1",
+          "plant_set": "set-1",
+          "plants": 10,
+          "fruit_count": 145,
+          "survey_id": "S3"
+        }
+      ],
+      "resolution": [
+        {
+          "survey_id": "S3",
+          "accepted": "D@1",
+          "rejected": [
+            "F@1"
+          ],
+          "reason": "duplicate_count",
+          "resolved_by": "reviewer"
+        },
+        {
+          "survey_id": "S1",
+          "accepted": "A@1",
+          "rejected": [
+            "C@1"
+          ],
+          "reason": "duplicate_count",
+          "resolved_by": "reviewer"
+        },
+        {
+          "survey_id": "S2",
+          "accepted": "B@1",
+          "rejected": [
+            "E@1"
+          ],
+          "reason": "duplicate_count",
+          "resolved_by": "reviewer"
+        }
+      ]
+    },
+    "expected": {
+      "rules": "0.4.0",
+      "mode": "strict",
+      "plot": "tomato-a",
+      "fruit": {
+        "change": 12,
+        "reason": "comparable",
+        "evidence": [
+          "B@1",
+          "D@1"
+        ],
+        "ignored_resolutions": [
+          "S1"
+        ],
+        "resolution": [
+          {
+            "survey_id": "S2",
+            "accepted": "B@1",
+            "rejected": [
+              "E@1"
+            ],
+            "reason": "duplicate_count",
+            "resolved_by": "reviewer"
+          },
+          {
+            "survey_id": "S3",
+            "accepted": "D@1",
+            "rejected": [
+              "F@1"
+            ],
+            "reason": "duplicate_count",
+            "resolved_by": "reviewer"
+          }
+        ]
+      },
+      "harvest": {
+        "confirmed_kg": null,
+        "reason": "not_received",
+        "included": [],
+        "excluded": []
+      },
+      "checks": [
+        "request_harvest_report"
+      ]
+    }
+  },
+  {
+    "name": "ignored survey IDs use lexical order",
+    "input": {
+      "plot": "tomato-a",
+      "observations": [
+        {
+          "id": "A",
+          "revision": 1,
+          "at": "2026-12-07T10:00:00+09:00",
+          "crop": "tomato",
+          "cycle": "c1",
+          "method": "visual",
+          "method_version": "1",
+          "plant_set": "set-1",
+          "plants": 10,
+          "fruit_count": 112,
+          "survey_id": "Z"
+        },
+        {
+          "id": "C",
+          "revision": 1,
+          "at": "2026-12-07T10:30:00+09:00",
+          "crop": "tomato",
+          "cycle": "c1",
+          "method": "visual",
+          "method_version": "1",
+          "plant_set": "set-1",
+          "plants": 10,
+          "fruit_count": 132,
+          "survey_id": "Z"
+        },
+        {
+          "id": "B",
+          "revision": 1,
+          "at": "2026-12-14T10:00:00+09:00",
+          "crop": "tomato",
+          "cycle": "c1",
+          "method": "visual",
+          "method_version": "1",
+          "plant_set": "set-1",
+          "plants": 10,
+          "fruit_count": 128,
+          "survey_id": "S2"
+        },
+        {
+          "id": "E",
+          "revision": 1,
+          "at": "2026-12-14T10:05:00+09:00",
+          "crop": "tomato",
+          "cycle": "c1",
+          "method": "visual",
+          "method_version": "1",
+          "plant_set": "set-1",
+          "plants": 10,
+          "fruit_count": 121,
+          "survey_id": "S2"
+        },
+        {
+          "id": "D",
+          "revision": 1,
+          "at": "2026-12-21T10:00:00+09:00",
+          "crop": "tomato",
+          "cycle": "c1",
+          "method": "visual",
+          "method_version": "1",
+          "plant_set": "set-1",
+          "plants": 10,
+          "fruit_count": 140,
+          "survey_id": "S3"
+        },
+        {
+          "id": "G",
+          "revision": 1,
+          "at": "2026-12-28T10:00:00+09:00",
+          "crop": "tomato",
+          "cycle": "c1",
+          "method": "visual",
+          "method_version": "1",
+          "plant_set": "set-1",
+          "plants": 10,
+          "fruit_count": 145,
+          "survey_id": "S4"
+        }
+      ],
+      "resolution": [
+        {
+          "survey_id": "Z",
+          "accepted": "A@1",
+          "rejected": [
+            "C@1"
+          ],
+          "reason": "duplicate_count",
+          "resolved_by": "reviewer"
+        },
+        {
+          "survey_id": "S2",
+          "accepted": "B@1",
+          "rejected": [
+            "E@1"
+          ],
+          "reason": "duplicate_count",
+          "resolved_by": "reviewer"
+        }
+      ]
+    },
+    "expected": {
+      "rules": "0.4.0",
+      "mode": "strict",
+      "plot": "tomato-a",
+      "fruit": {
+        "change": 5,
+        "reason": "comparable",
+        "evidence": [
+          "D@1",
+          "G@1"
+        ],
+        "ignored_resolutions": [
+          "S2",
+          "Z"
+        ]
+      },
+      "harvest": {
+        "confirmed_kg": null,
+        "reason": "not_received",
+        "included": [],
+        "excluded": []
+      },
+      "checks": [
+        "request_harvest_report"
+      ]
+    }
+  },
+  {
+    "name": "unknown survey is not an older survey",
+    "input": {
+      "plot": "tomato-a",
+      "observations": [
+        {
+          "id": "A",
+          "revision": 1,
+          "at": "2026-12-07T10:00:00+09:00",
+          "crop": "tomato",
+          "cycle": "c1",
+          "method": "visual",
+          "method_version": "1",
+          "plant_set": "set-1",
+          "plants": 10,
+          "fruit_count": 112,
+          "survey_id": "S1"
+        },
+        {
+          "id": "C",
+          "revision": 1,
+          "at": "2026-12-07T10:30:00+09:00",
+          "crop": "tomato",
+          "cycle": "c1",
+          "method": "visual",
+          "method_version": "1",
+          "plant_set": "set-1",
+          "plants": 10,
+          "fruit_count": 132,
+          "survey_id": "S1"
+        },
+        {
+          "id": "B",
+          "revision": 1,
+          "at": "2026-12-14T10:00:00+09:00",
+          "crop": "tomato",
+          "cycle": "c1",
+          "method": "visual",
+          "method_version": "1",
+          "plant_set": "set-1",
+          "plants": 10,
+          "fruit_count": 128,
+          "survey_id": "S2"
+        },
+        {
+          "id": "D",
+          "revision": 1,
+          "at": "2026-12-21T10:00:00+09:00",
+          "crop": "tomato",
+          "cycle": "c1",
+          "method": "visual",
+          "method_version": "1",
+          "plant_set": "set-1",
+          "plants": 10,
+          "fruit_count": 140,
+          "survey_id": "S3"
+        }
+      ],
+      "resolution": {
+        "survey_id": "typo",
+        "accepted": "A@1",
+        "rejected": [
+          "C@1"
+        ],
+        "reason": "duplicate_count",
+        "resolved_by": "reviewer"
+      }
+    },
+    "expected": {
+      "rules": "0.4.0",
+      "mode": "strict",
+      "plot": "tomato-a",
+      "fruit": {
+        "change": null,
+        "reason": "invalid_resolution",
+        "evidence": [
+          "A@1",
+          "B@1",
+          "C@1",
+          "D@1"
+        ]
+      },
+      "harvest": {
+        "confirmed_kg": null,
+        "reason": "not_received",
+        "included": [],
+        "excluded": []
+      },
+      "checks": [
+        "review_resolution",
+        "request_harvest_report"
+      ]
+    }
+  },
+  {
+    "name": "old review must not cite a current survey",
+    "input": {
+      "plot": "tomato-a",
+      "observations": [
+        {
+          "id": "A",
+          "revision": 1,
+          "at": "2026-12-07T10:00:00+09:00",
+          "crop": "tomato",
+          "cycle": "c1",
+          "method": "visual",
+          "method_version": "1",
+          "plant_set": "set-1",
+          "plants": 10,
+          "fruit_count": 112,
+          "survey_id": "S1"
+        },
+        {
+          "id": "C",
+          "revision": 1,
+          "at": "2026-12-07T10:30:00+09:00",
+          "crop": "tomato",
+          "cycle": "c1",
+          "method": "visual",
+          "method_version": "1",
+          "plant_set": "set-1",
+          "plants": 10,
+          "fruit_count": 132,
+          "survey_id": "S1"
+        },
+        {
+          "id": "B",
+          "revision": 1,
+          "at": "2026-12-14T10:00:00+09:00",
+          "crop": "tomato",
+          "cycle": "c1",
+          "method": "visual",
+          "method_version": "1",
+          "plant_set": "set-1",
+          "plants": 10,
+          "fruit_count": 128,
+          "survey_id": "S2"
+        },
+        {
+          "id": "D",
+          "revision": 1,
+          "at": "2026-12-21T10:00:00+09:00",
+          "crop": "tomato",
+          "cycle": "c1",
+          "method": "visual",
+          "method_version": "1",
+          "plant_set": "set-1",
+          "plants": 10,
+          "fruit_count": 140,
+          "survey_id": "S3"
+        }
+      ],
+      "resolution": {
+        "survey_id": "S1",
+        "accepted": "A@1",
+        "rejected": [
+          "D@1"
+        ],
+        "reason": "duplicate_count",
+        "resolved_by": "reviewer"
+      }
+    },
+    "expected": {
+      "rules": "0.4.0",
+      "mode": "strict",
+      "plot": "tomato-a",
+      "fruit": {
+        "change": null,
+        "reason": "invalid_resolution",
+        "evidence": [
+          "A@1",
+          "B@1",
+          "C@1",
+          "D@1"
+        ]
+      },
+      "harvest": {
+        "confirmed_kg": null,
+        "reason": "not_received",
+        "included": [],
+        "excluded": []
+      },
+      "checks": [
+        "review_resolution",
+        "request_harvest_report"
+      ]
+    }
+  },
+  {
+    "name": "duplicate old decisions are invalid",
+    "input": {
+      "plot": "tomato-a",
+      "observations": [
+        {
+          "id": "A",
+          "revision": 1,
+          "at": "2026-12-07T10:00:00+09:00",
+          "crop": "tomato",
+          "cycle": "c1",
+          "method": "visual",
+          "method_version": "1",
+          "plant_set": "set-1",
+          "plants": 10,
+          "fruit_count": 112,
+          "survey_id": "S1"
+        },
+        {
+          "id": "C",
+          "revision": 1,
+          "at": "2026-12-07T10:30:00+09:00",
+          "crop": "tomato",
+          "cycle": "c1",
+          "method": "visual",
+          "method_version": "1",
+          "plant_set": "set-1",
+          "plants": 10,
+          "fruit_count": 132,
+          "survey_id": "S1"
+        },
+        {
+          "id": "B",
+          "revision": 1,
+          "at": "2026-12-14T10:00:00+09:00",
+          "crop": "tomato",
+          "cycle": "c1",
+          "method": "visual",
+          "method_version": "1",
+          "plant_set": "set-1",
+          "plants": 10,
+          "fruit_count": 128,
+          "survey_id": "S2"
+        },
+        {
+          "id": "D",
+          "revision": 1,
+          "at": "2026-12-21T10:00:00+09:00",
+          "crop": "tomato",
+          "cycle": "c1",
+          "method": "visual",
+          "method_version": "1",
+          "plant_set": "set-1",
+          "plants": 10,
+          "fruit_count": 140,
+          "survey_id": "S3"
+        }
+      ],
+      "resolution": [
+        {
+          "survey_id": "S1",
+          "accepted": "A@1",
+          "rejected": [
+            "C@1"
+          ],
+          "reason": "duplicate_count",
+          "resolved_by": "reviewer"
+        },
+        {
+          "survey_id": "S1",
+          "accepted": "A@1",
+          "rejected": [
+            "C@1"
+          ],
+          "reason": "duplicate_count",
+          "resolved_by": "reviewer"
+        }
+      ]
+    },
+    "expected": {
+      "rules": "0.4.0",
+      "mode": "strict",
+      "plot": "tomato-a",
+      "fruit": {
+        "change": null,
+        "reason": "invalid_resolution",
+        "evidence": [
+          "A@1",
+          "B@1",
+          "C@1",
+          "D@1"
+        ]
+      },
+      "harvest": {
+        "confirmed_kg": null,
+        "reason": "not_received",
+        "included": [],
+        "excluded": []
+      },
+      "checks": [
+        "review_resolution",
+        "request_harvest_report"
+      ]
+    },
+    "input_schema_valid": false
+  },
+  {
+    "name": "historical reference cannot name a future revision",
+    "input": {
+      "plot": "tomato-a",
+      "observations": [
+        {
+          "id": "A",
+          "revision": 1,
+          "at": "2026-12-07T10:00:00+09:00",
+          "crop": "tomato",
+          "cycle": "c1",
+          "method": "visual",
+          "method_version": "1",
+          "plant_set": "set-1",
+          "plants": 10,
+          "fruit_count": 112,
+          "survey_id": "S1"
+        },
+        {
+          "id": "C",
+          "revision": 1,
+          "at": "2026-12-07T10:30:00+09:00",
+          "crop": "tomato",
+          "cycle": "c1",
+          "method": "visual",
+          "method_version": "1",
+          "plant_set": "set-1",
+          "plants": 10,
+          "fruit_count": 132,
+          "survey_id": "S1"
+        },
+        {
+          "id": "B",
+          "revision": 1,
+          "at": "2026-12-14T10:00:00+09:00",
+          "crop": "tomato",
+          "cycle": "c1",
+          "method": "visual",
+          "method_version": "1",
+          "plant_set": "set-1",
+          "plants": 10,
+          "fruit_count": 128,
+          "survey_id": "S2"
+        },
+        {
+          "id": "D",
+          "revision": 1,
+          "at": "2026-12-21T10:00:00+09:00",
+          "crop": "tomato",
+          "cycle": "c1",
+          "method": "visual",
+          "method_version": "1",
+          "plant_set": "set-1",
+          "plants": 10,
+          "fruit_count": 140,
+          "survey_id": "S3"
+        }
+      ],
+      "resolution": {
+        "survey_id": "S1",
+        "accepted": "A@1",
+        "rejected": [
+          "C@2"
+        ],
+        "reason": "duplicate_count",
+        "resolved_by": "reviewer"
+      }
+    },
+    "expected": {
+      "rules": "0.4.0",
+      "mode": "strict",
+      "plot": "tomato-a",
+      "fruit": {
+        "change": null,
+        "reason": "invalid_resolution",
+        "evidence": [
+          "A@1",
+          "B@1",
+          "C@1",
+          "D@1"
+        ]
+      },
+      "harvest": {
+        "confirmed_kg": null,
+        "reason": "not_received",
+        "included": [],
+        "excluded": []
+      },
+      "checks": [
+        "review_resolution",
+        "request_harvest_report"
+      ]
+    }
+  },
+  {
+    "name": "old review cannot mask a stale active review",
+    "input": {
+      "plot": "tomato-a",
+      "observations": [
+        {
+          "id": "A",
+          "revision": 1,
+          "at": "2026-12-07T10:00:00+09:00",
+          "crop": "tomato",
+          "cycle": "c1",
+          "method": "visual",
+          "method_version": "1",
+          "plant_set": "set-1",
+          "plants": 10,
+          "fruit_count": 112,
+          "survey_id": "S1"
+        },
+        {
+          "id": "C",
+          "revision": 1,
+          "at": "2026-12-07T10:30:00+09:00",
+          "crop": "tomato",
+          "cycle": "c1",
+          "method": "visual",
+          "method_version": "1",
+          "plant_set": "set-1",
+          "plants": 10,
+          "fruit_count": 132,
+          "survey_id": "S1"
+        },
+        {
+          "id": "B",
+          "revision": 1,
+          "at": "2026-12-14T10:00:00+09:00",
+          "crop": "tomato",
+          "cycle": "c1",
+          "method": "visual",
+          "method_version": "1",
+          "plant_set": "set-1",
+          "plants": 10,
+          "fruit_count": 128,
+          "survey_id": "S2"
+        },
+        {
+          "id": "E",
+          "revision": 1,
+          "at": "2026-12-14T10:05:00+09:00",
+          "crop": "tomato",
+          "cycle": "c1",
+          "method": "visual",
+          "method_version": "1",
+          "plant_set": "set-1",
+          "plants": 10,
+          "fruit_count": 121,
+          "survey_id": "S2"
+        },
+        {
+          "id": "D",
+          "revision": 1,
+          "at": "2026-12-21T10:00:00+09:00",
+          "crop": "tomato",
+          "cycle": "c1",
+          "method": "visual",
+          "method_version": "1",
+          "plant_set": "set-1",
+          "plants": 10,
+          "fruit_count": 140,
+          "survey_id": "S3"
+        }
+      ],
+      "resolution": [
+        {
+          "survey_id": "S1",
+          "accepted": "A@1",
+          "rejected": [
+            "C@1"
+          ],
+          "reason": "duplicate_count",
+          "resolved_by": "reviewer"
+        },
+        {
+          "survey_id": "S2",
+          "accepted": "B@2",
+          "rejected": [
+            "E@1"
+          ],
+          "reason": "duplicate_count",
+          "resolved_by": "reviewer"
+        }
+      ]
+    },
+    "expected": {
+      "rules": "0.4.0",
+      "mode": "strict",
+      "plot": "tomato-a",
+      "fruit": {
+        "change": null,
+        "reason": "invalid_resolution",
+        "evidence": [
+          "A@1",
+          "B@1",
+          "C@1",
+          "D@1",
+          "E@1"
+        ]
+      },
+      "harvest": {
+        "confirmed_kg": null,
+        "reason": "not_received",
+        "included": [],
+        "excluded": []
+      },
+      "checks": [
+        "review_resolution",
+        "request_harvest_report"
+      ]
+    }
+  },
+  {
+    "name": "a filtered out survey is not ignored",
+    "input": {
+      "plot": "tomato-a",
+      "observations": [
+        {
+          "id": "A",
+          "revision": 1,
+          "at": "2026-12-07T10:00:00+09:00",
+          "crop": "tomato",
+          "cycle": "c1",
+          "method": "visual",
+          "method_version": "1",
+          "plant_set": "other",
+          "plants": 10,
+          "fruit_count": 112,
+          "survey_id": "S1"
+        },
+        {
+          "id": "C",
+          "revision": 1,
+          "at": "2026-12-07T10:30:00+09:00",
+          "crop": "tomato",
+          "cycle": "c1",
+          "method": "visual",
+          "method_version": "1",
+          "plant_set": "other",
+          "plants": 10,
+          "fruit_count": 132,
+          "survey_id": "S1"
+        },
+        {
+          "id": "B",
+          "revision": 1,
+          "at": "2026-12-14T10:00:00+09:00",
+          "crop": "tomato",
+          "cycle": "c1",
+          "method": "visual",
+          "method_version": "1",
+          "plant_set": "set-1",
+          "plants": 10,
+          "fruit_count": 128,
+          "survey_id": "S2"
+        },
+        {
+          "id": "D",
+          "revision": 1,
+          "at": "2026-12-21T10:00:00+09:00",
+          "crop": "tomato",
+          "cycle": "c1",
+          "method": "visual",
+          "method_version": "1",
+          "plant_set": "set-1",
+          "plants": 10,
+          "fruit_count": 140,
+          "survey_id": "S3"
+        }
+      ],
+      "resolution": {
+        "survey_id": "S1",
+        "accepted": "A@1",
+        "rejected": [
+          "C@1"
+        ],
+        "reason": "duplicate_count",
+        "resolved_by": "reviewer"
+      },
+      "series": {
+        "plant_set": "set-1"
+      }
+    },
+    "expected": {
+      "rules": "0.4.0",
+      "mode": "strict",
+      "plot": "tomato-a",
+      "fruit": {
+        "change": null,
+        "reason": "invalid_resolution",
+        "evidence": [
+          "B@1",
+          "D@1"
+        ]
+      },
+      "harvest": {
+        "confirmed_kg": null,
+        "reason": "not_received",
+        "included": [],
+        "excluded": []
+      },
+      "checks": [
+        "review_resolution",
+        "request_harvest_report"
+      ],
+      "series": {
+        "plant_set": "set-1"
+      }
+    }
+  },
+  {
+    "name": "strict will not count a recount as a new survey",
+    "input": {
+      "plot": "tomato-a",
+      "observations": [
+        {
+          "id": "X1",
+          "revision": 1,
+          "at": "2026-12-07T10:00:00+09:00",
+          "crop": "tomato",
+          "cycle": "c1",
+          "method": "visual",
+          "method_version": "1",
+          "plant_set": "set-1",
+          "plants": 10,
+          "fruit_count": 112
+        },
+        {
+          "id": "X2",
+          "revision": 1,
+          "at": "2026-12-14T10:00:00+09:00",
+          "crop": "tomato",
+          "cycle": "c1",
+          "method": "visual",
+          "method_version": "1",
+          "plant_set": "set-1",
+          "plants": 10,
+          "fruit_count": 128
+        },
+        {
+          "id": "X3",
+          "revision": 1,
+          "at": "2026-12-14T10:05:00+09:00",
+          "crop": "tomato",
+          "cycle": "c1",
+          "method": "visual",
+          "method_version": "1",
+          "plant_set": "set-1",
+          "plants": 10,
+          "fruit_count": 131
+        }
+      ],
+      "harvest_reports": [
+        {
+          "id": "H",
+          "revision": 1,
+          "status": "confirmed",
+          "kg": 28
+        }
+      ]
+    },
+    "expected": {
+      "rules": "0.4.0",
+      "mode": "strict",
+      "plot": "tomato-a",
+      "fruit": {
+        "change": null,
+        "reason": "survey_missing",
+        "evidence": [
+          "X1@1",
+          "X2@1",
+          "X3@1"
+        ]
+      },
+      "harvest": {
+        "confirmed_kg": 28,
+        "reason": "confirmed",
+        "included": [
+          "H@1"
+        ],
+        "excluded": []
+      },
+      "checks": [
+        "verify_survey"
+      ]
+    },
+    "input_schema_valid": false
+  },
+  {
+    "name": "explicit strict requires a survey on a single reading",
+    "input": {
+      "plot": "tomato-a",
+      "observations": [
+        {
+          "id": "X1",
+          "revision": 1,
+          "at": "2026-12-07T10:00:00+09:00",
+          "crop": "tomato",
+          "cycle": "c1",
+          "method": "visual",
+          "method_version": "1",
+          "plant_set": "set-1",
+          "plants": 10,
+          "fruit_count": 112
+        }
+      ],
+      "mode": "strict"
+    },
+    "expected": {
+      "rules": "0.4.0",
+      "mode": "strict",
+      "plot": "tomato-a",
+      "fruit": {
+        "change": null,
+        "reason": "survey_missing",
+        "evidence": [
+          "X1@1"
+        ]
+      },
+      "harvest": {
+        "confirmed_kg": null,
+        "reason": "not_received",
+        "included": [],
+        "excluded": []
+      },
+      "checks": [
+        "verify_survey",
+        "request_harvest_report"
+      ]
+    },
+    "input_schema_valid": false
+  },
+  {
+    "name": "compat allows time only with a visible caveat",
+    "input": {
+      "plot": "tomato-a",
+      "observations": [
+        {
+          "id": "X1",
+          "revision": 1,
+          "at": "2026-12-07T10:00:00+09:00",
+          "crop": "tomato",
+          "cycle": "c1",
+          "method": "visual",
+          "method_version": "1",
+          "plant_set": "set-1",
+          "plants": 10,
+          "fruit_count": 112
+        },
+        {
+          "id": "X2",
+          "revision": 1,
+          "at": "2026-12-14T10:00:00+09:00",
+          "crop": "tomato",
+          "cycle": "c1",
+          "method": "visual",
+          "method_version": "1",
+          "plant_set": "set-1",
+          "plants": 10,
+          "fruit_count": 128
+        },
+        {
+          "id": "X3",
+          "revision": 1,
+          "at": "2026-12-14T10:05:00+09:00",
+          "crop": "tomato",
+          "cycle": "c1",
+          "method": "visual",
+          "method_version": "1",
+          "plant_set": "set-1",
+          "plants": 10,
+          "fruit_count": 131
+        }
+      ],
+      "mode": "compat"
+    },
+    "expected": {
+      "rules": "0.4.0",
+      "mode": "compat",
+      "plot": "tomato-a",
+      "fruit": {
+        "change": 3,
+        "reason": "comparable",
+        "evidence": [
+          "X2@1",
+          "X3@1"
+        ],
+        "notes": [
+          "time_only"
+        ]
+      },
+      "harvest": {
+        "confirmed_kg": null,
+        "reason": "not_received",
+        "included": [],
+        "excluded": []
+      },
+      "checks": [
+        "request_harvest_report"
+      ]
+    }
+  },
+  {
+    "name": "compat still rejects partial survey identity",
+    "input": {
+      "plot": "tomato-a",
+      "observations": [
+        {
+          "id": "X1",
+          "revision": 1,
+          "at": "2026-12-07T10:00:00+09:00",
+          "crop": "tomato",
+          "cycle": "c1",
+          "method": "visual",
+          "method_version": "1",
+          "plant_set": "set-1",
+          "plants": 10,
+          "fruit_count": 112
+        },
+        {
+          "id": "B",
+          "revision": 1,
+          "at": "2026-12-14T10:00:00+09:00",
+          "crop": "tomato",
+          "cycle": "c1",
+          "method": "visual",
+          "method_version": "1",
+          "plant_set": "set-1",
+          "plants": 10,
+          "fruit_count": 128,
+          "survey_id": "S2"
+        }
+      ],
+      "mode": "compat"
+    },
+    "expected": {
+      "rules": "0.4.0",
+      "mode": "compat",
+      "plot": "tomato-a",
+      "fruit": {
+        "change": null,
+        "reason": "survey_missing",
+        "evidence": [
+          "X1@1"
+        ]
+      },
+      "harvest": {
+        "confirmed_kg": null,
+        "reason": "not_received",
+        "included": [],
+        "excluded": []
+      },
+      "checks": [
+        "verify_survey",
+        "request_harvest_report"
+      ]
+    }
+  },
+  {
+    "name": "a corrected survey id replaces missing historical metadata",
+    "input": {
+      "plot": "tomato-a",
+      "observations": [
+        {
+          "id": "A",
+          "revision": 2,
+          "at": "2026-12-07T10:00:00+09:00",
+          "crop": "tomato",
+          "cycle": "c1",
+          "method": "visual",
+          "method_version": "1",
+          "plant_set": "set-1",
+          "plants": 10,
+          "fruit_count": 112,
+          "survey_id": "S1"
+        },
+        {
+          "id": "A",
+          "revision": 1,
+          "at": "2026-12-07T10:00:00+09:00",
+          "crop": "tomato",
+          "cycle": "c1",
+          "method": "visual",
+          "method_version": "1",
+          "plant_set": "set-1",
+          "plants": 10,
+          "fruit_count": 112
+        },
+        {
+          "id": "B",
+          "revision": 1,
+          "at": "2026-12-14T10:00:00+09:00",
+          "crop": "tomato",
+          "cycle": "c1",
+          "method": "visual",
+          "method_version": "1",
+          "plant_set": "set-1",
+          "plants": 10,
+          "fruit_count": 128,
+          "survey_id": "S2"
+        }
+      ]
+    },
+    "expected": {
+      "rules": "0.4.0",
+      "mode": "strict",
+      "plot": "tomato-a",
+      "fruit": {
+        "change": 16,
+        "reason": "comparable",
+        "evidence": [
+          "A@2",
+          "B@1"
+        ],
+        "superseded": [
+          "A@1"
+        ]
+      },
+      "harvest": {
+        "confirmed_kg": null,
+        "reason": "not_received",
+        "included": [],
+        "excluded": []
+      },
+      "checks": [
+        "request_harvest_report"
+      ]
+    },
+    "input_schema_valid": false
+  },
+  {
+    "name": "a different plant set cannot require survey ids here",
+    "input": {
+      "plot": "tomato-a",
+      "observations": [
+        {
+          "id": "X1",
+          "revision": 1,
+          "at": "2026-12-07T10:00:00+09:00",
+          "crop": "tomato",
+          "cycle": "c1",
+          "method": "visual",
+          "method_version": "1",
+          "plant_set": "other",
+          "plants": 10,
+          "fruit_count": 112
+        },
+        {
+          "id": "A",
+          "revision": 1,
+          "at": "2026-12-07T10:00:00+09:00",
+          "crop": "tomato",
+          "cycle": "c1",
+          "method": "visual",
+          "method_version": "1",
+          "plant_set": "set-1",
+          "plants": 10,
+          "fruit_count": 112,
+          "survey_id": "S1"
+        },
+        {
+          "id": "B",
+          "revision": 1,
+          "at": "2026-12-14T10:00:00+09:00",
+          "crop": "tomato",
+          "cycle": "c1",
+          "method": "visual",
+          "method_version": "1",
+          "plant_set": "set-1",
+          "plants": 10,
+          "fruit_count": 128,
+          "survey_id": "S2"
+        }
+      ],
+      "series": {
+        "plant_set": "set-1"
+      }
+    },
+    "expected": {
+      "rules": "0.4.0",
+      "mode": "strict",
+      "plot": "tomato-a",
+      "fruit": {
+        "change": 16,
+        "reason": "comparable",
+        "evidence": [
+          "A@1",
+          "B@1"
+        ]
+      },
+      "harvest": {
+        "confirmed_kg": null,
+        "reason": "not_received",
+        "included": [],
+        "excluded": []
+      },
+      "checks": [
+        "request_harvest_report"
+      ],
+      "series": {
+        "plant_set": "set-1"
+      }
+    },
+    "input_schema_valid": false
   }
 ]

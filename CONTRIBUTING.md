@@ -1,9 +1,9 @@
 # Independent checks / 別実装で確かめる
 
-1. Read SPEC.md, input.schema.json and result.schema.json. Give your implementation only the `input` object from each case in cases.json, including invalid examples.
+1. Read SPEC.md, input.schema.json, result.schema.json, stem-input.schema.json and stem-result.schema.json. Give your implementation only the `input` object from each case in cases.json, including invalid examples.
 2. Write a JSON array of your decisions to answers.json in the original case order. Do not copy the expected results. Preserve array order, nulls and types. JSON object key order is immaterial.
 3. Run `python3 verify.py answers.json`. The checker imports no reference implementation. It exits 0 on a match, 1 on a mismatch and 2 on invalid input.
-4. For a clean-room exercise, share just this guide, SPEC.md, the two schemas, cases.json, stem-cases.json and verify.py. Record any point where two readings of the spec produce different results. Report the smallest input that distinguishes them.
+4. For an independent exercise, give the implementer the specification, the four schemas and the input arrays emitted below. The evaluator keeps the case files with their answers and runs the verifier after receiving the outputs. These public fixtures are examples, not a blind test. For a blind check, set aside independent synthetic inputs and expected results before the exercise. Record any point where two readings of the spec produce different results. Report the smallest input that distinguishes them.
 
 ## Order and replay / 順序変更と再送
 
@@ -19,14 +19,21 @@ python3 verify.py --expanded answers.json
 python3 verify.py --expanded --stem stem-answers.json
 ```
 
-For 85 decision fixtures, the checker enumerates every ordering of both arrays, separately and in combination, once with the original multiplicity and once with both arrays doubled (1,202 checks). For 13 stem fixtures it tests the given and reversed orders with and without replay (52 checks). Use `--stem` alone for the original stem fixtures. Run expansion only on the packaged fixtures because the permutation count grows factorially.
+For 132 decision fixtures, the checker enumerates every ordering of both arrays, separately and in combination, once with the original multiplicity and once with both arrays doubled (5,944 checks). For 17 stem fixtures it tests the given and reversed orders with and without replay (68 checks). Use `--stem` alone for the original stem fixtures. Run expansion only on the packaged fixtures because the permutation count grows factorially.
 
 参照実装を渡さず、仕様とスキーマ、検証データ、照合ツールだけで試せます。上の2種類の入力配列を独自実装で処理し、結果配列を同じ順番で保存します。判定は全順列と再送、茎径は逆順と再送を検証します。仕様から一意に決められない箇所は最小の入力例と一緒にお知らせください。
+
+The reference test runner (`python3 scripts/test.py`) also checks 4,536 interval combinations against an independent order calculation. One interval and up to four point surveys share eight possible instants. A survey can be selected only if it starts after every other remaining survey ends. Separate seeded tests compare implementations on 4,096 inputs including shuffled replays. These development checks do not change the input arrays emitted by `verify.py`.
 
 ## Known counterexamples / 再現できる反例
 
 | Fixture | Expected behavior |
 |---|---|
+| third survey retires the first review | Keep the earlier review while comparing the two new surveys. |
+| strict will not count a recount as a new survey | Require survey IDs before declaring two measurements comparable. |
+| a rejected time cannot reverse the change | Hold if another survey falls inside the reviewed interval. |
+| overlap crosses the previous survey boundary | Check which surveys belong in the pair before applying any choice. |
+| reused set with one replacement | Compare member IDs even if the set ID was reused. |
 | parallel sets require an explicit choice | Offer both series. Never select a set by sorting IDs. |
 | a revision invalidates the old review | Check the new revision before reusing a decision. |
 | a different mix of measurements | A falling pooled mean can coexist with growth in both plants. |
@@ -41,7 +48,7 @@ Use invented records throughout. Do not paste farm data, real identifiers, revie
 
 ## Pull requests
 
-1. Explain the question and add the smallest synthetic case that distinguishes the outcomes. Give each case a unique `name`, `input` and a manually reasoned `expected`. Use `cases.json` for decisions or `stem-cases.json` for aggregation. Keep expanded cases small, since decision checks enumerate every ordering.
+1. Explain the question and add the smallest synthetic case that distinguishes the outcomes. Give each case a unique `name`, `input` and a manually reasoned `expected`. For deliberately malformed input envelopes add `input_schema_valid: false` at fixture level. Use `cases.json` for decisions or `stem-cases.json` for aggregation. Keep expanded cases small, since decision checks enumerate every ordering.
 2. Update [SPEC.md](SPEC.md) and applicable schemas before implementing a rule change. Explain how existing consumers handle the new result. Record the change in [CHANGELOG.md](CHANGELOG.md). Keep already published versions reproducible.
 3. Edit `decide.py` and `decide.mts` together. Run `node scripts/generate.mjs` with Node 24 to regenerate `decide.mjs`, then `python3 scripts/test.py`. Describe the checks run and anything still uncertain.
 4. Inspect your diff for real data before pushing. Send a focused pull request. Maintainers review the evidence, compatibility, privacy and test coverage. Use only work you have permission to contribute under the [MIT License](LICENSE).

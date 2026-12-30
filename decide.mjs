@@ -1,3 +1,4 @@
+const RULES = '0.4.0';
 const stamp = /^[1-9]\d{3}-(0[1-9]|1[0-2])-(0[1-9]|[12]\d|3[01])T([01]\d|2[0-3]):[0-5]\d:[0-5]\d(\.\d{1,6})?(Z|[+-]([01]\d|2[0-3]):[0-5]\d)$/;
 function instant(at) {
     if (typeof at !== 'string' || !stamp.test(at)) return null;
@@ -122,12 +123,36 @@ function seriesHold(reason, rows) {
         available_series
     };
 }
+function members(row) {
+    return row.members && JSON.stringify([
+        ...row.members
+    ].sort());
+}
+function validChoice(choice) {
+    return choice && typeof choice === 'object' && !Array.isArray(choice) && Object.keys(choice).length === 5 && text(choice.survey_id) && text(choice.resolved_by) && choice.reason === 'duplicate_count' && text(choice.accepted) && Array.isArray(choice.rejected) && choice.rejected.length > 0 && choice.rejected.every(text);
+}
+function historicalRefs(group, choice) {
+    const revisions = new Map(group.map((row)=>[
+            row.id,
+            row.revision
+        ]));
+    for (const value of [
+        choice.accepted,
+        ...choice.rejected
+    ]){
+        const at = value.lastIndexOf('@');
+        const key = value.slice(0, at);
+        const rev = value.slice(at + 1);
+        if (at < 1 || !/^[1-9][0-9]{0,15}$/.test(rev) || Number(rev) > (revisions.get(key) ?? 0)) return false;
+        revisions.delete(key);
+    }
+    return true;
+}
 function review(group, decision) {
-    if (!decision || typeof decision !== 'object' || Object.keys(decision).length !== 5 || group.length < 2 || !text(decision.survey_id) || decision.reason !== 'duplicate_count' || !text(decision.resolved_by) || !text(decision.accepted) || !Array.isArray(decision.rejected) || !decision.rejected.every(text)) return;
     const refs = new Set(group.map(ref));
     if (!refs.delete(decision.accepted) || decision.rejected.length !== refs.size || !decision.rejected.every((r)=>refs.delete(r))) return;
     for (const row of group){
-        if (row.survey_id !== decision.survey_id || !countOK(row) || row.fruit_count === null || row.plants !== group[0].plants || seriesKeys.some((k)=>!(k in row) || row[k] !== group[0][k])) return;
+        if (row.survey_id !== decision.survey_id || !countOK(row) || row.fruit_count === null || row.plants !== group[0].plants || members(row) !== members(group[0]) || seriesKeys.some((k)=>!(k in row) || row[k] !== group[0][k])) return;
     }
     return {
         ...decision,
@@ -158,11 +183,13 @@ function compareFruit(rows, plot, mode, series, resolution) {
     return fruit;
 }
 function selectFruit(input, mode, series, resolution) {
-    const { rows, malformed, invalid, conflict } = distinct(input, (r)=>instant(r.at) !== null && text(r.plant_set) && whole(r.plants, 1) && (!('survey_id' in r) || text(r.survey_id)) && conditions.every((k)=>!(k in r) || text(r[k])), (r)=>[
+    const { rows, malformed, invalid, conflict } = distinct(input, (r)=>instant(r.at) !== null && (!('survey_at' in r) || 'survey_id' in r && instant(r.survey_at) !== null) && text(r.plant_set) && whole(r.plants, 1) && (!('members' in r) || Array.isArray(r.members) && r.members.every(text) && r.members.length === r.plants && new Set(r.members).size === r.plants) && (!('survey_id' in r) || text(r.survey_id)) && conditions.every((k)=>!(k in r) || text(r[k])), (r)=>[
             instant(r.at),
+            instant(r.survey_at),
             r.survey_id,
             r.plant_set,
             r.plants,
+            members(r),
             countOK(r),
             countOK(r) ? r.fruit_count : null,
             ...conditions.map((k)=>r[k])
@@ -176,44 +203,102 @@ function selectFruit(input, mode, series, resolution) {
     if (keys.length && !selected.length) return seriesHold('series_not_found', rows);
     const surveys = selected.some((r)=>'survey_id' in r);
     const ungrouped = selected.filter((r)=>!('survey_id' in r));
-    if (surveys && ungrouped.length) return holdFruit('survey_missing', ungrouped.map(ref).sort());
+    if ((mode === 'strict' || surveys) && ungrouped.length) return holdFruit('survey_missing', ungrouped.map(ref).sort());
     const groups = new Map();
     for (const row of selected){
         const key = row.survey_id ?? instant(row.at);
         if (!groups.has(key)) groups.set(key, []);
         groups.get(key).push(row);
     }
+    const explicit = selected.some((r)=>'survey_at' in r);
+    const badTimes = new Set();
     const timeline = new Map();
     for (const group of groups.values()){
-        let last = instant(group[0].at);
-        for (const r of group){
-            const time = instant(r.at);
-            if (time > last) last = time;
-        }
-        if (!timeline.has(last)) timeline.set(last, []);
-        for (const row of group)timeline.get(last).push(row);
-    }
-    if (new Set(selected.map((r)=>r.plant_set)).size > 1 && (selected.length > 2 || timeline.size === 1)) return seriesHold('series_required', selected);
-    const times = [
-        ...timeline.keys()
-    ].sort((a, b)=>a < b ? -1 : a > b ? 1 : 0).slice(-2);
-    let applied;
-    if (resolution !== undefined) {
-        for (const t of times){
-            const group = timeline.get(t);
-            const decision = review(group, resolution);
-            if (decision) {
-                applied = decision;
-                timeline.set(t, group.filter((r)=>ref(r) === decision.accepted));
-                break;
+        let start;
+        let end;
+        for (const row of group){
+            if (explicit && !('survey_at' in row)) {
+                badTimes.add(ref(row));
+                continue;
             }
+            const at = instant(explicit ? row.survey_at : row.at);
+            if (start === undefined || at < start) start = at;
+            if (end === undefined || at > end) end = at;
         }
-        if (!applied) return holdFruit('invalid_resolution', selected.map(ref).sort());
+        if (start === undefined || end === undefined) continue;
+        if (explicit && start !== end) {
+            for (const row of group)badTimes.add(ref(row));
+            continue;
+        }
+        const bucket = timeline.get(end) ?? {
+            start,
+            groups: 0,
+            rows: []
+        };
+        if (start < bucket.start) bucket.start = start;
+        bucket.groups++;
+        for (const row of group)bucket.rows.push(row);
+        timeline.set(end, bucket);
     }
-    const pair = times.flatMap((t)=>timeline.get(t).sort(byId));
+    if (badTimes.size) return holdFruit('survey_time_conflict', [
+        ...badTimes
+    ].sort());
+    if (new Set(selected.map((r)=>r.plant_set)).size > 1 && (selected.length > 2 || timeline.size === 1)) return seriesHold('series_required', selected);
+    const ends = [
+        ...timeline.keys()
+    ].sort((a, b)=>a < b ? -1 : a > b ? 1 : 0);
+    const times = ends.slice(-2);
+    for(let i = ends.length - times.length; i < ends.length; i++){
+        const t = ends[i];
+        const { start, groups: count } = timeline.get(t);
+        if (count > 1 && start < t || i > 0 && start <= ends[i - 1]) {
+            const cutoff = times.map((time)=>timeline.get(time).start).reduce((a, b)=>a < b ? a : b);
+            const refs = ends.filter((end)=>end >= cutoff).flatMap((end)=>timeline.get(end).rows.map(ref));
+            return holdFruit('survey_order_uncertain', refs.sort());
+        }
+    }
+    const applied = new Map();
+    const unused = new Set();
+    if (resolution !== undefined) {
+        const choices = Array.isArray(resolution) ? resolution : [
+            resolution
+        ];
+        const active = new Map();
+        for (const t of times)for (const row of timeline.get(t).rows){
+            if (row.survey_id !== undefined) active.set(row.survey_id, t);
+        }
+        for (const choice of choices){
+            if (!validChoice(choice)) break;
+            const survey = choice.survey_id;
+            const group = groups.get(survey);
+            if (!group) break;
+            const t = active.get(survey);
+            if (t === undefined) {
+                if (unused.has(survey) || !historicalRefs(group, choice)) break;
+                unused.add(survey);
+                continue;
+            }
+            if (applied.has(t)) break;
+            const decision = review(timeline.get(t).rows, choice);
+            if (!decision) break;
+            applied.set(t, decision);
+        }
+        if (!choices.length || applied.size + unused.size !== choices.length) return holdFruit('invalid_resolution', selected.map(ref).sort());
+    }
+    const pair = times.flatMap((t)=>{
+        const rows = timeline.get(t).rows;
+        const choice = applied.get(t);
+        return choice ? rows.filter((r)=>ref(r) === choice.accepted) : rows.sort(byId);
+    });
     const fruit = comparePair(pair, times.length, mode, surveys);
     const ignored = selected.filter((r)=>!countOK(r) && !pair.includes(r)).map(ref).sort();
-    if (applied) fruit.resolution = applied;
+    if (applied.size) {
+        const ordered = times.filter((t)=>applied.has(t)).map((t)=>applied.get(t));
+        fruit.resolution = Array.isArray(resolution) ? ordered : ordered[0];
+    }
+    if (unused.size) fruit.ignored_resolutions = [
+        ...unused
+    ].sort();
     if (ignored.length) fruit.ignored_invalid = ignored;
     return fruit;
 }
@@ -227,11 +312,11 @@ function comparePair(pair, timeCount, mode, surveys) {
     const [a, b] = pair;
     if (a.fruit_count === null || b.fruit_count === null) return hold('observation_missing');
     const absent = conditions.some((k)=>!(k in a));
-    if (conditions.some((k)=>k in a !== k in b) || 'method' in a !== 'method_version' in a || absent && mode === 'strict') return hold('conditions_missing');
+    if ('members' in a !== 'members' in b || conditions.some((k)=>k in a !== k in b) || 'method' in a !== 'method_version' in a || absent && mode === 'strict') return hold('conditions_missing');
     if (a.crop !== b.crop) return hold('crop_changed');
     if (a.cycle !== b.cycle) return hold('cycle_changed');
     if (a.method !== b.method || a.method_version !== b.method_version) return hold('method_changed');
-    if (a.plant_set !== b.plant_set || a.plants !== b.plants) return hold('plants_changed');
+    if (a.plant_set !== b.plant_set || a.plants !== b.plants || members(a) !== members(b)) return hold('plants_changed');
     const notes = surveys ? [] : [
         'time_only'
     ];
@@ -325,6 +410,14 @@ const actions = new Map([
         'review_resolution'
     ],
     [
+        'survey_order_uncertain',
+        'verify_survey_time'
+    ],
+    [
+        'survey_time_conflict',
+        'verify_survey_time'
+    ],
+    [
         'survey_missing',
         'verify_survey'
     ],
@@ -381,7 +474,7 @@ export function decide(input) {
     const raw = input?.mode === undefined ? 'strict' : input.mode;
     const mode = raw === 'compat' || raw === 'strict' ? raw : null;
     const meta = {
-        rules: '0.3.0',
+        rules: RULES,
         mode
     };
     if (!text(input?.plot)) {
@@ -396,6 +489,17 @@ export function decide(input) {
         };
     }
     const { plot, observations = [], harvest_reports = [] } = input;
+    if ('as_of' in input) {
+        return {
+            ...meta,
+            plot,
+            fruit: holdFruit('unsupported_as_of'),
+            harvest: holdHarvest('unsupported_as_of'),
+            checks: [
+                'provide_snapshot'
+            ]
+        };
+    }
     const fruit = compareFruit(observations, plot, mode, input.series, input.resolution);
     const series = mode && input.series && validSeries(input.series) ? {
         series: Object.fromEntries(seriesKeys.filter((k)=>k in input.series).map((k)=>[
@@ -419,46 +523,83 @@ export function decide(input) {
 }
 export function aggregate(observations, options) {
     const weighting = options?.weighting;
-    const hold = (reason)=>({
-            rules: '0.3.0',
+    const hold = (reason, action, evidence = [], fields)=>({
+            rules: RULES,
             reason,
-            groups: []
+            groups: [],
+            checks: [
+                action
+            ],
+            evidence: [
+                ...new Set(evidence)
+            ].sort(),
+            ...fields ? {
+                invalid_fields: [
+                    ...fields
+                ].sort()
+            } : {}
         });
-    if (weighting !== 'equal_per_plant' && weighting !== 'per_measurement') return hold('invalid_weighting');
-    if (!Array.isArray(observations) || !observations.length) return hold('invalid_measurement');
+    if (weighting !== 'equal_per_plant' && weighting !== 'per_measurement') return hold('invalid_weighting', 'select_weighting');
+    if (!Array.isArray(observations) || !observations.length) return hold('invalid_measurement', 'review_measurements', [], [
+        'observations'
+    ]);
     const fields = [
         'house',
         'cycle',
         'month',
         'plant_id',
         'method',
-        'method_version',
-        'stem_diameter'
+        'method_version'
     ];
     const readings = new Map();
-    let conflict = false;
+    const conflicts = new Set();
+    const invalid = new Set();
+    const malformed = new Set();
     for (const row of observations){
-        if (!text(row?.id) || !fields.every((k)=>k === 'stem_diameter' || text(row[k])) || row.unit !== 'mm' || !Number.isFinite(row.stem_diameter) || row.stem_diameter < 0 || row.stem_diameter > 1e9 || !/^[1-9][0-9]{3}-(0[1-9]|1[0-2])$/.test(row.month)) return hold('invalid_measurement');
+        if (!row || typeof row !== 'object' || Array.isArray(row)) {
+            malformed.add('row');
+            continue;
+        }
+        const errors = new Set();
+        for (const k of [
+            'id',
+            ...fields
+        ])if (!text(row[k])) errors.add(k);
+        if (row.unit !== 'mm') errors.add('unit');
+        if (!Number.isFinite(row.stem_diameter) || row.stem_diameter < 0 || row.stem_diameter > 1e9) errors.add('stem_diameter');
+        if (!errors.has('month') && !/^[1-9][0-9]{3}-(0[1-9]|1[0-2])$/.test(row.month)) errors.add('month');
+        if (errors.size) {
+            for (const field of errors)malformed.add(field);
+            if (!errors.has('id')) invalid.add(row.id);
+            continue;
+        }
         const prior = readings.get(row.id);
-        if (prior && fields.some((k)=>row[k] !== prior[k])) conflict = true;
+        if (prior && (row.stem_diameter !== prior.stem_diameter || fields.some((k)=>row[k] !== prior[k]))) conflicts.add(row.id);
         readings.set(row.id, row);
     }
-    if (conflict) return hold('measurement_conflict');
+    if (malformed.size) return hold('invalid_measurement', 'review_measurements', invalid, malformed);
+    if (conflicts.size) return hold('measurement_conflict', 'review_measurements', conflicts);
     const buckets = new Map();
     const protocols = new Map();
+    const methodsChanged = new Set();
+    const plantsChanged = new Set();
+    const scope = (row)=>JSON.stringify([
+            row.house,
+            row.cycle
+        ]);
+    const affected = (scopes)=>[
+            ...readings.values()
+        ].filter((row)=>scopes.has(scope(row))).map((row)=>row.id);
     for (const id of [
         ...readings.keys()
     ].sort()){
         const row = readings.get(id);
-        const key = JSON.stringify([
-            row.house,
-            row.cycle
-        ]);
+        const key = scope(row);
         const protocol = JSON.stringify([
             row.method,
             row.method_version
         ]);
-        if (protocols.has(key) && protocols.get(key) !== protocol) return hold('method_changed');
+        if (protocols.has(key) && protocols.get(key) !== protocol) methodsChanged.add(key);
         protocols.set(key, protocol);
         const bucket = JSON.stringify([
             row.house,
@@ -468,6 +609,7 @@ export function aggregate(observations, options) {
         if (!buckets.has(bucket)) buckets.set(bucket, []);
         buckets.get(bucket).push(row);
     }
+    if (methodsChanged.size) return hold('method_changed', 'verify_method', affected(methodsChanged));
     const mean = (xs)=>xs.reduce((s, x)=>s + x, 0) / xs.length;
     const cohorts = new Map();
     const groups = [];
@@ -496,7 +638,7 @@ export function aggregate(observations, options) {
         const cohort = JSON.stringify([
             ...plants.keys()
         ].sort());
-        if (cohorts.has(key) && cohorts.get(key) !== cohort) return hold('plants_changed');
+        if (cohorts.has(key) && cohorts.get(key) !== cohort) plantsChanged.add(key);
         cohorts.set(key, cohort);
         const values = equal ? [
             ...plants.values()
@@ -513,8 +655,9 @@ export function aggregate(observations, options) {
             evidence: rows.map((r)=>r.id)
         });
     }
+    if (plantsChanged.size) return hold('plants_changed', 'verify_plants', affected(plantsChanged));
     return {
-        rules: '0.3.0',
+        rules: RULES,
         reason: 'aggregated',
         groups,
         definition: {

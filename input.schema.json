@@ -1,6 +1,6 @@
 {
   "$schema": "https://json-schema.org/draft/2020-12/schema",
-  "$id": "https://cte-agri.com/schemas/nounou/cetra/input/0.3",
+  "$id": "https://cte-agri.com/schemas/nounou/cetra/input/0.4",
   "type": "object",
   "properties": {
     "plot": {
@@ -26,8 +26,21 @@
       }
     },
     "resolution": {
-      "$ref": "#/$defs/resolution"
-    }
+      "oneOf": [
+        {
+          "$ref": "#/$defs/resolution"
+        },
+        {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/resolution"
+          },
+          "minItems": 1,
+          "uniqueItems": true
+        }
+      ]
+    },
+    "as_of": false
   },
   "required": ["plot"],
   "additionalProperties": true,
@@ -42,7 +55,7 @@
     "properties": {
       "observations": {
         "items": {
-          "required": ["crop", "cycle", "method", "method_version"]
+          "required": ["crop", "cycle", "method", "method_version", "survey_id"]
         }
       }
     }
@@ -126,13 +139,26 @@
           "type": ["integer", "null"],
           "minimum": 0,
           "maximum": 9007199254740991
+        },
+        "survey_at": {
+          "type": "string",
+          "pattern": "^[1-9][0-9]{3}-(0[1-9]|1[0-2])-(0[1-9]|[12][0-9]|3[01])T([01][0-9]|2[0-3]):[0-5][0-9]:[0-5][0-9](\\.[0-9]{1,6})?(Z|[+-]([01][0-9]|2[0-3]):[0-5][0-9])$"
+        },
+        "members": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/id"
+          },
+          "minItems": 1,
+          "uniqueItems": true
         }
       },
       "required": ["id", "revision", "at", "plants", "plant_set", "fruit_count"],
       "additionalProperties": true,
       "dependentRequired": {
         "method": ["method_version"],
-        "method_version": ["method"]
+        "method_version": ["method"],
+        "survey_at": ["survey_id"]
       }
     },
     "report": {

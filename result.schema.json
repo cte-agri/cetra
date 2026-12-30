@@ -1,10 +1,10 @@
 {
   "$schema": "https://json-schema.org/draft/2020-12/schema",
-  "$id": "https://cte-agri.com/schemas/nounou/cetra/result/0.3",
+  "$id": "https://cte-agri.com/schemas/nounou/cetra/result/0.4",
   "type": "object",
   "properties": {
     "rules": {
-      "const": "0.3.0"
+      "const": "0.4.0"
     },
     "mode": {
       "enum": ["strict", "compat", null]
@@ -49,7 +49,9 @@
           "request_harvest_report",
           "confirm_harvest_report",
           "select_series",
-          "review_resolution"
+          "review_resolution",
+          "verify_survey_time",
+          "provide_snapshot"
         ]
       }
     }
@@ -121,7 +123,10 @@
             "comparable",
             "series_required",
             "series_not_found",
-            "invalid_resolution"
+            "invalid_resolution",
+            "survey_time_conflict",
+            "survey_order_uncertain",
+            "unsupported_as_of"
           ]
         },
         "evidence": {
@@ -153,7 +158,28 @@
           "uniqueItems": true
         },
         "resolution": {
-          "$ref": "#/$defs/resolution"
+          "oneOf": [
+            {
+              "$ref": "#/$defs/resolution"
+            },
+            {
+              "type": "array",
+              "items": {
+                "$ref": "#/$defs/resolution"
+              },
+              "minItems": 1,
+              "maxItems": 2,
+              "uniqueItems": true
+            }
+          ]
+        },
+        "ignored_resolutions": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/id"
+          },
+          "minItems": 1,
+          "uniqueItems": true
         }
       },
       "required": ["change", "reason", "evidence"],
@@ -220,7 +246,8 @@
             "draft_excluded",
             "revision_conflict",
             "invalid_report",
-            "invalid_plot"
+            "invalid_plot",
+            "unsupported_as_of"
           ]
         },
         "included": {

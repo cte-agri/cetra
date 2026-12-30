@@ -1,0 +1,75 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://cte-agri.com/schemas/nounou/cetra/stem-input/0.4",
+  "type": "object",
+  "properties": {
+    "observations": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "string",
+            "minLength": 1,
+            "pattern": "^(?![\\s\\uFEFF])[\\s\\S]*(?<![\\s\\uFEFF])$"
+          },
+          "house": {
+            "type": "string",
+            "minLength": 1,
+            "pattern": "^(?![\\s\\uFEFF])[\\s\\S]*(?<![\\s\\uFEFF])$"
+          },
+          "cycle": {
+            "type": "string",
+            "minLength": 1,
+            "pattern": "^(?![\\s\\uFEFF])[\\s\\S]*(?<![\\s\\uFEFF])$"
+          },
+          "month": {
+            "type": "string",
+            "pattern": "^[1-9][0-9]{3}-(0[1-9]|1[0-2])$"
+          },
+          "method": {
+            "type": "string",
+            "minLength": 1,
+            "pattern": "^(?![\\s\\uFEFF])[\\s\\S]*(?<![\\s\\uFEFF])$"
+          },
+          "method_version": {
+            "type": "string",
+            "minLength": 1,
+            "pattern": "^(?![\\s\\uFEFF])[\\s\\S]*(?<![\\s\\uFEFF])$"
+          },
+          "plant_id": {
+            "type": "string",
+            "minLength": 1,
+            "pattern": "^(?![\\s\\uFEFF])[\\s\\S]*(?<![\\s\\uFEFF])$"
+          },
+          "unit": {
+            "const": "mm"
+          },
+          "stem_diameter": {
+            "type": "number",
+            "minimum": 0,
+            "maximum": 1000000000
+          }
+        },
+        "required": [
+          "id",
+          "house",
+          "cycle",
+          "month",
+          "method",
+          "method_version",
+          "plant_id",
+          "unit",
+          "stem_diameter"
+        ],
+        "additionalProperties": true
+      },
+      "minItems": 1
+    },
+    "weighting": {
+      "enum": ["per_measurement", "equal_per_plant"]
+    }
+  },
+  "required": ["observations", "weighting"],
+  "additionalProperties": false
+}

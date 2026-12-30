@@ -9,7 +9,11 @@ permissions:
 
 jobs:
   examples:
-    runs-on: ubuntu-latest
+    runs-on: ubuntu-24.04
+    strategy:
+      fail-fast: false
+      matrix:
+        python: ['3.9', '3.11', '3.13', '3.14']
     timeout-minutes: 5
     steps:
       - uses: actions/checkout@v5
@@ -20,6 +24,11 @@ jobs:
           node-version: '24'
       - uses: actions/setup-python@v6
         with:
-          python-version: '3.13'
+          python-version: ${{ matrix.python }}
       - run: node scripts/generate.mjs --check
       - run: python3 scripts/test.py
+      - name: Validate schemas and fixture outputs
+        if: matrix.python == '3.13'
+        run: |
+          python3 -m pip install jsonschema==4.26.0
+          python3 scripts/check_schemas.py

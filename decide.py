@@ -4,6 +4,7 @@ import re
 from datetime import datetime
 from decimal import ROUND_HALF_UP, Decimal
 
+RULES = "0.4.0"
 STAMP = re.compile(
     r"[1-9]\d{3}-\d{2}-\d{2}T\d{2}:\d{2}:\d{2}(\.\d{1,6})?"
     r"(Z|[+-]([01]\d|2[0-3]):[0-5]\d)",
@@ -128,23 +129,41 @@ def series_hold(reason, rows):
     }
 
 
-def review(group, decision, count_ok):
-    # Accept one human decision only for the exact current set of candidates.
+def members(row):
+    return frozenset(row["members"]) if "members" in row else None
+
+
+def valid_choice(choice):
     fields = {"survey_id", "accepted", "rejected", "resolved_by", "reason"}
-    if not isinstance(decision, dict) or set(decision) != fields:
-        return None
+    return (
+        isinstance(choice, dict)
+        and set(choice) == fields
+        and text(choice["survey_id"])
+        and text(choice["resolved_by"])
+        and choice["reason"] == "duplicate_count"
+        and text(choice["accepted"])
+        and isinstance(choice["rejected"], list)
+        and len(choice["rejected"]) > 0
+        and all(map(text, choice["rejected"]))
+    )
+
+
+def historical_refs(group, choice):
+    """Identify an older survey without revalidating the old decision."""
+    revisions = {row["id"]: row["revision"] for row in group}
+    for value in [choice["accepted"], *choice["rejected"]]:
+        key, _, rev = value.rpartition("@")
+        if not re.fullmatch("[1-9][0-9]{0,15}", rev) or int(rev) > revisions.pop(
+            key, 0
+        ):
+            return False
+    return True
+
+
+def review(group, decision, count_ok):
+    # A choice inside the pair covers the complete bucket at the current revisions.
     accepted = decision["accepted"]
     rejected = decision["rejected"]
-    if (
-        len(group) < 2
-        or not text(decision["survey_id"])
-        or decision["reason"] != "duplicate_count"
-        or not text(decision["resolved_by"])
-        or not text(accepted)
-        or not isinstance(rejected, list)
-        or not all(map(text, rejected))
-    ):
-        return None
     refs = {ref(row) for row in group}
     if (
         accepted not in refs
@@ -157,6 +176,7 @@ def review(group, decision, count_ok):
             row.get("survey_id") != decision["survey_id"]
             or not count_ok(row)
             or row["fruit_count"] is None
+            or members(row) != members(group[0])
             or any(
                 k not in row or row[k] != group[0].get(k) for k in (*SERIES, "plants")
             )
@@ -204,8 +224,20 @@ def select_fruit(observations, mode, series, resolution):
     def valid(r):
         return (
             instant(r.get("at")) is not None
+            and (
+                "survey_at" not in r
+                or ("survey_id" in r and instant(r["survey_at"]) is not None)
+            )
             and text(r.get("plant_set"))
             and whole(r.get("plants"), 1)
+            and (
+                "members" not in r
+                or (
+                    isinstance(r["members"], list)
+                    and all(map(text, r["members"]))
+                    and len(members(r)) == len(r["members"]) == r["plants"]
+                )
+            )
             and all(k not in r or text(r[k]) for k in (*CONDITIONS, "survey_id"))
         )
 
@@ -217,9 +249,11 @@ def select_fruit(observations, mode, series, resolution):
     def values(r):
         return (
             instant(r["at"]),
+            instant(r.get("survey_at")),
             r.get("survey_id"),
             r["plant_set"],
             r["plants"],
+            members(r),
             count_ok(r),
             r.get("fruit_count") if count_ok(r) else None,
             *(r.get(k) for k in CONDITIONS),
@@ -241,38 +275,85 @@ def select_fruit(observations, mode, series, resolution):
     if series and not selected:
         return series_hold("series_not_found", rows)
     surveys = sum("survey_id" in r for r in selected)
-    if 0 < surveys < len(selected):
+    if surveys < len(selected) and (mode == "strict" or surveys):
         return hold_fruit(
             "survey_missing",
             sorted((ref(r) for r in selected if "survey_id" not in r), key=sort_key),
         )
 
-    # Group a survey before ordering it. Never break a tie by choosing a record ID.
     groups = {}
     for row in selected:
-        at = instant(row["at"])
-        groups.setdefault(row.get("survey_id", at), []).append(row)
+        key = row.get("survey_id", instant(row["at"]))
+        groups.setdefault(key, []).append(row)
+
+    explicit = any("survey_at" in row for row in selected)
+    bad_times = set()
     timeline = {}
     for group in groups.values():
-        last = max(instant(row["at"]) for row in group)
-        timeline.setdefault(last, []).extend(group)
+        if explicit:
+            bad_times.update(ref(r) for r in group if "survey_at" not in r)
+            stamps = {instant(r["survey_at"]) for r in group if "survey_at" in r}
+            if len(stamps) > 1:
+                bad_times.update(map(ref, group))
+            if not stamps:
+                continue
+        else:
+            stamps = {instant(r["at"]) for r in group}
+        timeline.setdefault(max(stamps), []).append((min(stamps), group))
+    if bad_times:
+        return hold_fruit("survey_time_conflict", sorted(bad_times, key=sort_key))
     if len({r["plant_set"] for r in selected}) > 1 and (
         len(selected) > 2 or len(timeline) == 1
     ):
         return series_hold("series_required", selected)
-    times = sorted(timeline)[-2:]
-    applied = None
+
+    # Prove both the order and the membership of the latest pair before review.
+    ends = sorted(timeline)
+    times = ends[-2:]
+    starts = {t: min(start for start, _ in timeline[t]) for t in times}
+    for i in range(len(ends) - len(times), len(ends)):
+        t = ends[i]
+        if (len(timeline[t]) > 1 and starts[t] < t) or (i and starts[t] <= ends[i - 1]):
+            cutoff = min(starts.values())
+            refs = [
+                ref(r)
+                for end in ends
+                if end >= cutoff
+                for _, group in timeline[end]
+                for r in group
+            ]
+            return hold_fruit("survey_order_uncertain", sorted(refs, key=sort_key))
+
+    buckets = {t: [r for _, group in timeline[t] for r in group] for t in times}
+    applied, unused = {}, set()
     if resolution is not NO_REVIEW:
-        for t in times:
-            applied = review(timeline[t], resolution, count_ok)
-            if applied:
-                timeline[t] = [r for r in timeline[t] if ref(r) == applied["accepted"]]
+        choices = resolution if isinstance(resolution, list) else [resolution]
+        active = {r.get("survey_id"): t for t in times for r in buckets[t]}
+        for choice in choices:
+            if not valid_choice(choice):
                 break
-        if not applied:
+            survey = choice["survey_id"]
+            if survey not in groups:
+                break
+            if survey not in active:
+                if survey in unused or not historical_refs(groups[survey], choice):
+                    break
+                unused.add(survey)
+                continue
+            t = active[survey]
+            if t in applied:
+                break
+            decision = review(buckets[t], choice, count_ok)
+            if not decision:
+                break
+            applied[t] = decision
+        if not choices or len(applied) + len(unused) != len(choices):
             return hold_fruit(
                 "invalid_resolution", sorted(map(ref, selected), key=sort_key)
             )
-    pair = [r for t in times for r in sorted(timeline[t], key=by_id)]
+        for t, decision in applied.items():
+            buckets[t] = [r for r in buckets[t] if ref(r) == decision["accepted"]]
+    pair = [r for t in times for r in sorted(buckets[t], key=by_id)]
     evidence = [ref(r) for r in pair]
     ignored = sorted(
         (ref(r) for r in selected if not count_ok(r) and ref(r) not in evidence),
@@ -280,7 +361,10 @@ def select_fruit(observations, mode, series, resolution):
     )
     result = compare_pair(pair, evidence, len(times), mode, bool(surveys), count_ok)
     if applied:
-        result["resolution"] = applied
+        ordered = [applied[t] for t in times if t in applied]
+        result["resolution"] = ordered if isinstance(resolution, list) else ordered[0]
+    if unused:
+        result["ignored_resolutions"] = sorted(unused, key=sort_key)
     if ignored:
         result["ignored_invalid"] = ignored
     return result
@@ -299,7 +383,7 @@ def compare_pair(pair, evidence, time_count, mode, surveys, count_ok):
         return hold_fruit("observation_missing", evidence)
     absent = [k for k in CONDITIONS if k not in a]
     if (
-        any((k in a) != (k in b) for k in CONDITIONS)
+        any((k in a) != (k in b) for k in (*CONDITIONS, "members"))
         or ("method" in a) != ("method_version" in a)
         or (absent and mode == "strict")
     ):
@@ -312,7 +396,11 @@ def compare_pair(pair, evidence, time_count, mode, surveys, count_ok):
         "method_version"
     ):
         return hold_fruit("method_changed", evidence)
-    if a["plant_set"] != b["plant_set"] or a["plants"] != b["plants"]:
+    if (
+        a["plant_set"] != b["plant_set"]
+        or a["plants"] != b["plants"]
+        or members(a) != members(b)
+    ):
         return hold_fruit("plants_changed", evidence)
     notes = [] if surveys else ["time_only"]
     if absent:
@@ -396,6 +484,8 @@ ACTIONS = {
     "series_required": "select_series",
     "series_not_found": "verify_series",
     "invalid_resolution": "review_resolution",
+    "survey_order_uncertain": "verify_survey_time",
+    "survey_time_conflict": "verify_survey_time",
     "survey_missing": "verify_survey",
     "invalid_observation": "review_observations",
     "insufficient_history": "add_observation",
@@ -414,7 +504,7 @@ ACTIONS = {
 
 def decide(data):
     mode = data.get("mode", "strict") if isinstance(data, dict) else "strict"
-    meta = {"rules": "0.3.0", "mode": mode if mode in ("strict", "compat") else None}
+    meta = {"rules": RULES, "mode": mode if mode in ("strict", "compat") else None}
     if not isinstance(data, dict) or not text(data.get("plot")):
         return {
             **meta,
@@ -422,6 +512,14 @@ def decide(data):
             "fruit": hold_fruit("invalid_plot"),
             "harvest": hold_harvest("invalid_plot"),
             "checks": ["specify_plot"],
+        }
+    if "as_of" in data:
+        return {
+            **meta,
+            "plot": data["plot"],
+            "fruit": hold_fruit("unsupported_as_of"),
+            "harvest": hold_harvest("unsupported_as_of"),
+            "checks": ["provide_snapshot"],
         }
     series = data.get("series", None)
     fruit = compare_fruit(
@@ -454,44 +552,69 @@ def decide(data):
 def aggregate(observations, *, weighting=None):
     """Monthly stem diameter in mm. Supply local months and immutable reading IDs."""
 
-    def hold(reason):
-        return {"rules": "0.3.0", "reason": reason, "groups": []}
+    def hold(reason, action, evidence=(), invalid_fields=()):
+        return {
+            "rules": RULES,
+            "reason": reason,
+            "groups": [],
+            "checks": [action],
+            "evidence": sorted(set(evidence), key=sort_key),
+            **({"invalid_fields": sorted(invalid_fields)} if invalid_fields else {}),
+        }
 
     if weighting not in ("equal_per_plant", "per_measurement"):
-        return hold("invalid_weighting")
+        return hold("invalid_weighting", "select_weighting")
     if not isinstance(observations, list) or not observations:
-        return hold("invalid_measurement")
+        return hold(
+            "invalid_measurement",
+            "review_measurements",
+            invalid_fields=["observations"],
+        )
 
     fields = ("house", "cycle", "month", "plant_id", "method", "method_version")
     readings = {}
-    conflict = False
+    invalid, malformed, conflicts = set(), set(), set()
     for row in observations:
-        if not isinstance(row, dict) or not all(
-            text(row.get(k)) for k in ("id", *fields)
-        ):
-            return hold("invalid_measurement")
+        if not isinstance(row, dict):
+            malformed.add("row")
+            continue
+        errors = {k for k in ("id", *fields) if not text(row.get(k))}
         mm = row.get("stem_diameter")
-        if (
-            row.get("unit") != "mm"
-            or type(mm) not in (int, float)
-            or not 0 <= mm <= 1e9
-            or not re.fullmatch(r"[1-9][0-9]{3}-(0[1-9]|1[0-2])", row["month"])
+        if row.get("unit") != "mm":
+            errors.add("unit")
+        if type(mm) not in (int, float) or not 0 <= mm <= 1e9:
+            errors.add("stem_diameter")
+        if "month" not in errors and not re.fullmatch(
+            r"[1-9][0-9]{3}-(0[1-9]|1[0-2])", row["month"]
         ):
-            return hold("invalid_measurement")
+            errors.add("month")
+        if errors:
+            malformed.update(errors)
+            if "id" not in errors:
+                invalid.add(row["id"])
+            continue
         values = (*(row[k] for k in fields), mm)
         if readings.setdefault(row["id"], values) != values:
-            conflict = True
-    if conflict:
-        return hold("measurement_conflict")
+            conflicts.add(row["id"])
+    if malformed:
+        return hold("invalid_measurement", "review_measurements", invalid, malformed)
+    if conflicts:
+        return hold("measurement_conflict", "review_measurements", conflicts)
 
     # Stable addition order across implementations, independent of delivery order.
-    buckets = {}
-    protocols = {}
+    buckets, protocols = {}, {}
+    methods_changed, plants_changed = set(), set()
     for key in sorted(readings, key=sort_key):
         house, cycle, month, plant, method, version, mm = readings[key]
         if protocols.setdefault((house, cycle), (method, version)) != (method, version):
-            return hold("method_changed")
+            methods_changed.add((house, cycle))
         buckets.setdefault((house, cycle, month), []).append((key, plant, mm))
+
+    def affected(scopes):
+        return [key for key, reading in readings.items() if reading[:2] in scopes]
+
+    if methods_changed:
+        return hold("method_changed", "verify_method", affected(methods_changed))
 
     def mean(values):
         total = 0.0
@@ -509,7 +632,7 @@ def aggregate(observations, *, weighting=None):
         for _, plant, mm in rows:
             plants.setdefault(plant, []).append(mm)
         if cohorts.setdefault((house, cycle), set(plants)) != set(plants):
-            return hold("plants_changed")
+            plants_changed.add((house, cycle))
         values = [mean(v) for v in plants.values()] if equal else [r[2] for r in rows]
         method, version = protocols[house, cycle]
         groups.append(
@@ -525,8 +648,10 @@ def aggregate(observations, *, weighting=None):
                 "evidence": [r[0] for r in rows],
             }
         )
+    if plants_changed:
+        return hold("plants_changed", "verify_plants", affected(plants_changed))
     return {
-        "rules": "0.3.0",
+        "rules": RULES,
         "reason": "aggregated",
         "groups": groups,
         "definition": {

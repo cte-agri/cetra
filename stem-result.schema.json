@@ -1,0 +1,297 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://cte-agri.com/schemas/nounou/cetra/stem-result/0.4",
+  "oneOf": [
+    {
+      "type": "object",
+      "properties": {
+        "rules": {
+          "const": "0.4.0"
+        },
+        "reason": {
+          "const": "aggregated"
+        },
+        "groups": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "properties": {
+              "house": {
+                "type": "string",
+                "minLength": 1,
+                "pattern": "^(?![\\s\\uFEFF])[\\s\\S]*(?<![\\s\\uFEFF])$"
+              },
+              "cycle": {
+                "type": "string",
+                "minLength": 1,
+                "pattern": "^(?![\\s\\uFEFF])[\\s\\S]*(?<![\\s\\uFEFF])$"
+              },
+              "month": {
+                "type": "string",
+                "pattern": "^[1-9][0-9]{3}-(0[1-9]|1[0-2])$"
+              },
+              "method": {
+                "type": "string",
+                "minLength": 1,
+                "pattern": "^(?![\\s\\uFEFF])[\\s\\S]*(?<![\\s\\uFEFF])$"
+              },
+              "method_version": {
+                "type": "string",
+                "minLength": 1,
+                "pattern": "^(?![\\s\\uFEFF])[\\s\\S]*(?<![\\s\\uFEFF])$"
+              },
+              "plants": {
+                "type": "integer",
+                "minimum": 1
+              },
+              "readings": {
+                "type": "integer",
+                "minimum": 1
+              },
+              "mean_mm": {
+                "type": "number",
+                "minimum": 0
+              },
+              "evidence": {
+                "type": "array",
+                "items": {
+                  "type": "string",
+                  "minLength": 1,
+                  "pattern": "^(?![\\s\\uFEFF])[\\s\\S]*(?<![\\s\\uFEFF])$"
+                },
+                "minItems": 1,
+                "uniqueItems": true
+              }
+            },
+            "required": [
+              "house",
+              "cycle",
+              "month",
+              "method",
+              "method_version",
+              "plants",
+              "readings",
+              "mean_mm",
+              "evidence"
+            ],
+            "additionalProperties": false
+          },
+          "minItems": 1
+        },
+        "definition": {
+          "type": "object",
+          "properties": {
+            "metric": {
+              "const": "stem_diameter"
+            },
+            "unit": {
+              "const": "mm"
+            },
+            "observation_unit": {
+              "const": "measurement"
+            },
+            "population": {
+              "const": "fixed_sample"
+            },
+            "weighting": {
+              "enum": ["per_measurement", "equal_per_plant"]
+            },
+            "aggregation_unit": {
+              "enum": ["plant", "measurement"]
+            }
+          },
+          "required": [
+            "metric",
+            "unit",
+            "observation_unit",
+            "population",
+            "weighting",
+            "aggregation_unit"
+          ],
+          "additionalProperties": false,
+          "if": {
+            "properties": {
+              "weighting": {
+                "const": "equal_per_plant"
+              }
+            }
+          },
+          "then": {
+            "properties": {
+              "aggregation_unit": {
+                "const": "plant"
+              }
+            }
+          },
+          "else": {
+            "properties": {
+              "aggregation_unit": {
+                "const": "measurement"
+              }
+            }
+          }
+        }
+      },
+      "required": ["rules", "reason", "groups", "definition"],
+      "additionalProperties": false
+    },
+    {
+      "type": "object",
+      "properties": {
+        "rules": {
+          "const": "0.4.0"
+        },
+        "reason": {
+          "const": "invalid_weighting"
+        },
+        "groups": {
+          "const": []
+        },
+        "checks": {
+          "const": ["select_weighting"]
+        },
+        "evidence": {
+          "const": []
+        }
+      },
+      "required": ["rules", "reason", "groups", "checks", "evidence"],
+      "additionalProperties": false
+    },
+    {
+      "type": "object",
+      "properties": {
+        "rules": {
+          "const": "0.4.0"
+        },
+        "reason": {
+          "const": "invalid_measurement"
+        },
+        "groups": {
+          "const": []
+        },
+        "checks": {
+          "const": ["review_measurements"]
+        },
+        "evidence": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "minLength": 1,
+            "pattern": "^(?![\\s\\uFEFF])[\\s\\S]*(?<![\\s\\uFEFF])$"
+          },
+          "minItems": 0,
+          "uniqueItems": true
+        },
+        "invalid_fields": {
+          "type": "array",
+          "items": {
+            "enum": [
+              "observations",
+              "row",
+              "id",
+              "house",
+              "cycle",
+              "month",
+              "method",
+              "method_version",
+              "plant_id",
+              "unit",
+              "stem_diameter"
+            ]
+          },
+          "minItems": 1,
+          "uniqueItems": true
+        }
+      },
+      "required": ["rules", "reason", "groups", "checks", "evidence", "invalid_fields"],
+      "additionalProperties": false
+    },
+    {
+      "type": "object",
+      "properties": {
+        "rules": {
+          "const": "0.4.0"
+        },
+        "reason": {
+          "const": "measurement_conflict"
+        },
+        "groups": {
+          "const": []
+        },
+        "checks": {
+          "const": ["review_measurements"]
+        },
+        "evidence": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "minLength": 1,
+            "pattern": "^(?![\\s\\uFEFF])[\\s\\S]*(?<![\\s\\uFEFF])$"
+          },
+          "minItems": 1,
+          "uniqueItems": true
+        }
+      },
+      "required": ["rules", "reason", "groups", "checks", "evidence"],
+      "additionalProperties": false
+    },
+    {
+      "type": "object",
+      "properties": {
+        "rules": {
+          "const": "0.4.0"
+        },
+        "reason": {
+          "const": "method_changed"
+        },
+        "groups": {
+          "const": []
+        },
+        "checks": {
+          "const": ["verify_method"]
+        },
+        "evidence": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "minLength": 1,
+            "pattern": "^(?![\\s\\uFEFF])[\\s\\S]*(?<![\\s\\uFEFF])$"
+          },
+          "minItems": 1,
+          "uniqueItems": true
+        }
+      },
+      "required": ["rules", "reason", "groups", "checks", "evidence"],
+      "additionalProperties": false
+    },
+    {
+      "type": "object",
+      "properties": {
+        "rules": {
+          "const": "0.4.0"
+        },
+        "reason": {
+          "const": "plants_changed"
+        },
+        "groups": {
+          "const": []
+        },
+        "checks": {
+          "const": ["verify_plants"]
+        },
+        "evidence": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "minLength": 1,
+            "pattern": "^(?![\\s\\uFEFF])[\\s\\S]*(?<![\\s\\uFEFF])$"
+          },
+          "minItems": 1,
+          "uniqueItems": true
+        }
+      },
+      "required": ["rules", "reason", "groups", "checks", "evidence"],
+      "additionalProperties": false
+    }
+  ]
+}
