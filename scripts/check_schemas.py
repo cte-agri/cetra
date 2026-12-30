@@ -72,3 +72,40 @@ if __name__ == "__main__":
     reject(
         aggregate, {"rules": value["rules"], "reason": "plants_changed", "groups": []}
     )
+    answered = load("cases.json")[0]["expected"]
+    fruit = answered["fruit"]
+    reject(result, dict(answered, fruit=dict(fruit, status="review_required")))
+    reject(
+        result, dict(answered, fruit={k: v for k, v in fruit.items() if k != "basis"})
+    )
+    reject(
+        result,
+        dict(
+            answered,
+            fruit=dict(fruit, basis=dict(fruit["basis"], survey_identity="time_only")),
+        ),
+    )
+    held = next(
+        c["expected"]
+        for c in load("cases.json")
+        if c["expected"]["fruit"]["change"] is None
+    )
+    reject(result, dict(held, fruit=dict(held["fruit"], basis=fruit["basis"])))
+    reject(
+        result,
+        dict(answered, harvest=dict(answered["harvest"], status="insufficient_data")),
+    )
+    reject(aggregate, dict(value, status="review_required"))
+
+    legacy = next(
+        c["expected"]
+        for c in load("cases.json")
+        if len(c["expected"]["fruit"].get("notes", [])) == 2
+    )
+    for note in ("time_only", "conditions_assumed"):
+        reject(result, dict(legacy, fruit=dict(legacy["fruit"], notes=[note])))
+    reject(result, dict(legacy, mode="strict"))
+    reject(
+        result,
+        dict(answered, fruit=dict(fruit, basis=dict(fruit["basis"], method="assumed"))),
+    )

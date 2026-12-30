@@ -5,6 +5,8 @@
 3. Run `python3 verify.py answers.json`. The checker imports no reference implementation. It exits 0 on a match, 1 on a mismatch and 2 on invalid input.
 4. For an independent exercise, give the implementer the specification, the four schemas and the input arrays emitted below. The evaluator keeps the case files with their answers and runs the verifier after receiving the outputs. These public fixtures are examples, not a blind test. For a blind check, set aside independent synthetic inputs and expected results before the exercise. Record any point where two readings of the spec produce different results. Report the smallest input that distinguishes them.
 
+Run `python3 scripts/test_migration.py` for local CSV audit checks. Run `python3 scripts/test_windows.py` for the independent ordering check against Python. It enumerates all sequences consistent with the partial order of two to four nonzero survey intervals over eight instants. Across 35,931 unordered interval combinations, including repeats, 153 admit one latest pair and 35,778 require review. These counts measure synthetic coverage only.
+
 ## Order and replay / 順序変更と再送
 
 ```sh

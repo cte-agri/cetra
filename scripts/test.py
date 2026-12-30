@@ -351,3 +351,6 @@ if __name__ == "__main__":
     check_survey_order()
     check_mutations(False)
     check_mutations(True)
+    run(PYTHON, "scripts/test_migration.py")
+    print("Migration checks passed")
+    print(run(PYTHON, "scripts/test_windows.py").strip())

@@ -1,4 +1,4 @@
-const RULES = '0.4.0';
+const RULES = '0.5.0';
 const stamp = /^[1-9]\d{3}-(0[1-9]|1[0-2])-(0[1-9]|[12]\d|3[01])T([01]\d|2[0-3]):[0-5]\d:[0-5]\d(\.\d{1,6})?(Z|[+-]([01]\d|2[0-3]):[0-5]\d)$/;
 function instant(at) {
     if (typeof at !== 'string' || !stamp.test(at)) return null;
@@ -53,8 +53,33 @@ function latest(rows) {
         ...current.values()
     ];
 }
+function holdStatus(reason) {
+    if ([
+        'series_required',
+        'series_not_found',
+        'invalid_weighting'
+    ].includes(reason)) return 'selection_required';
+    if ([
+        'insufficient_history',
+        'observation_missing',
+        'conditions_missing',
+        'survey_missing',
+        'not_received'
+    ].includes(reason)) return 'insufficient_data';
+    if ([
+        'invalid_plot',
+        'invalid_mode',
+        'invalid_series',
+        'invalid_observation',
+        'invalid_report',
+        'invalid_measurement',
+        'unsupported_as_of'
+    ].includes(reason)) return 'invalid_input';
+    return 'review_required';
+}
 const holdFruit = (reason, evidence = [])=>({
         change: null,
+        status: holdStatus(reason),
         reason,
         evidence
     });
@@ -324,6 +349,14 @@ function comparePair(pair, timeCount, mode, surveys) {
     return {
         change: b.fruit_count - a.fruit_count,
         reason: 'comparable',
+        status: 'answered',
+        basis: {
+            membership: 'members' in a ? 'member_ids' : 'plant_set_and_count',
+            survey_identity: surveys ? 'explicit_id' : 'time_only',
+            temporal_order: 'survey_at' in a ? 'survey_at' : surveys ? 'disjoint_intervals' : 'observation_time',
+            method: 'method' in a ? 'same_version' : 'assumed',
+            assumed_conditions: conditions.filter((k)=>!(k in a))
+        },
         evidence,
         ...notes.length ? {
             notes
@@ -338,6 +371,7 @@ function grams(kg) {
 }
 const holdHarvest = (reason, excluded = [])=>({
         confirmed_kg: null,
+        status: holdStatus(reason),
         reason,
         included: [],
         excluded
@@ -378,6 +412,7 @@ function totalHarvest(reports, plot) {
     if (rounded) notes.push('rounded_to_zero');
     return {
         confirmed_kg: used.size ? sum / 1000 : null,
+        status: used.size ? 'answered' : 'review_required',
         reason,
         included: [
             ...used
@@ -527,6 +562,7 @@ export function aggregate(observations, options) {
             rules: RULES,
             reason,
             groups: [],
+            status: holdStatus(reason),
             checks: [
                 action
             ],
@@ -659,6 +695,7 @@ export function aggregate(observations, options) {
     return {
         rules: RULES,
         reason: 'aggregated',
+        status: 'answered',
         groups,
         definition: {
             metric: 'stem_diameter',

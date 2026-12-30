@@ -1,12 +1,12 @@
 {
   "$schema": "https://json-schema.org/draft/2020-12/schema",
-  "$id": "https://cte-agri.com/schemas/nounou/cetra/stem-result/0.4",
+  "$id": "https://cte-agri.com/schemas/nounou/cetra/stem-result/0.5",
   "oneOf": [
     {
       "type": "object",
       "properties": {
         "rules": {
-          "const": "0.4.0"
+          "const": "0.5.0"
         },
         "reason": {
           "const": "aggregated"
@@ -130,16 +130,19 @@
               }
             }
           }
+        },
+        "status": {
+          "const": "answered"
         }
       },
-      "required": ["rules", "reason", "groups", "definition"],
+      "required": ["rules", "reason", "groups", "definition", "status"],
       "additionalProperties": false
     },
     {
       "type": "object",
       "properties": {
         "rules": {
-          "const": "0.4.0"
+          "const": "0.5.0"
         },
         "reason": {
           "const": "invalid_weighting"
@@ -152,16 +155,19 @@
         },
         "evidence": {
           "const": []
+        },
+        "status": {
+          "const": "selection_required"
         }
       },
-      "required": ["rules", "reason", "groups", "checks", "evidence"],
+      "required": ["rules", "reason", "groups", "checks", "evidence", "status"],
       "additionalProperties": false
     },
     {
       "type": "object",
       "properties": {
         "rules": {
-          "const": "0.4.0"
+          "const": "0.5.0"
         },
         "reason": {
           "const": "invalid_measurement"
@@ -201,16 +207,19 @@
           },
           "minItems": 1,
           "uniqueItems": true
+        },
+        "status": {
+          "const": "invalid_input"
         }
       },
-      "required": ["rules", "reason", "groups", "checks", "evidence", "invalid_fields"],
+      "required": ["rules", "reason", "groups", "checks", "evidence", "invalid_fields", "status"],
       "additionalProperties": false
     },
     {
       "type": "object",
       "properties": {
         "rules": {
-          "const": "0.4.0"
+          "const": "0.5.0"
         },
         "reason": {
           "const": "measurement_conflict"
@@ -230,16 +239,19 @@
           },
           "minItems": 1,
           "uniqueItems": true
+        },
+        "status": {
+          "const": "review_required"
         }
       },
-      "required": ["rules", "reason", "groups", "checks", "evidence"],
+      "required": ["rules", "reason", "groups", "checks", "evidence", "status"],
       "additionalProperties": false
     },
     {
       "type": "object",
       "properties": {
         "rules": {
-          "const": "0.4.0"
+          "const": "0.5.0"
         },
         "reason": {
           "const": "method_changed"
@@ -259,16 +271,19 @@
           },
           "minItems": 1,
           "uniqueItems": true
+        },
+        "status": {
+          "const": "review_required"
         }
       },
-      "required": ["rules", "reason", "groups", "checks", "evidence"],
+      "required": ["rules", "reason", "groups", "checks", "evidence", "status"],
       "additionalProperties": false
     },
     {
       "type": "object",
       "properties": {
         "rules": {
-          "const": "0.4.0"
+          "const": "0.5.0"
         },
         "reason": {
           "const": "plants_changed"
@@ -288,9 +303,12 @@
           },
           "minItems": 1,
           "uniqueItems": true
+        },
+        "status": {
+          "const": "review_required"
         }
       },
-      "required": ["rules", "reason", "groups", "checks", "evidence"],
+      "required": ["rules", "reason", "groups", "checks", "evidence", "status"],
       "additionalProperties": false
     }
   ]

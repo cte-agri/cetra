@@ -4,7 +4,7 @@ import re
 from datetime import datetime
 from decimal import ROUND_HALF_UP, Decimal
 
-RULES = "0.4.0"
+RULES = "0.5.0"
 STAMP = re.compile(
     r"[1-9]\d{3}-\d{2}-\d{2}T\d{2}:\d{2}:\d{2}(\.\d{1,6})?"
     r"(Z|[+-]([01]\d|2[0-3]):[0-5]\d)",
@@ -89,8 +89,37 @@ def latest(rows):
     return list(current.values())
 
 
+def hold_status(reason):
+    if reason in ("series_required", "series_not_found", "invalid_weighting"):
+        return "selection_required"
+    if reason in (
+        "insufficient_history",
+        "observation_missing",
+        "conditions_missing",
+        "survey_missing",
+        "not_received",
+    ):
+        return "insufficient_data"
+    if reason in (
+        "invalid_plot",
+        "invalid_mode",
+        "invalid_series",
+        "invalid_observation",
+        "invalid_report",
+        "invalid_measurement",
+        "unsupported_as_of",
+    ):
+        return "invalid_input"
+    return "review_required"
+
+
 def hold_fruit(reason, evidence=()):
-    return {"change": None, "reason": reason, "evidence": list(evidence)}
+    return {
+        "change": None,
+        "status": hold_status(reason),
+        "reason": reason,
+        "evidence": list(evidence),
+    }
 
 
 SERIES = ("plant_set", *CONDITIONS)
@@ -408,6 +437,20 @@ def compare_pair(pair, evidence, time_count, mode, surveys, count_ok):
     return {
         "change": int(b["fruit_count"] - a["fruit_count"]),
         "reason": "comparable",
+        "status": "answered",
+        "basis": {
+            "membership": "member_ids" if "members" in a else "plant_set_and_count",
+            "survey_identity": "explicit_id" if surveys else "time_only",
+            "temporal_order": (
+                "survey_at"
+                if "survey_at" in a
+                else "disjoint_intervals"
+                if surveys
+                else "observation_time"
+            ),
+            "method": "same_version" if "method" in a else "assumed",
+            "assumed_conditions": absent,
+        },
         "evidence": evidence,
         **({"notes": notes} if notes else {}),
     }
@@ -416,6 +459,7 @@ def compare_pair(pair, evidence, time_count, mode, surveys, count_ok):
 def hold_harvest(reason, excluded=()):
     return {
         "confirmed_kg": None,
+        "status": hold_status(reason),
         "reason": reason,
         "included": [],
         "excluded": list(excluded),
@@ -471,6 +515,7 @@ def total_harvest(reports, plot):
         notes.append("rounded_to_zero")
     return {
         "confirmed_kg": grams / 1000 if used else None,
+        "status": "answered" if used else "review_required",
         "reason": "draft_excluded" if waiting else "corrected" if corrected else reason,
         "included": [ref(r) for r in used],
         "excluded": [ref(r) for r in sorted(rows, key=by_id) if ref(r) not in included],
@@ -557,6 +602,7 @@ def aggregate(observations, *, weighting=None):
             "rules": RULES,
             "reason": reason,
             "groups": [],
+            "status": hold_status(reason),
             "checks": [action],
             "evidence": sorted(set(evidence), key=sort_key),
             **({"invalid_fields": sorted(invalid_fields)} if invalid_fields else {}),
@@ -653,6 +699,7 @@ def aggregate(observations, *, weighting=None):
     return {
         "rules": RULES,
         "reason": "aggregated",
+        "status": "answered",
         "groups": groups,
         "definition": {
             "metric": "stem_diameter",

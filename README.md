@@ -5,7 +5,18 @@ Can you compare two counts of visible fruit? Cetra checks the sampled plants, su
 [Interactive demo](https://cetra.nounou.dev/#demo) · [日本語ガイド](GUIDE.md#日本語) · [Rules](SPEC.md) · [Changelog](CHANGELOG.md) · [Contribute](CONTRIBUTING.md)
 
 > [!IMPORTANT]
-> **Upgrading to 0.4.0.** In [0.3.0](https://cetra.nounou.dev/samples/0.3.0/cetra-samples.zip) a rejected reading can reverse a comparison if survey intervals overlap. [Recheck earlier results](CHANGELOG.md) before using them.
+> **Recheck results saved with 0.3.0.** In [0.3.0](https://cetra.nounou.dev/samples/0.3.0/cetra-samples.zip) a rejected reading can reverse a comparison if survey intervals overlap. [Recheck earlier results](CHANGELOG.md) before using them.
+
+## Check your CSV with Cetra 0.5.0
+
+Run these commands with Python 3.9+ in the repository root or the extracted `cetra-samples.zip`. The audit reads the file locally and leaves it unchanged.
+
+```sh
+python3 audit.py observations.csv
+python3 audit.py series.csv --plant-set set-1 --details
+```
+
+The first command checks how many plots have an answer in strict mode. The second shows the chosen series with local evidence. [Read the migration guide](GUIDE.md#migration-audit). A numeric `fruit.change` now carries `fruit.basis`. Check whether the sample was matched by individual IDs or by group ID and size alone. Render each metric's `status` with its reasons, notes and pending checks. If you validate outputs, update the [decision](result.schema.json) and [stem](stem-result.schema.json) schemas with the code. The 0.4.0 inputs still work.
 
 ## Try the same survey two ways
 
@@ -15,7 +26,7 @@ Use Python 3.9 or later from the repository root. The examples use synthetic tom
 python3 check.py observations.csv --plot tomato-a
 ```
 
-The same ten plants had 112 visible fruit on December 7 and 128 on December 14. The result cites both records and reports **+16 visible fruit**. These counts alone cannot tell us how many fruit set or were harvested.
+The same group ID and sample size were recorded for 112 visible fruit on December 7 and 128 on December 14. The CSV has no individual IDs, so `fruit.basis.membership` is `plant_set_and_count`. The result cites both records and reports **+16 visible fruit**. These counts alone cannot tell us how many fruit set or were harvested.
 
 The default `strict` mode requires a `survey_id` for every selected observation. A recount five minutes later may still be the same survey. Use `--mode compat` only for legacy records without any survey IDs, and display the `time_only` caveat. Never derive an ID from a row number or a timestamp.
 
@@ -43,7 +54,7 @@ To use your own data, keep it outside the repository and follow the [CSV guide](
 
 ## Observation kernel · development preview
 
-Can you prove a decrease even when the amount is unknown? The [observation kernel](kernel/README.md) answers seven questions about reported values, matched groups, sampling weights and sensor intervals. It has separate input and result schemas. Run it locally with synthetic data. The existing tomato CLI and versioned downloads are unchanged.
+Can you prove a decrease even when the amount is unknown? The [observation kernel](kernel/README.md) answers seven questions about reported values, matched groups, sampling weights and sensor intervals. It has separate input and result schemas. Run it locally with synthetic data. Use the `kernel/` directory in the source archive for this separately versioned preview (`0.1.0.dev1`). The smaller `cetra-samples.zip` contains the tomato tools only.
 
 [日本語ガイド](kernel/README.md) · [Kernel specification](kernel/SPEC.md) · [Conformance cases](kernel/cases.json)
 
@@ -54,6 +65,7 @@ With Python 3.9+ and Node.js 24 installed, run the offline tests. They include s
 ```sh
 node scripts/generate.mjs --check
 python3 scripts/test.py
+python3 -m unittest discover -s kernel/tests
 ```
 
 CI also runs `python3 scripts/check_schemas.py` with the development dependency `jsonschema==4.26.0`. The rules, CSV tool and verifier need no installed packages.
@@ -62,7 +74,9 @@ For just one implementation, run `python3 example.py cases.json`, `node example.
 
 ## 日本語
 
-0.4.0 への移行時は、調査 ID を確認してください。0.3.0 では不採用の観測時刻が比較結果に影響します。調査期間が重なる場合は、元の記録を確認してから再判定してください。
+0.5.0 では `python3 audit.py observations.csv` で CSV を移行前に検査できます。既定は集計のみです。区画別の根拠は `--details` で確認します。`status` は指標別の回答状態、`fruit.basis` は比較できたときに照合した条件です。0.4.0 の入力はそのまま使えます。結果を検証する場合は、出力スキーマも更新してください。
+
+0.3.0 以前からの移行時は、調査 ID を確認してください。0.3.0 では不採用の観測時刻が比較結果に影響します。調査期間が重なる場合は、元の記録を確認してから再判定してください。
 
 Cetra は、同じ株を同じ条件で調べたかを確かめ、見えている果数の差と根拠を返します。条件が不足していれば比較を保留します。収穫報告は確定分だけを集計します。既定では調査 ID が必要です。過去の採否は履歴に残したまま渡せます。直近の比較に使わなかった調査 ID は `fruit.ignored_resolutions` に返します。
 

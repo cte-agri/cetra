@@ -1,4 +1,4 @@
-# Cetra 0.4.0 · Tomato sample / トマトの観測と収穫
+# Cetra 0.5.0 · Tomato sample / トマトの観測と収穫
 
 ## 日本語
 
@@ -10,10 +10,12 @@ python3 check.py observations.csv --plot tomato-a --harvest harvest.csv
 python3 example.py cases.json
 ```
 
-1. 初期の2件は同じ10株で112果と128果。見えている果数の差は＋16です。収量や新たな着果は推定しません。
+1. 初期の2件は株集合 ID と株数（10株）が一致し、112果と128果です。個体 ID は記録されていません。見えている果数の差は＋16です。収量や新たな着果は推定しません。
 2. コピーした CSV の最後の行で `plant_set` を変更すると差は `null`。元の CSV に戻し、12月7日の行を別 ID でもう1件追加すると `ambiguous_observation`。該当する記録を確認してください。
 3. 収穫 CSV の30 kg は下書きなので未確定です。確認済みの例を試すにはコピー上で `status` を `confirmed` に変えます。元データを変更する機能はありません。
 4. 自分の CSV は UTF-8（BOM 可）・カンマ区切りで、下表の列を用意します。列名が違う場合は `--map id=記録番号 --map at=観測日時` のように指定してください。指定区画は完全一致で選びます。
+
+**0.3.0 で採否を指定した場合**　調査が重なると不採用の行の時刻で比較順が逆転する場合があります。不採用の行と前後の調査を含めて再計算してください。詳しくは [変更履歴](CHANGELOG.md) を参照してください。
 
 **旧版を保存している方へ**　検証データが18件の版では、同時刻に複数の観測があると入力順で増減が逆転する場合があります。収穫量の端数処理も修正しました。保存済みのファイルは自動更新されません。この版を別のフォルダに用意し、元の観測と収穫報告を含む入力 JSON を `previous.json` としてそこにコピーして、`python3 example.py previous.json` で再計算してください。`ambiguous_observation` が返ったら、根拠にある記録を確認するまで増減の判断を保留します。
 
@@ -21,7 +23,9 @@ python3 example.py cases.json
 
 ## English
 
-Run the commands above from the repository root or the extracted ZIP folder with Python 3.9+. No account, network or additional packages are required. A change of +16 describes visible fruit on the same plants. It does not measure new fruit set or yield. Try changing the second plant set or adding another ID at the first instant. Both changes should hold the comparison. The sample harvest is a draft. To try a confirmed report, edit a copy. Use UTF-8 CSV and the exact plot ID. Map local headers with `--map id=record_number --map at=timestamp`.
+Run the commands above from the repository root or the extracted ZIP folder with Python 3.9+. No account, network or additional packages are required. A change of +16 describes visible fruit for a matching plant set ID and count. This example lacks individual plant IDs. It does not measure new fruit set or yield. Try changing the second plant set or adding another ID at the first instant. Both changes should hold the comparison. The sample harvest is a draft. To try a confirmed report, edit a copy. Use UTF-8 CSV and the exact plot ID. Map local headers with `--map id=record_number --map at=timestamp`.
+
+**Reviews saved with 0.3.0** — A rejected reading could reverse the order of overlapping surveys. Replay all candidates, including rejected readings and adjacent surveys. See the [changelog](CHANGELOG.md).
 
 **Rechecking earlier results** — In the version with 18 cases, input order could reverse the sign of a change when observations shared a timestamp. Version 0.1.0 also corrects rounding for harvest weights. Saved copies do not update automatically. Use this version in a separate folder, copy your original observations and harvest reports there as a single input file named `previous.json`, and run `python3 example.py previous.json`. If you see `ambiguous_observation`, check the cited records before reporting a change.
 
@@ -38,6 +42,32 @@ python3 check.py series.csv --plot tomato-a --plant-set set-2
 Both sets were counted in the same surveys. Without a selector, `series_required` lists the options in `fruit.available_series` (exit 1). With a selector the results are +16 and −5.
 
 同じ2回の調査で2組の株を数えた例です。1行目は`series_required` で保留し、`fruit.available_series` に候補を返します（終了値1）。2行目は＋16果、3行目は−5果です。異なる株集合の合計は足し合わせません。
+
+## Migration audit
+
+Run `python3 audit.py observations.csv` from the repository root or extracted ZIP with Python 3.9+. The file stays local. The command writes a JSON report to stdout. It never edits records, invents IDs, infers a survey from a date, switches to compat or accepts a duplicate for you.
+
+```sh
+python3 audit.py observations.csv
+python3 audit.py series.csv
+python3 audit.py series.csv --plot tomato-a --plant-set set-1 --details
+```
+
+The first file has two rows and one answered plot, with only `plant_set_and_count` checked. The second command holds one plot with `series_required` (exit 1). The third makes an explicit selection and returns one answer. For a renamed column use `--map survey_id=調査番号`. Repeated mappings may refer to distinct observation columns.
+
+- `input_rows` counts source rows after any plot filter, before revisions or series selection. `rows_missing` counts absent columns and empty cells per field. `rows_invalid` counts CSV conversion errors per field. The same row can appear under several fields. A blank fruit count is a valid missing value. `members` is optional. Its absence alone never causes a hold.
+- `plots` counts distinct plots. Each contributes one latest-pair decision in `strict` with no human reviews. `answered + held = plots`. Use `by_status` and `by_reason` for the breakdown. For coverage divide `answered` by `plots`. Do not divide by source rows. This measures readiness for this particular query. It does not measure every historical pair or other farms.
+- `answered_membership` splits answers by identity evidence. A matching group and count cannot establish that every individual plant is the same. `--details` exposes local plot and record IDs and line numbers for CSV errors. Keep this output private.
+- A missing required CSV header (`missing_columns`) or bad cell (`invalid_csv`) blocks the affected plot. Omit the survey ID column on legacy files to observe `survey_missing`. An empty cell in a supplied ID column fails CSV validation. If row boundaries or plot identity are unknown, the audit stops. No bad row is dropped to obtain a comparison. The report covers observation CSVs only.
+- Exit 0 means all plots answered, 1 means at least one hold, 2 means a file, argument or input error. A completed multi-plot report with invalid plots still includes other results.
+
+### CSV 移行前の診断
+
+リポジトリのルートまたは ZIP の展開先で上記コマンドを実行します。`observations.csv` は入力2行、1区画で回答あり。`series.csv` は1区画で系列指定待ちです。最後のコマンドは `set-1` だけを指定します。アカウント・通信・追加依存は不要です。
+
+欠落と変換エラーは列ごとに入力行を数えます。同じ行で複数の問題があり得ます。訂正・再送を含む元の行数と、直近2回を判定した区画数は区別します。`--plant-set` は版を解決した後の判定だけに適用します。`--details` は区画・記録 ID を含むため外部共有に注意してください。
+
+`answered / plots` が今回の入力で数値を返せた区画の割合です。個体 ID の一致まで確認できた区画数は `answered_membership.member_ids`、株集合 ID と株数のみなら `plant_set_and_count` です。調査 ID の未記録や調査順の重なりは原記録で確認してください。全件を互換モードに切り替えたり、時刻から調査 ID を生成したりしません。終了値は全区画で回答ありなら0、保留ありなら1、入力不正があれば2です。
 
 ## CSV
 

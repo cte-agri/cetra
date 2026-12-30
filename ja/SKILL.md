@@ -16,6 +16,7 @@ Python で、トマトの記録から言えることと、まだ言えないこ�
 
 ## 別の農場のデータでも守ること
 
+- 指標ごとに status と reason を読み、notes と確認事項を数値と一緒に示します。fruit.basis.membership が plant_set_and_count なら個体 ID の一致を断言しません。time_only は別の調査だったと確認できていないことを伝えます。
 - 既定の strict で調査 ID がなければ保留します。ID を時刻から生成しません。全件で ID がない場合に限り、利用者が選んだ compat で時刻比較を行い、time_only を表示します。使わなかった過去の調査 ID は ignored_resolutions として採用した判断と分けて示します。
 - 不採用候補も残して調査順を確かめます。survey_order_uncertain と survey_time_conflict では基準時刻を確認し、採用した記録から survey_at を推測しません。固定株の ID が分かる場合は members を使用します。採否の配列は全件を照合します。
 - 着果数は、区画・作物・数え方・調査株が同じときだけ比べます。複数の株集合が入ったファイルでは指定された系列を使います。
