@@ -1,0 +1,52 @@
+{
+  "schema": "cetra.record-check/1",
+  "question": "pooled_mean_direction",
+  "tasks": [
+    {
+      "group": "A",
+      "day": "2026-06-02",
+      "metric": "stem",
+      "snapshot": "57cb8bd6ef10620bfffe21cefc66b59e32bc3f0423137190c9fb9355be796de3",
+      "decision": {
+        "kind": "repeat",
+        "reviewer": "demo",
+        "reviewed_at": "2026-06-12T07:00:00Z",
+        "reason": "同じ株の再測定。2回目を採用",
+        "accepted": "b@2",
+        "sample_counts": {
+          "b@2": 8
+        }
+      },
+      "surveys": [
+        "a@1",
+        "b@2"
+      ],
+      "impact": {
+        "held_pairs": 1
+      }
+    },
+    {
+      "group": "A",
+      "day": "2026-06-09",
+      "metric": "stem",
+      "snapshot": "7c7d44f66b17a8545944150b53f32e6fc7642a2e190cfb5742dba0ad3d6cd6d6",
+      "decision": {
+        "kind": "disjoint",
+        "reviewer": "demo",
+        "reviewed_at": "2026-06-12T07:00:00Z",
+        "reason": "異なる株を調査。重複なし",
+        "sample_counts": {
+          "c@1": 1,
+          "d@1": 3
+        }
+      },
+      "surveys": [
+        "c@1",
+        "d@1"
+      ],
+      "impact": {
+        "held_pairs": 1
+      }
+    }
+  ]
+}

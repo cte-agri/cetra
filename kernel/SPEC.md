@@ -1,6 +1,6 @@
 # Cetra observation kernel
 
-Development proposal. Rules `cetra.kernel/0.1.0-dev.1`. Input [request/1](schemas/cetra-kernel/request.schema.json), output [result/1](schemas/cetra-kernel/result.schema.json). This is a separate contract from the versioned tomato samples.
+Development proposal. Rules `cetra.kernel/0.1.0-dev.3`. Input [request/1](schemas/cetra-kernel/request.schema.json), output [result/1](schemas/cetra-kernel/result.schema.json). This is a separate contract from the versioned tomato samples.
 
 ## 1. Scope and entry points
 
@@ -46,7 +46,7 @@ Accumulate using exact rationals. Normalize before aggregation. Round only the f
 3. Require matching time precision. Calendar days use the same named zone and different dates. Do not synthesize midnight. Instants must have explicit UTC offsets and differ after normalization. Intervals are positive, half-open and non-overlapping. Different offsets denoting the same instant do not establish order.
 4. Match metric, canonical unit, statistic and aggregation entity. Distinguish missing measurements from zero. Check components. For stronger comparisons require matching scope, distinct explicit survey IDs, identical versioned methods, complete samples and known positive cardinalities. Repeated measurements cannot be summed as separate members.
 
-## 5. The seven questions
+## 5. The eight questions
 
 | Question | Definition |
 |---|---|
@@ -56,11 +56,20 @@ Accumulate using exact rationals. Normalize before aggregation. Round only the f
 | `baseline_total_delta` | Restrict both totals to **all** earlier members. Require verified inclusion in the later set. Return a number only for a singleton difference range. |
 | `common_total_delta` | Restrict both totals to the nonempty intersection. Disclose common count and excluded IDs for both dates. Never silently replace the baseline question. |
 | `baseline_direction` | Use the baseline bounds. Return a direction only if every feasible difference has that sign. |
+| `sample_rate_delta` | For a metric explicitly marked `period_total: true`, subtract the earlier per-entity daily rate from the later one. Require two complete sums and explicit non-overlapping intervals. |
 | `time_mean` | Supply a half-open `window`. Require one metric, time entity, versioned method and scope. Use the sum of interval means times durations divided by the entire window duration. Reject parts, overlap, overhang, missing data and gaps. Return missing intervals in UTC for gaps. No interpolation. |
+
+### Period totals and rates
+
+A profile may declare `period_total: true` for an additive count or amount accumulated during a reporting period. The built-in `harvest_mass@1` does so. A snapshot of visible fruit does not. Do not infer accumulation from the unit or the presence of two timestamps.
+
+For interval comparisons of additive quantities, `basis.duration_days` records both exact elapsed durations in 24-hour days. Normalize endpoints to UTC before subtraction. Include `unequal_durations` when the durations differ. Existing questions keep their meanings and carry `not_a_daily_rate` for these comparisons. In particular `baseline_direction` refers to totals for the baseline members.
+
+For `sample_rate_delta`, divide each total in its canonical unit by its own sample size and elapsed days. Record these exact rates in `basis.rates`, subtract, then round once. This assumes full coverage over each interval and a constant denominator within it. A gap between non-overlapping intervals is allowed. Never fill gaps, infer durations from survey dates, or turn stocks into rates. Changing membership permits a comparison of sample rates only.
 
 ### Bounds for additive quantities
 
-A detail row uses `part_of` and a strict nonempty subset of the parent. Match survey, time, scope, identity space, measurement procedure and semantics. Parts must be mutually disjoint and consistent with the parent and any individual breakdown. Never count both the parent and its parts.
+A detail row uses `part_of` and a strict nonempty subset of the parent. Match survey, time, scope, identity space, measurement procedure and semantics. For a component and its parent, compare instants and both interval endpoints in UTC at the supplied precision. Calendar days must still agree on date and named zone. Preserve the original source time in the input. Parts must be mutually disjoint and consistent with the parent and any individual breakdown. Never count both the parent and its parts.
 
 For each survey split the total into disjoint known blocks and the residual block. Expand verified individual values into singletons. For a block worth q, its contribution to a selected cohort is [q,q] if contained, [0,0] if disjoint, and [0,q] otherwise. Sum endpoints. The difference between earlier [a,b] and later [c,d] lies in **[c−b,d−a]**. These bounds describe constraints on observations, not confidence intervals.
 
@@ -72,4 +81,8 @@ The full result includes the question, rules, status, reason, value, unit, evide
 
 Use `run` or library results for conformance. The CLI also offers reference-free summaries for local inspection. Do not treat a summary as a full result. Do not publish raw evidence, mappings or sensitive diagnostics.
 
-[Cases](cases.json) contain synthetic snapshots and required output subsets. `verify.py` emits ordered input arrays without expected answers, checks fixture fields, and compares full outputs within each replay group. JSON Schema checks shape while runtime rules check temporal, physical and reference relationships. These fixtures cover specified examples, not every possible interpretation or domain. Keep the request schema, rules, definitions and fixtures pinned together.
+[Cases](cases.json) contain synthetic snapshots and complete expected decisions. For each test, combine its `expect` object with the test's `question`, `schema` set to `cetra.kernel.result/1` and the rules identifier at the top of this document. Object key order is immaterial. Match array order, JSON types, all fields and their presence exactly, including nested references, the profile, selected ranges, limitations and hold checks. Use the canonical output even if another representation would be numerically equivalent.
+
+`verify.py --emit-inputs` emits only requests. Submit a JSON array of decisions in the same order to `--answers`. Use `--expanded` on both calls to include every input permutation and duplicate transmission. The verifier checks each full decision against the same fixture and cross-checks the range arithmetic, possible directions and magnitude caveat. It never imports the kernel.
+
+The result schema checks structure and the sign of both bounds for answered directions. The verifier also detects wrong bounds of the same sign, incorrect sources and missing caveats in the examples. Passing these examples only demonstrates agreement on the published inputs. Keep rules, schemas and fixtures pinned together.

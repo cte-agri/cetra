@@ -1,0 +1,4 @@
+[
+  {"accepted":"a@1","rejected":["b@1"],"reviewer":"sample-reviewer","reason":"morning_survey"},
+  {"accepted":"c@1","rejected":["d@1"],"reviewer":"sample-reviewer","reason":"morning_survey"}
+]

@@ -16,6 +16,7 @@ _KEYS = {
     "entity",
     "requires",
     "limits",
+    "period_total",
     "nonnegative",
     "conversions",
 }
@@ -66,6 +67,12 @@ def catalog(profiles=None):
                 "profiles." + key,
             )
         need(p.get("requires"), "invalid_profile", "profiles.requires")
+        need(
+            type(p.get("period_total", False)) is bool
+            and (not p.get("period_total") or kind in ("count", "amount")),
+            "invalid_profile",
+            "profiles.period_total",
+        )
         nn = p.get("nonnegative", kind != "measurement")
         need(
             type(nn) is bool and (nn or kind == "measurement"),

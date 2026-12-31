@@ -1,0 +1,5 @@
+明細ID,版,日付,棟,対象範囲,指標,指標版,入力方式,単位,報告値,標本数,重複なし,測定方法
+a,1,2026-07-01,A,single,diameter,v1,reported_mean,mm,8,1,yes,caliper
+b,1,2026-07-01,A,single,diameter,v1,reported_mean,mm,12,9,yes,caliper
+c,1,2026-07-08,A,single,diameter,v1,reported_mean,mm,9,9,yes,caliper
+d,1,2026-07-08,A,single,diameter,v1,reported_mean,mm,13,1,yes,caliper

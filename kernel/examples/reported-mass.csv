@@ -1,0 +1,6 @@
+id,group,scope,day,role,stage,unit,value
+h1,AB,joint,2026-05-01,independent,harvested,kg,750
+h2,AB,joint,2026-05-02,independent,harvested,t,1
+h3,AB,joint,2026-05-03,independent,harvested,kg,1100
+h4,AB,joint,2026-05-03,unreported,harvested,,
+h5,AB,joint,2026-05-04,independent,harvested,kg,1200

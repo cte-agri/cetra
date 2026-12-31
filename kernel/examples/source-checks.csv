@@ -1,0 +1,11 @@
+明細ID,版,業務日,棟,対象範囲,出典ID,明細種別,工程,単位,重量
+a,1,2026-06-01,A,single,D1,independent,harvested,kg,6
+b,2,2026-06-02,A,single,D2,independent,harvested,kg,4
+c,1,2026-06-02,A,single,D2,independent,harvested,g,800
+job,1,2026-06-02,A,single,D2,work,harvested,,
+d,1,2026-06-03,A,single,D3,independent,harvested,kg,0
+e,1,2026-06-04,A,single,D4,independent,harvested,kg,2
+f,1,2026-06-04,A,single,D4,work,harvested,,
+g,1,2026-06-05,A,single,D5,independent,harvested,kg,5
+h,1,2026-06-05,A,single,D5,work,harvested,,
+i,1,2026-06-06,A,single,D6,independent,harvested,kg,

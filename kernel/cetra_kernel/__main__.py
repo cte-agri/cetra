@@ -76,6 +76,8 @@ def main():
                         "method",
                         "common_count",
                         "weighting",
+                        "duration_days",
+                        "rates",
                         "assumptions",
                     )
                 }

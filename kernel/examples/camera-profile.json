@@ -1,0 +1,14 @@
+{
+  "id": "greenhouse_camera@1",
+  "farm": "greenhouse_vegetables",
+  "metric": "visible_fruit",
+  "columns": {
+    "group": "栽培区",
+    "value": "検出数",
+    "view": "撮影面",
+    "detector": "検出版"
+  },
+  "strict": true,
+  "same": ["view", "detector"],
+  "tracking": {"min_confidence": "0.95"}
+}

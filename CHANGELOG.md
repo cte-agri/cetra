@@ -1,5 +1,12 @@
 # Sample history / サンプルの変更履歴
 
+## 0.5.1 · 2026-12-31 JST
+
+- Repository release with [Observation Kernel 0.1.0.dev8](kernel/README.md). Tomato decisions, schemas, fixtures and the original 0.5.0 sample ZIP are unchanged. The kernel and farm report previews have independent versions.
+- The experimental kernel compares equivalent instants, checks bounds and limitations in conformance answers, and supports rate comparisons with explicit exposure. Regenerate preview results and use the bundled fixtures together.
+- Added farm profiles, report comparisons and offline [daily checks](kernel/FIELD.md). Reconcile missing weights with verified totals, review repeated surveys, and score outcomes against independent human labels. Count possible gains separately from verified answers.
+- 収穫日誌の記入漏れと作業記録を区別し、照合する日を選べる開発版を同梱しました。トマトの判定規則は 0.5.0 を維持します。
+
 ## 0.5.0 · 2026-12-31 JST
 
 - Added per-metric `status` and evidence in `fruit.basis` for numeric comparisons. The 0.4.0 values, reasons, notes and checks remain unchanged for the 149 existing fixtures. Switch output schemas together with the implementation. Input schemas are unchanged.

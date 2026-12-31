@@ -1,0 +1,4 @@
+栽培区,日付,検出数,調査株数,作期,調査番号,数え方,撮影面,検出版,個体ID一覧,ID範囲,追跡手法版,対応信頼度
+A,2026-12-07,24,2,C1,S1,camera,front,v1,P1|P2,stable,match@1,0.97
+A,2026-12-14,26,2,C1,S2,camera,front,v1,P2|P1,stable,match@1,0.95
+A,2026-12-21,28,2,C1,S3,camera,front,v1,P2|P1,stable,match@1,0.84

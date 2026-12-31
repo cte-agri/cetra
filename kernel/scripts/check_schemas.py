@@ -3,6 +3,7 @@
 
 import json
 import sys
+from copy import deepcopy
 from pathlib import Path
 
 from jsonschema import Draft202012Validator, FormatChecker
@@ -48,6 +49,16 @@ def main():
     ]:
         if response.is_valid(bad):
             raise ValueError("Invalid decision accepted")
+    decline = next(
+        answer
+        for (key, _, _), answer in zip(items, answers)
+        if key == ("decline", "baseline_direction")
+    )
+    positive = deepcopy(decline)
+    positive["basis"]["possible_delta"].update(min="1", max="2")
+    for bad in (positive, dict(decline, limits=[])):
+        if response.is_valid(bad):
+            raise ValueError("Contradictory direction or missing caveat accepted")
     print(f"{len(items)} requests and decisions passed schema and fixture checks")
 
 

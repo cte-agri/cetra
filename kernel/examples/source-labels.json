@@ -1,0 +1,100 @@
+{
+  "schema": "cetra.report-review/1",
+  "question": "mass_delta",
+  "options": {
+    "joint": false,
+    "bounds": false,
+    "site": null,
+    "daily_kg": false
+  },
+  "cases": [
+    {
+      "case": "dcea3dcef2fa6c89be4e45b929969dd4cbb7cb44f26c9260d7152375aceddd54",
+      "group": "A",
+      "metric": "mass",
+      "from": "2026-06-01",
+      "to": "2026-06-02",
+      "lines": [
+        "a@1",
+        "b@2",
+        "c@1",
+        "job@1"
+      ],
+      "expected": "answered",
+      "value": "-1.2",
+      "reviewer": "demo-2",
+      "reviewed_at": "2026-06-13T05:00:00Z",
+      "reason": "合成例の重量と作業内訳を照合"
+    },
+    {
+      "case": "b91395e7395f01afc9864f5daebab193586257e33c99e6bd4211ce5449262313",
+      "group": "A",
+      "metric": "mass",
+      "from": "2026-06-02",
+      "to": "2026-06-03",
+      "lines": [
+        "b@2",
+        "c@1",
+        "d@1",
+        "job@1"
+      ],
+      "expected": "answered",
+      "value": "-4.8",
+      "reviewer": "demo-2",
+      "reviewed_at": "2026-06-13T05:00:00Z",
+      "reason": "合成例の重量と作業内訳を照合"
+    },
+    {
+      "case": "ff092343a1152b4d4025de8629dcf06fabc7dae8d5a6b40d65752031eba9b2d3",
+      "group": "A",
+      "metric": "mass",
+      "from": "2026-06-03",
+      "to": "2026-06-04",
+      "lines": [
+        "d@1",
+        "e@1",
+        "f@1"
+      ],
+      "expected": "hold",
+      "value": null,
+      "reviewer": "demo-2",
+      "reviewed_at": "2026-06-13T05:00:00Z",
+      "reason": "合成例の重量と作業内訳を照合"
+    },
+    {
+      "case": "50ee21993996eb7ab618287e20ea910031967f8abfa6fd46a5c7d5d78a0fbb3f",
+      "group": "A",
+      "metric": "mass",
+      "from": "2026-06-04",
+      "to": "2026-06-05",
+      "lines": [
+        "e@1",
+        "f@1",
+        "g@1",
+        "h@1"
+      ],
+      "expected": "hold",
+      "value": null,
+      "reviewer": "demo-2",
+      "reviewed_at": "2026-06-13T05:00:00Z",
+      "reason": "合成例の重量と作業内訳を照合"
+    },
+    {
+      "case": "c242f2ebdaced1f1f62d9faed6909a9cea68b71511ba7956c0563309a153a4b9",
+      "group": "A",
+      "metric": "mass",
+      "from": "2026-06-05",
+      "to": "2026-06-06",
+      "lines": [
+        "g@1",
+        "h@1",
+        "i@1"
+      ],
+      "expected": "hold",
+      "value": null,
+      "reviewer": "demo-2",
+      "reviewed_at": "2026-06-13T05:00:00Z",
+      "reason": "合成例の重量と作業内訳を照合"
+    }
+  ]
+}

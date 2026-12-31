@@ -1,0 +1,21 @@
+{
+  "farm": "orchard", "ja": "果樹作", "en": "Orchard", "status": "draft",
+  "metrics": {
+    "fruit_on_tree": {
+      "ja": "着果数", "en": "Fruit on tree", "unit": "fruit", "unit_ja": "果",
+      "whole": ["trees", "value"],
+      "per": [{"column": "trees", "ja": "樹", "en": "tree"}],
+      "survey": true,
+      "same": {"stage": ["before_thinning", "after_thinning"], "method": ["visual", "camera"]},
+      "names": {
+        "group": ["block", "園地", "園", "区画"], "at": ["date", "日付", "調査日"],
+        "value": ["fruit_count", "着果数", "果数"], "trees": ["trees", "樹数", "調査樹数"],
+        "survey": ["survey_id", "調査番号", "調査ID"], "stage": ["stage", "生育段階", "摘果"], "method": ["method", "数え方", "計測方法"]
+      },
+      "example": [
+        {"group": "K1", "at": "2026-06-01", "value": 800, "trees": 4, "survey": "S1", "stage": "before_thinning", "method": "visual"},
+        {"group": "K1", "at": "2026-06-08", "value": 840, "trees": 4, "survey": "S2", "stage": "before_thinning", "method": "visual"}
+      ]
+    }
+  }
+}

@@ -7,7 +7,21 @@ Can you compare two counts of visible fruit? Cetra checks the sampled plants, su
 > [!IMPORTANT]
 > **Recheck results saved with 0.3.0.** In [0.3.0](https://cetra.nounou.dev/samples/0.3.0/cetra-samples.zip) a rejected reading can reverse a comparison if survey intervals overlap. [Recheck earlier results](CHANGELOG.md) before using them.
 
-## Check your CSV with Cetra 0.5.0
+## New in v0.5.1 · Check harvest records offline
+
+A blank weight can mean that the work was logged separately from the amount. If you can check only two days, which daily totals would unlock the most comparisons? Use the [field guide](kernel/FIELD.md) and the synthetic ledger. No login, upload or Python dependencies are required.
+
+```sh
+(cd kernel && python3 -m cetra_kernel.farm.reports examples/source-checks.csv --question mass_delta --field-sheet ../field.html --budget 2)
+```
+
+Open `field.html` locally. Two verified totals could unlock three of five comparisons. Report only what you can verify. The sheet and exported decisions contain private record references when run on your data.
+
+The [release](https://github.com/cte-agri/cetra/releases/tag/v0.5.1) includes the independent **Observation Kernel 0.1.0.dev8** preview as a trial ZIP and wheel. The **tomato rules and cetra-samples.zip remain at 0.5.0**. Keep the trial and your real farm data separate.
+
+収穫日誌と計量票を手元で照合できます。[試用手順](kernel/FIELD.md)と[記録の確認・現場での採点](kernel/RECORD-CHECKS.md)を参照してください。
+
+## Check your CSV with the 0.5.0 tomato rules
 
 Run these commands with Python 3.9+ in the repository root or the extracted `cetra-samples.zip`. The audit reads the file locally and leaves it unchanged.
 
@@ -54,7 +68,7 @@ To use your own data, keep it outside the repository and follow the [CSV guide](
 
 ## Observation kernel · development preview
 
-Can you prove a decrease even when the amount is unknown? The [observation kernel](kernel/README.md) answers seven questions about reported values, matched groups, sampling weights and sensor intervals. It has separate input and result schemas. Run it locally with synthetic data. Use the `kernel/` directory in the source archive for this separately versioned preview (`0.1.0.dev1`). The smaller `cetra-samples.zip` contains the tomato tools only.
+Can you prove a decrease even when the amount is unknown? The [observation kernel](kernel/README.md) answers eight questions about reported values, matched groups, sampling weights and sensor intervals. It has separate input and result schemas. Run it locally with synthetic data. Use the `kernel/` directory in the source archive for this separately versioned preview (`0.1.0.dev8`). [Check harvest work and repeated surveys](kernel/RECORD-CHECKS.md) before comparing weights or sample means. The smaller `cetra-samples.zip` contains the tomato tools only.
 
 [日本語ガイド](kernel/README.md) · [Kernel specification](kernel/SPEC.md) · [Conformance cases](kernel/cases.json)
 

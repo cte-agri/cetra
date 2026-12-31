@@ -48,7 +48,7 @@ class Examples(unittest.TestCase):
                             self.assertEqual(result, baseline)
                         baseline = result
                         checks += 1
-        self.assertEqual(checks, 236)
+        self.assertEqual(checks, 304)
 
     def test_cross_format(self):
         a, b = map(sample, ["weekly.csv", "service.json"])

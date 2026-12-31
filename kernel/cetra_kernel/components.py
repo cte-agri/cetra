@@ -13,7 +13,7 @@ def require_part(part, parent):
             for k in (
                 "survey",
                 "scope",
-                "time",
+                "when",  # normalized instants/intervals, or date plus named zone
                 "metric",
                 "canonical",
                 "method",

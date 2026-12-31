@@ -1,0 +1,7 @@
+明細ID,版,業務日,対象集合,対象範囲,対象拠点,明細種別,工程,単位,重量,測定状態,重複元,有効状態
+h1,1,2026-07-01,AB,joint,A|B,independent,harvested,kg,20,measured,,active
+h1,2,2026-07-01,AB,joint,A|B,independent,harvested,kg,24,measured,,active
+copy,1,2026-07-01,AB,joint,A|B,independent,harvested,kg,24,measured,h1@2,active
+h2,1,2026-07-02,AB,joint,A|B,independent,harvested,kg,27,measured,,active
+h3,1,2026-07-03,AB,joint,A|B,independent,harvested,kg,0,zero,,active
+h4,1,2026-07-04,AB,joint,A|B,unreported,harvested,,,missing,,active

@@ -7,7 +7,7 @@
       "const": "cetra.kernel.result/1"
     },
     "rules": {
-      "const": "cetra.kernel/0.1.0-dev.1"
+      "const": "cetra.kernel/0.1.0-dev.3"
     },
     "question": {
       "type": [
@@ -59,10 +59,10 @@
           "type": "object",
           "properties": {
             "min": {
-              "$ref": "#/$defs/text"
+              "$ref": "#/$defs/rational"
             },
             "max": {
-              "$ref": "#/$defs/text"
+              "$ref": "#/$defs/rational"
             },
             "unit": {
               "$ref": "#/$defs/text"
@@ -86,6 +86,25 @@
           },
           "minItems": 1,
           "uniqueItems": true
+        },
+        "exact": {
+          "$ref": "#/$defs/rational"
+        },
+        "duration_days": {
+          "type": "array",
+          "minItems": 2,
+          "maxItems": 2,
+          "items": {
+            "$ref": "#/$defs/rational"
+          }
+        },
+        "rates": {
+          "type": "array",
+          "minItems": 2,
+          "maxItems": 2,
+          "items": {
+            "$ref": "#/$defs/rational"
+          }
         }
       }
     },
@@ -144,6 +163,10 @@
       "type": "string",
       "minLength": 1,
       "pattern": "^\\S(?:.*\\S)?$"
+    },
+    "rational": {
+      "type": "string",
+      "pattern": "^(0|-?[1-9][0-9]*(/[1-9][0-9]*)?)$"
     }
   },
   "if": {
@@ -165,6 +188,7 @@
         "enum": [
           "reported_delta",
           "sample_mean_delta",
+          "sample_rate_delta",
           "baseline_total_delta",
           "common_total_delta",
           "time_mean",
@@ -202,9 +226,130 @@
           "required": [
             "possible_delta",
             "possible_directions"
-          ]
+          ],
+          "not": {
+            "required": [
+              "exact"
+            ]
+          }
         }
-      }
+      },
+      "allOf": [
+        {
+          "if": {
+            "properties": {
+              "value": {
+                "const": "decreased"
+              }
+            }
+          },
+          "then": {
+            "properties": {
+              "basis": {
+                "properties": {
+                  "possible_directions": {
+                    "const": [
+                      "decreased"
+                    ]
+                  },
+                  "possible_delta": {
+                    "properties": {
+                      "min": {
+                        "pattern": "^-"
+                      },
+                      "max": {
+                        "pattern": "^-"
+                      }
+                    }
+                  }
+                }
+              }
+            }
+          }
+        },
+        {
+          "if": {
+            "properties": {
+              "value": {
+                "const": "unchanged"
+              }
+            }
+          },
+          "then": {
+            "properties": {
+              "basis": {
+                "properties": {
+                  "possible_directions": {
+                    "const": [
+                      "unchanged"
+                    ]
+                  },
+                  "possible_delta": {
+                    "properties": {
+                      "min": {
+                        "pattern": "^0$"
+                      },
+                      "max": {
+                        "pattern": "^0$"
+                      }
+                    }
+                  }
+                }
+              }
+            }
+          }
+        },
+        {
+          "if": {
+            "properties": {
+              "value": {
+                "const": "increased"
+              }
+            }
+          },
+          "then": {
+            "properties": {
+              "basis": {
+                "properties": {
+                  "possible_directions": {
+                    "const": [
+                      "increased"
+                    ]
+                  },
+                  "possible_delta": {
+                    "properties": {
+                      "min": {
+                        "pattern": "^[1-9]"
+                      },
+                      "max": {
+                        "pattern": "^[1-9]"
+                      }
+                    }
+                  }
+                }
+              }
+            }
+          }
+        },
+        {
+          "if": {
+            "properties": {
+              "reason": {
+                "const": "direction_from_bounds"
+              }
+            }
+          },
+          "then": {
+            "properties": {
+              "limits": {
+                "contains": {
+                  "const": "magnitude_unknown"
+                }
+              }
+            }
+          }
+        }
+      ]
     },
     "else": {
       "properties": {
@@ -221,7 +366,31 @@
           ]
         }
       }
-    }
+    },
+    "allOf": [
+      {
+        "if": {
+          "properties": {
+            "question": {
+              "const": "sample_rate_delta"
+            }
+          }
+        },
+        "then": {
+          "properties": {
+            "basis": {
+              "required": [
+                "duration_days",
+                "rates"
+              ]
+            },
+            "unit": {
+              "pattern": "/day$"
+            }
+          }
+        }
+      }
+    ]
   },
   "else": {
     "properties": {
