@@ -14,7 +14,9 @@ from .primitives import (
     RULES,
     SELECT,
     Stop,
+    elapsed_days,
     mean,
+    rate,
     micros,
     need,
     period,
@@ -141,6 +143,13 @@ class Decision:
         additive = profile["kind"] in ("count", "amount")
         self.basis["profile"] = profile
         self.limits.extend(profile["limits"])
+        if "interval" in kinds and additive:
+            days = [elapsed_days(r["when"][2] - r["when"][1]) for r in (a, b)]
+            self.basis["duration_days"] = list(map(str, days))
+            if days[0] != days[1]:
+                self.limits.append("unequal_durations")
+            if question != "sample_rate_delta":
+                self.limits.append("not_a_daily_rate")
         members_a, members_b = a["members"], b["members"]
         local_ids = any(
             r.get("sample", {}).get("identity") == "round_local" for r in roots
@@ -291,6 +300,26 @@ class Decision:
                 "non_additive_metric",
                 "metric",
                 REVIEW,
+            )
+        if question == "sample_rate_delta":
+            need(profile.get("period_total"), "period_total_required", "metric", REVIEW)
+            need(a["statistic"] == "sum", "period_sum_required", "statistic", REVIEW)
+            need("duration_days" in self.basis, "interval_required", "time", MISSING)
+            rates = [
+                rate(r["number"], r["n"], Fraction(days))
+                for r, days in zip(roots, self.basis["duration_days"])
+            ]
+            self.basis.update(
+                rates=list(map(str, rates)),
+                weighting="per_entity_per_24h",
+            )
+            if membership != "same":
+                self.limits.append("not_matched_entities")
+            self.limits.append("assumes_full_period_coverage")
+            return self.answer(
+                rates[1] - rates[0],
+                f"{profile['unit']}/{profile['entity']}/day",
+                "sample_daily_rates",
             )
         if question in ("measurement_mean_delta", "sample_mean_delta"):
             return self.averages(roots, question, profile, membership)

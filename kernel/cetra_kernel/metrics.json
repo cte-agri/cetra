@@ -10,7 +10,7 @@
     "nonnegative": true, "conversions": {"cm": "10"}
   },
   {
-    "metric": "harvest_mass@1", "unit": "kg", "kind": "amount",
+    "metric": "harvest_mass@1", "period_total": true, "unit": "kg", "kind": "amount",
     "entity": "plant", "requires": ["plot", "cycle"],
     "conversions": {"g": "0.001"}, "limits": ["not_confirmed_harvest"]
   },

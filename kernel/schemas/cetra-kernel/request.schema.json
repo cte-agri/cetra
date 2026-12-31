@@ -10,6 +10,7 @@
       "enum": [
         "reported_delta",
         "sample_mean_delta",
+        "sample_rate_delta",
         "baseline_total_delta",
         "common_total_delta",
         "time_mean",
@@ -375,6 +376,9 @@
             "pattern": "^[a-z][a-z0-9_]*$"
           },
           "uniqueItems": true
+        },
+        "period_total": {
+          "type": "boolean"
         },
         "nonnegative": {
           "type": "boolean"

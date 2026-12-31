@@ -1,0 +1,5 @@
+明細ID,版,業務日,棟,対象範囲,指標,指標版,入力方式,単位,報告値,測定方法
+a,1,2026-06-02,A,single,stem,1,reported_mean,mm,7,caliper
+b,2,2026-06-02,A,single,stem,1,reported_mean,mm,11,caliper
+c,1,2026-06-09,A,single,stem,1,reported_mean,mm,6,caliper
+d,1,2026-06-09,A,single,stem,1,reported_mean,mm,14,caliper

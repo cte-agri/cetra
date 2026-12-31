@@ -1,0 +1,234 @@
+<!doctype html>
+<html lang="ja">
+<meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; script-src 'unsafe-inline'; connect-src 'none'; base-uri 'none'; form-action 'none'">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>収穫日計の確認 · Cetra</title>
+<style>
+:root{--ink:#173b33;--muted:#5c6d65;--line:#d9e1dc;--green:#126851;--mint:#e6f3ec;--gray:#f5f7f5;--amber:#915607}
+*{box-sizing:border-box}
+body{margin:0;background:var(--gray);font:15px/1.6 system-ui,-apple-system,"Hiragino Sans",sans-serif;color:var(--ink);font-variant-numeric:tabular-nums}
+main,.bar{width:min(1160px,95%);margin:auto}
+header{background:#fff;border-bottom:1px solid var(--line)}
+.bar,.row,.actions,.summary,.toolbar,.choices{display:flex;align-items:center;gap:12px;flex-wrap:wrap}
+.bar{min-height:64px;padding:12px 0}.end{margin-left:auto}
+.logo{font-size:24px;font-weight:720;letter-spacing:-.7px;display:flex;align-items:center;gap:8px}
+svg{width:32px;height:32px}.muted,small{color:var(--muted)}
+button,.button{appearance:none;background:white;border:1px solid #c0d0c9;border-radius:7px;display:inline-flex;justify-content:center;align-items:center;padding:9px 15px;font:inherit;font-size:14px;font-weight:600;cursor:pointer;color:var(--ink);min-height:44px;touch-action:manipulation}
+button:disabled{opacity:.46;cursor:default}.primary{background:var(--green);color:white;border-color:var(--green)}
+button:focus-visible,input:focus,select:focus,.button:focus-within{outline:3px solid #66a398;outline-offset:2px}
+@media(hover:hover){button:hover:not(:disabled),.button:hover{filter:brightness(.95)}}
+h1{font-size:clamp(24px,2.3vw,30px);margin:0;letter-spacing:-.04em}h2{font-size:24px;margin:0;overflow-wrap:anywhere}h3{font-size:17px;margin:0 0 10px}
+p{margin:6px 0}.summary{justify-content:space-between;margin:19px 0 16px;align-items:flex-end}
+.progress{min-width:230px;font-size:14px}.track{height:6px;border-radius:3px;background:#dbe5df;margin:9px 0}.track div{height:100%;background:var(--green);border-radius:3px}
+.workspace{display:grid;grid-template-columns:minmax(275px,29%) minmax(0,1fr);border:1px solid var(--line);border-radius:12px;background:white;overflow:hidden}
+aside{border-right:1px solid var(--line);background:#fcfdfc;min-width:0}
+.legend{padding:18px}.legend p{font-size:14px}.legend b{color:var(--green)}
+#list{max-height:630px;overflow:auto;border-top:1px solid var(--line)}#list button{border:0;border-radius:0;border-bottom:1px solid var(--line);padding:15px 18px;width:100%;display:block;text-align:left;font-weight:400}
+#list button.active{box-shadow:inset 4px 0 var(--green);background:var(--mint)}#list b{font-size:16px}
+#list .row{gap:5px;justify-content:space-between}#list .status{color:var(--amber);font-size:13px;font-weight:550}
+#list .ok{color:var(--green)}.sub{overflow-wrap:anywhere;display:block;margin-top:4px;color:var(--muted);font-size:13px}
+article{min-width:0;padding:19px 26px}.toolbar{justify-content:space-between}.toolbar button{padding:5px 13px}
+#meta,#hint,#notice,.sub{overflow-wrap:anywhere}
+#meta{color:var(--muted);font-size:14px;margin-bottom:15px}
+table{border-collapse:collapse;width:100%;table-layout:fixed;font-size:14px}th,td{padding:7px 12px;border-bottom:1px solid var(--line);text-align:left;overflow-wrap:anywhere}th{background:var(--gray);font-size:13px;color:var(--muted);font-weight:500}th:last-child,td:last-child{text-align:right}td:last-child{font-weight:600}td:first-child{width:42%}
+.missing{color:var(--amber);font-weight:500}.subtotal{justify-content:space-between;display:flex;gap:8px;margin:12px 10px 18px;flex-wrap:wrap}
+#subtotal{font-size:17px}.note{font-size:14px;padding:10px 14px;border-radius:6px;background:#f1f6f3;margin:0 0 20px;color:#35584c}
+.choices{gap:8px;margin-bottom:12px}.choices button[aria-pressed=true]{background:var(--mint);border-color:var(--green);color:var(--green)}
+.fields{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+label{display:block;font-size:14px;font-weight:600}
+input,select{display:block;color:var(--ink);width:100%;min-width:0;font:inherit;font-size:16px;font-weight:400;background:white;border:1px solid #b8cbc1;border-radius:6px;padding:9px 11px;min-height:44px;margin-top:5px}input::placeholder{color:#77887f}
+.actions{margin-top:18px;border-top:1px solid var(--line);padding-top:16px;justify-content:space-between}
+.link{border:0;color:var(--green);padding:5px}.actions .primary{min-width:170px}
+#notice{color:var(--amber);font-size:14px}#notice:empty{margin:0}
+.mobile{display:none}.clip{position:absolute;clip-path:inset(50%);width:1px;min-height:1px;height:1px;overflow:hidden}footer{padding:18px 0 32px;font-size:13px;color:var(--muted)}
+[hidden]{display:none!important}
+@media(max-width:800px){.workspace{display:block}aside{border:0;border-bottom:1px solid var(--line)}.desktop,#list{display:none}.mobile{display:block}.legend{padding:12px 16px}.legend p{margin-top:0}.bar{gap:8px}.bar .logo{font-size:20px}.bar button,.bar .button{padding:8px 10px;font-size:13px}.progress{width:100%}.summary{margin:16px 0;gap:6px}article{padding:16px}.toolbar h2{font-size:19px}.toolbar button{padding:5px 11px}.toolbar .row{gap:5px}td,th{padding:8px 5px;font-size:13px}.subtotal{margin:10px 3px 14px}.fields{grid-template-columns:1fr;gap:10px}.choices button{flex:1;padding:8px}.note{padding:8px 10px}main,.bar{width:94%}.actions .primary{min-width:120px}.actions{gap:6px}#list button{min-height:44px}}
+</style>
+<header><div class="bar">
+<div class="logo"><svg viewBox="0 0 36 36" aria-hidden="true"><rect width="36" height="36" rx="10" fill="#126851"/><path d="M27 10C14 7 7 13 10 23c3 7 12 6 16 1M10 22q5-8 15-7M15 24l8-4" fill="none" stroke="white" stroke-width="2.3" stroke-linecap="round"/></svg>Cetra</div>
+<span class="muted desktop">／　記録の照合</span>
+<label class="button end">再開<input type="file" id="load" class="clip" accept=".json"></label>
+<button class="primary" id="export">結果を書き出す</button>
+</div></header>
+<main>
+<section class="summary">
+<div><h1>収穫日計の確認</h1><p class="muted" id="headline"></p></div>
+<div class="progress"><div class="row"><span>記入済み</span><strong class="end" id="counter"></strong></div><div class="track"><div id="bar"></div></div><div id="coverage"></div></div>
+</section>
+<p id="notice" role="status"></p>
+<section class="workspace" id="workspace">
+<aside>
+<div class="legend"><h3 class="desktop">確認する日</h3><p id="hint"></p><label class="mobile">記録日の選択<select id="picker"></select></label></div>
+<div id="list" aria-label="記録日一覧"></div>
+</aside>
+<article>
+<div class="toolbar"><h2 id="title"></h2><div class="row"><button id="prev" aria-label="前の記録日">←</button><button id="next" aria-label="次の記録日">→</button></div></div>
+<p id="meta"></p>
+<table><thead><tr><th style="width:42%">明細 / 出典</th><th>種類</th><th>記載重量</th></tr></thead><tbody id="lines"></tbody></table>
+<div class="subtotal"><span>記載済みの小計</span><strong id="subtotal"></strong></div>
+<p class="note" id="impact"></p>
+<h3>原票で一日の合計を確認できましたか？</h3>
+<div class="choices"><button id="total" aria-pressed="true">日計を入力</button><button id="unknown" aria-pressed="false">確認できない</button></div>
+<form id="form" autocomplete="off">
+<div class="fields">
+<label id="amountLabel">当日の総重量（kg）<input id="kg" inputmode="decimal" placeholder="小計を含む合計" required></label>
+<label id="proofLabel">照合した原票の番号<input id="proof" placeholder="例　収穫台帳 18 ページ" required></label>
+<label>確認者<input id="reviewer" placeholder="氏名または担当者コード" required></label>
+<label>確認した内容<input id="reason" placeholder="例　当日の全明細と照合" required></label>
+</div>
+<div class="actions"><button class="link" type="button" id="clear">未確認に戻す</button><button class="primary" id="save" type="submit">記入して次へ</button></div>
+</form>
+</article>
+</section>
+<footer>オフラインで動作します。記入内容は画面を閉じると消えます。「結果を書き出す」で保存し、同じ確認票の「再開」で読み込めます。原票と同じ権限で保管してください。</footer>
+</main>
+<script type="application/json" id="records">__CETRA_RECORDS__</script>
+<script>
+"use strict"
+const $=id=>document.getElementById(id)
+const {sheet,stats,edges}=JSON.parse($('records').textContent)
+const tasks=sheet.tasks
+const impacts=tasks.map(()=>[])
+edges.forEach(e=>e.forEach(i=>impacts[i].push(e)))
+let index=0,mode='total',dirty=false,edited=false,last=''
+const put=(id,s)=>{$(id).textContent=s}
+const stage={harvested:'収穫時',packed:'包装後',sorted:'選別後',shipped:'出荷時',unknown:'工程未記録'}
+const dec=/^[0-9]{1,18}(?:\.[0-9]{1,12})?$/
+function atLeast(a,b){
+ const [u,f='']=a.split('.'),[v,g='']=b.split('.')
+ const n=Math.max(f.length,g.length)
+ return BigInt(u+f.padEnd(n,'0'))>=BigInt(v+g.padEnd(n,'0'))
+}
+const verified=t=>t.decision?.kind==='total'
+const state=(t,i)=>verified(t)?'日計確認済み':t.decision?'確認不可':i<stats.recommended_days?'優先':'未確認'
+const format=t=>t.day.replaceAll('-',' / ')
+function refresh(){
+ const n=tasks.filter(t=>t.decision).length
+ const gain=edges.filter(e=>e.every(i=>verified(tasks[i]))).length
+ put('counter',n+' / '+tasks.length+' 日')
+ $('bar').style.width=(tasks.length?n/tasks.length*100:0)+'%'
+ put('coverage','比較できる組　'+(stats.answers_now+gain)+' / '+stats.pairs+' 組（追加 '+gain+' 組）')
+ $('list').replaceChildren()
+ $('picker').replaceChildren()
+ tasks.forEach((t,i)=>{
+  const b=document.createElement('button')
+  b.className=i===index?'active':''
+  b.setAttribute('aria-current',String(i===index))
+  const top=document.createElement('div'),d=document.createElement('b'),tag=document.createElement('span'),desc=document.createElement('span')
+  top.className='row'
+  d.textContent=t.day
+  tag.className='status'+(verified(t)?' ok':'')
+  tag.textContent=state(t,i)
+  desc.className='sub'
+  desc.textContent=t.group+'　'+(verified(t)?t.decision.kg+' kg':impacts[i].length+' 組に関連')
+  top.append(d,tag);b.append(top,desc);b.onclick=()=>go(i);$('list').append(b)
+  $('picker').add(new Option(t.day+'　'+t.group+'　'+state(t,i),i))
+ })
+ $('picker').value=index
+ const active=$('list').children[index]
+ if(active && (active.offsetTop-$('list').offsetTop<$('list').scrollTop || active.offsetTop+active.offsetHeight-$('list').offsetTop>$('list').scrollTop+$('list').clientHeight)) $('list').scrollTop=active.offsetTop-$('list').offsetTop
+}
+function setMode(k){
+ mode=k
+ for (const id of ['total','unknown']) $(id).setAttribute('aria-pressed',String(k===id))
+ $('amountLabel').hidden=$('proofLabel').hidden=$('kg').disabled=$('proof').disabled=k==='unknown'
+}
+function draw(){
+ refresh()
+ const t=tasks[index]
+ if(!t){$('workspace').hidden=true;$('export').disabled=true;return}
+ const record=t.decision
+ put('title',format(t))
+ put('meta',t.group+'　·　'+(t.scope==='joint'?'拠点全体 '+t.sites:'単一拠点')+'　·　'+(Object.hasOwn(stage,t.stage)?stage[t.stage]:t.stage))
+ $('lines').replaceChildren()
+ for(const row of t.lines){
+  const tr=$('lines').insertRow(),cell=tr.insertCell()
+  cell.textContent=row.ref
+  if(row.source){const s=document.createElement('small');s.className='sub';s.textContent=row.source;cell.append(s)}
+  tr.insertCell().textContent=row.role==='work'?'作業':row.role==='unreported'?'数量なし':'数量'
+  const amount=tr.insertCell()
+  amount.textContent=row.value===null?'未記入':row.value+' '+row.unit
+  if(row.value===null)amount.className='missing'
+ }
+ put('subtotal',t.lines.some(l=>l.value!==null)?t.subtotal+' kg':'数量の記載なし')
+ const dep=impacts[index].map(e=>e.find(i=>i!==index&&!verified(tasks[i]))).filter(i=>i!==undefined)
+ put('impact','この日の総重量で比較できる組　'+(impacts[index].length-dep.length)+' 組'+(dep.length?'　ほかに '+dep.map(j=>tasks[j].day).join('、')+' の確認が必要です。':''))
+ $('prev').disabled=index===0
+ $('next').disabled=index===tasks.length-1
+ $('kg').value=record?.kg||''
+ $('proof').value=record?.proof_ref||''
+ $('reviewer').value=record?.reviewer||last
+ $('reason').value=record?.reason||''
+ setMode(record?.kind||'total')
+ $('save').textContent=tasks.some((r,i)=>!r.decision&&i!==index)?'記入して次へ':'記入を反映'
+ dirty=false
+}
+function go(i){
+ if(dirty&&!confirm('未反映の入力があります。このまま移動しますか？')){$('picker').value=index;return}
+ index=i;put('notice','');draw()
+}
+$('prev').onclick=()=>go(index-1)
+$('next').onclick=()=>go(index+1)
+$('picker').onchange=e=>go(Number(e.target.value))
+for(const k of ['total','unknown']) $(k).onclick=()=>{setMode(k);dirty=true}
+$('form').oninput=()=>{dirty=true;put('notice','')}
+function fail(msg){put('notice',msg);$('notice').scrollIntoView({block:'nearest'})}
+const validText=s=>typeof s==='string' && s.trim()===s && s.length && !/[\u0000-\u001f\u007f-\u009f\u200b-\u200f\u2028-\u202e\ufeff]/u.test(s)
+function valid(d,t){
+ return d && ['total','unknown'].includes(d.kind) && validText(d.reason) && validText(d.reviewer) && typeof d.reviewed_at==='string' && /T.*(?:Z|[+-]\d\d:\d\d)$/.test(d.reviewed_at) && Number.isFinite(Date.parse(d.reviewed_at)) &&
+ (d.kind==='total'?Object.keys(d).length===6 && validText(d.proof_ref)&&typeof d.kg==='string'&&dec.test(d.kg)&&atLeast(d.kg,t.subtotal):Object.keys(d).length===4)
+}
+$('form').onsubmit=e=>{
+ e.preventDefault()
+ const t=tasks[index],d={kind:mode,reviewer:$('reviewer').value.trim(),reason:$('reason').value.trim(),reviewed_at:new Date().toISOString()}
+ if(mode==='total'){
+  d.kg=$('kg').value.trim();d.proof_ref=$('proof').value.trim()
+  if(!dec.test(d.kg))return fail('総重量は 0 以上の半角数字で入力してください。')
+  if(!atLeast(d.kg,t.subtotal))return fail('記載済みの小計を下回っています。原票の数量・単位を確認してください。')
+ }
+ if(!valid(d,t))return fail('確認者、確認した内容、原票番号を確認してください。')
+ t.decision=d;last=d.reviewer;edited=true
+ const next=tasks.findIndex((r,i)=>i>index&&!r.decision)
+ const pending=tasks.findIndex(r=>!r.decision)
+ if(pending>=0)index=next<0?pending:next
+ draw();put('notice',t.day+' を反映しました。ファイル保存には「結果を書き出す」を使います。')
+ $('title').scrollIntoView({block:'nearest'})
+}
+$('clear').onclick=()=>{
+ if((tasks[index].decision||dirty)&&!confirm('この日を未確認に戻しますか？'))return
+ tasks[index].decision=null;edited=true;draw();put('notice','未確認に戻しました。')
+}
+$('export').onclick=()=>{
+ if(dirty)return fail('入力中の内容を反映してから書き出してください。')
+ const url=URL.createObjectURL(new Blob([JSON.stringify(sheet,null,2)],{type:'application/json'}))
+ const a=document.createElement('a');a.href=url;a.download='harvest-review.json';a.click()
+ setTimeout(()=>URL.revokeObjectURL(url),5000)
+ edited=false;put('notice','書き出しを開始しました。保存先を確認してください。')
+}
+function canonical(record){
+ return JSON.stringify(record,(_,value)=>value && typeof value==='object' && !Array.isArray(value)
+  ? Object.fromEntries(Object.entries(value).sort(([a],[b])=>a<b?-1:a>b?1:0)) : value)
+}
+$('load').onchange=async e=>{
+ const file=e.target.files[0];e.target.value=''
+ if(!file || (edited||dirty)&&!confirm('現在の内容を保存済みのファイルで置き換えますか？'))return
+ try{
+  const form=JSON.parse(await file.text())
+  if(form.schema!==sheet.schema||form.joint!==sheet.joint||form.tasks.length!==tasks.length)throw Error()
+  const byKey=new Map(form.tasks.map(t=>[t.snapshot,t]))
+  const next=tasks.map(t=>{
+   const r=byKey.get(t.snapshot)
+   if(!r||canonical({...r,decision:null})!==canonical({...t,decision:null})||!(r.decision===null||valid(r.decision,t)))throw Error()
+   return r.decision
+  })
+  tasks.forEach((t,i)=>t.decision=next[i]);edited=false;last=''
+  index=Math.max(0,tasks.findIndex(t=>!t.decision));draw();put('notice','保存済みの確認結果を読み込みました。')
+ }catch{fail('この確認票と一致しません。元の表と記録の版を確認してください。')}
+}
+window.addEventListener('beforeunload',e=>{if(edited||dirty){e.preventDefault();e.returnValue=''}})
+put('headline',stats.days?'隣り合う記録日の重量差を調べます。原票で各日の総重量を確認してください。':'日計の確認だけで解消できる保留はありません。')
+put('hint','優先 '+stats.recommended_days+' 日を確認できると、最大 '+stats.additional_with_budget+' 組を追加で比較できます。')
+draw()
+</script>
+</html>

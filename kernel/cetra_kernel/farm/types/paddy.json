@@ -1,0 +1,20 @@
+{
+  "farm": "paddy", "ja": "水田作（水稲）", "en": "Paddy rice", "status": "draft",
+  "metrics": {
+    "yield": {
+      "ja": "収量", "en": "Yield", "unit": "kg",
+      "per": [{"column": "area", "scale": 10, "ja": "10a", "en": "10a"}],
+      "dry_basis": {"column": "moisture", "to": 15},
+      "same": {"product": ["brown_rice", "rough_rice"], "variety": ["koshihikari", "nanatsuboshi"]},
+      "names": {
+        "group": ["field", "圃場", "ほ場", "圃場名"], "at": ["date", "year", "収穫日", "年産", "日付"],
+        "value": ["yield_kg", "kg", "収量", "収量kg"], "area": ["area_a", "面積a"],
+        "moisture": ["moisture_pct", "水分", "水分%"], "product": ["product", "区分"], "variety": ["variety", "品種"]
+      },
+      "example": [
+        {"group": "F1", "at": "2025-10-01", "value": 1600, "area": 32, "moisture": 15, "product": "brown_rice", "variety": "koshihikari"},
+        {"group": "F1", "at": "2026-10-01", "value": 1680, "area": 32, "moisture": 15, "product": "brown_rice", "variety": "koshihikari"}
+      ]
+    }
+  }
+}

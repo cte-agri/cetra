@@ -1,0 +1,50 @@
+{
+  "farm": "greenhouse_vegetables", "ja": "施設野菜作", "en": "Greenhouse vegetables", "status": "draft",
+  "metrics": {
+    "visible_fruit": {
+      "ja": "見えている果数", "en": "Visible fruit", "unit": "fruit", "unit_ja": "果", "limits": ["not_new_fruit_set"],
+      "whole": ["plants", "value"],
+      "per": [{"column": "plants", "ja": "株", "en": "plant"}],
+      "survey": true,
+      "same": {"method": ["visual", "camera"], "cycle": ["c1", "c2"]},
+      "names": {
+        "group": ["plot", "house", "区画", "ハウス", "棟"], "at": ["date", "timestamp", "at", "日付", "調査日"],
+        "value": ["fruit_count", "fruit", "着果数", "果数"], "plants": ["plants", "株数", "調査株数"],
+        "survey": ["survey_id", "調査番号", "調査ID"], "method": ["method", "数え方", "計測方法"], "cycle": ["cycle", "作期", "作"]
+      },
+      "example": [
+        {"group": "A", "at": "2026-12-07", "value": 100, "plants": 8, "survey": "S1", "method": "visual", "cycle": "c1"},
+        {"group": "A", "at": "2026-12-14", "value": 110, "plants": 8, "survey": "S2", "method": "visual", "cycle": "c1"}
+      ]
+    },
+    "harvest": {
+      "ja": "収穫量", "en": "Harvest", "unit": "kg", "period": true,
+      "per": [{"column": "area", "scale": 10, "ja": "10a", "en": "10a"}],
+      "same": {"grade": ["all", "marketable"], "cycle": ["c1", "c2"]},
+      "names": {
+        "group": ["plot", "house", "区画", "ハウス", "棟"], "start": ["period_start", "start", "開始日"], "end": ["period_end", "end", "終了日"],
+        "value": ["harvest_kg", "kg", "収穫量", "収穫量kg"], "area": ["area_a", "面積a"],
+        "grade": ["grade", "収量区分", "等級"], "cycle": ["cycle", "作期", "作"]
+      },
+      "example": [
+        {"group": "A", "start": "2026-06-01", "end": "2026-06-08", "value": 800, "area": 16, "grade": "all", "cycle": "c1"},
+        {"group": "A", "start": "2026-06-08", "end": "2026-06-15", "value": 840, "area": 16, "grade": "all", "cycle": "c1"}
+      ]
+    },
+    "harvest_per_plant": {
+      "ja": "収穫量", "en": "Harvest", "unit": "kg", "period": true,
+      "whole": ["plants"],
+      "per": [{"column": "plants", "ja": "株", "en": "plant"}],
+      "same": {"grade": ["all", "marketable"], "cycle": ["c1", "c2"]},
+      "names": {
+        "group": ["plot", "house", "区画", "ハウス", "棟"], "start": ["period_start", "start", "開始日"], "end": ["period_end", "end", "終了日"],
+        "value": ["harvest_kg", "kg", "収穫量", "収穫量kg"], "plants": ["plants", "栽培株数", "株数"],
+        "grade": ["grade", "収量区分", "等級"], "cycle": ["cycle", "作期", "作"]
+      },
+      "example": [
+        {"group": "A", "start": "2026-06-01", "end": "2026-06-08", "value": 800, "plants": 40, "grade": "all", "cycle": "c1"},
+        {"group": "A", "start": "2026-06-08", "end": "2026-06-15", "value": 840, "plants": 40, "grade": "all", "cycle": "c1"}
+      ]
+    }
+  }
+}

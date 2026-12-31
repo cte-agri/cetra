@@ -118,16 +118,25 @@ def _convert(value, field):
     return value
 
 
+_MAPPING_KEYS = {"id", "snapshot", "layout", "fields", "constants", "items"}
+
+
+def _first_unknown(names, allowed):
+    """Name the item to fix. It is a key of the mapping file, never farm data."""
+    if not isinstance(names, dict):
+        return "mapping"
+    return min((str(k) for k in names if k not in allowed), default=None)
+
+
+def _known_target(k, targets):
+    return isinstance(k, str) and (
+        k in targets or (k.startswith("scope.") and identifier(k[6:]))
+    )
+
+
 def _map(rows, config, is_csv):
-    if not isinstance(config, dict) or set(config) - {
-        "id",
-        "snapshot",
-        "layout",
-        "fields",
-        "constants",
-        "items",
-    }:
-        raise InputError("invalid_mapping")
+    if not isinstance(config, dict) or set(config) - _MAPPING_KEYS:
+        raise InputError("invalid_mapping", field=_first_unknown(config, _MAPPING_KEYS))
     layout = config.get("layout", "observations")
     if layout not in ("observations", "readings"):
         raise InputError("invalid_layout")
@@ -135,16 +144,16 @@ def _map(rows, config, is_csv):
     version = config.get("id")
     source = config.get("snapshot")
     fields, constants = config.get("fields"), config.get("constants", {})
+    if isinstance(fields, dict) and isinstance(constants, dict):
+        named = {**fields, **constants}
+        known = {k for k in named if _known_target(k, targets)}
+        if set(named) != known:
+            raise InputError("invalid_mapping", field=_first_unknown(named, known))
     if (
         not text(version)
         or not isinstance(fields, dict)
         or not isinstance(constants, dict)
         or set(fields) & set(constants)
-        or any(
-            not isinstance(k, str)
-            or (k not in targets and not (k.startswith("scope.") and identifier(k[6:])))
-            for k in set(fields) | set(constants)
-        )
         or not ({"value", "sample.values"} & set(fields))
         or {"ref", "value", "sample.values", "part_of"} & set(constants)
         or ("ref" not in fields and not text(source))

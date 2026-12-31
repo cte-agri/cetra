@@ -1,0 +1,126 @@
+{
+  "schema": "cetra.record-check/1",
+  "question": "mass_delta",
+  "tasks": [
+    {
+      "group": "A",
+      "day": "2026-06-02",
+      "metric": "mass",
+      "snapshot": "9a88dc974aa9a69a4d9bd031e27cce3ce5057b5216b931682eeab2e430b89619",
+      "decision": {
+        "kind": "included",
+        "reviewer": "demo",
+        "reviewed_at": "2026-06-12T07:00:00Z",
+        "reason": "選別別の2明細に作業分を全量記載済み",
+        "covered_by": {
+          "job@1": [
+            "b@2",
+            "c@1"
+          ]
+        }
+      },
+      "source_id": "D2",
+      "work": [
+        "job@1"
+      ],
+      "weights": [
+        "b@2",
+        "c@1"
+      ],
+      "impact": {
+        "held_pairs": 2,
+        "alone": 2,
+        "with_others": 0,
+        "comparisons": [
+          {
+            "from": "2026-06-01",
+            "to": "2026-06-02",
+            "also_requires": []
+          },
+          {
+            "from": "2026-06-02",
+            "to": "2026-06-03",
+            "also_requires": []
+          }
+        ]
+      }
+    },
+    {
+      "group": "A",
+      "day": "2026-06-04",
+      "metric": "mass",
+      "snapshot": "063af8f49aeede136749ca4cde527884f0157c4d5afb0d4c3403ae57bf4bd012",
+      "decision": {
+        "kind": "separate",
+        "reviewer": "demo",
+        "reviewed_at": "2026-06-12T07:00:00Z",
+        "reason": "追加の収穫。重量は未記入"
+      },
+      "source_id": "D4",
+      "work": [
+        "f@1"
+      ],
+      "weights": [
+        "e@1"
+      ],
+      "impact": {
+        "held_pairs": 2,
+        "alone": 1,
+        "with_others": 1,
+        "comparisons": [
+          {
+            "from": "2026-06-03",
+            "to": "2026-06-04",
+            "also_requires": []
+          },
+          {
+            "from": "2026-06-04",
+            "to": "2026-06-05",
+            "also_requires": [
+              {
+                "day": "2026-06-05",
+                "source_id": "D5"
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "group": "A",
+      "day": "2026-06-05",
+      "metric": "mass",
+      "snapshot": "c67a27111ebdc82b5616cb27a74d20094a33a4dcd8a0febb1d535c37e31b9dc4",
+      "decision": {
+        "kind": "unknown",
+        "reviewer": "demo",
+        "reviewed_at": "2026-06-12T07:00:00Z",
+        "reason": "作業分を含むか確認中"
+      },
+      "source_id": "D5",
+      "work": [
+        "h@1"
+      ],
+      "weights": [
+        "g@1"
+      ],
+      "impact": {
+        "held_pairs": 2,
+        "alone": 0,
+        "with_others": 1,
+        "comparisons": [
+          {
+            "from": "2026-06-04",
+            "to": "2026-06-05",
+            "also_requires": [
+              {
+                "day": "2026-06-04",
+                "source_id": "D4"
+              }
+            ]
+          }
+        ]
+      }
+    }
+  ]
+}

@@ -34,6 +34,14 @@ def _suggest(records, window):
     questions = ["reported_delta"]
     if any(r["over"] != "time" for r in rows):
         questions.append("sample_mean_delta")
+        if any(
+            r["profile"].get("period_total")
+            and r["statistic"] == "sum"
+            and r["when"]
+            and r["when"][0] == "interval"
+            for r in rows
+        ):
+            questions.append("sample_rate_delta")
         if any(r["statistic"] == "individuals" for r in rows):
             questions.append("measurement_mean_delta")
         if any(r["profile"]["kind"] in ("count", "amount") for r in rows):

@@ -4,3 +4,18 @@ build/
 dist/
 *.egg-info/
 !examples/traps.csv
+
+# Synthetic fixtures only. Keep arbitrary CSV exports ignored.
+!examples/camera.csv
+!examples/cow-days.csv
+!examples/daily-kg.csv
+!examples/harvest-area.csv
+!examples/herd.csv
+!examples/report-ledger.csv
+!examples/reported-mass.csv
+!examples/reported-means.csv
+!examples/site-amounts.csv
+!examples/source-checks.csv
+!examples/survey-checks.csv
+!examples/survey-samples.csv
+!examples/weekly-fruit.csv

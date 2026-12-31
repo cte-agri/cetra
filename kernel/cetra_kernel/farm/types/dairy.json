@@ -1,0 +1,20 @@
+{
+  "farm": "dairy", "ja": "酪農", "en": "Dairy", "status": "draft",
+  "metrics": {
+    "milk": {
+      "ja": "乳量", "en": "Milk", "unit": "kg", "period": true,
+      "whole": ["cows"],
+      "per": [{"column": "cows", "ja": "頭", "en": "cow"}],
+      "same": {"basis": ["shipped", "produced"]},
+      "names": {
+        "group": ["barn", "牛舎", "牛群"], "start": ["period_start", "start", "開始日"], "end": ["period_end", "end", "終了日"],
+        "value": ["milk_kg", "乳量", "乳量kg", "出荷乳量"], "cows": ["milking_cows", "cows", "搾乳牛頭数", "搾乳頭数"],
+        "basis": ["basis", "乳量区分"]
+      },
+      "example": [
+        {"group": "B1", "start": "2026-06-01", "end": "2026-06-08", "value": 8400, "cows": 40, "basis": "shipped"},
+        {"group": "B1", "start": "2026-06-08", "end": "2026-06-15", "value": 8540, "cows": 40, "basis": "shipped"}
+      ]
+    }
+  }
+}

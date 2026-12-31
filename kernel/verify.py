@@ -3,6 +3,7 @@
 
 import argparse
 import json
+from fractions import Fraction
 from itertools import permutations
 from pathlib import Path
 
@@ -35,67 +36,104 @@ def vectors(expanded):
                     )
 
 
+def difference(expected, actual, path="result"):
+    """Report the first differing field without printing any submitted data."""
+    if type(expected) is not type(actual):
+        return path
+    if isinstance(expected, dict):
+        if expected.keys() != actual.keys():
+            return path
+        pairs = expected.items()
+    elif isinstance(expected, list):
+        if len(expected) != len(actual):
+            return path
+        pairs = enumerate(expected)
+    else:
+        return None if expected == actual else path
+    for key, value in pairs:
+        mismatch = difference(value, actual[key], f"{path}.{key}")
+        if mismatch:
+            return mismatch
+    return None
+
+
+def endpoints(interval):
+    lo, hi = Fraction(interval["min"]), Fraction(interval["max"])
+    if lo > hi or (str(lo), str(hi)) != (interval["min"], interval["max"]):
+        raise ValueError("Expected ordered, reduced rational bounds")
+    return lo, hi
+
+
+def check_bounds(result):
+    """Cross-check the arithmetic even if a fixture is edited to match a bad answer."""
+    basis = result["basis"]
+    if "possible_delta" not in basis:
+        return
+    try:
+        earlier, later = basis["selected_ranges"]
+        a, b = endpoints(earlier)
+        c, d = endpoints(later)
+        interval = basis["possible_delta"]
+        lo, hi = endpoints(interval)
+    except (KeyError, TypeError, ZeroDivisionError, ValueError) as error:
+        raise ValueError("Invalid comparison ranges") from error
+    if (lo, hi) != (c - b, d - a) or interval["unit"] != basis["profile"]["unit"]:
+        raise ValueError("Difference contradicts the selected ranges or unit")
+    if basis["subtotals"] != [str(a) if a == b else None, str(c) if c == d else None]:
+        raise ValueError("Subtotals contradict the selected ranges")
+
+    answered = result["status"] == "answered"
+    if result["question"] == "baseline_direction":
+        signs = []
+        if lo < 0:
+            signs.append("decreased")
+        if lo <= 0 <= hi:
+            signs.append("unchanged")
+        if hi > 0:
+            signs.append("increased")
+        if (
+            basis.get("possible_directions") != signs
+            or answered != (len(signs) == 1)
+            or result["value"] != (signs[0] if answered else None)
+            or result["unit"] is not None
+            or "exact" in basis
+        ):
+            raise ValueError("Direction contradicts difference bounds")
+        if ("magnitude_unknown" in result["limits"]) != (answered and lo != hi):
+            raise ValueError("Incorrect magnitude caveat")
+    elif (
+        answered != (lo == hi)
+        or basis.get("exact") != (str(lo) if answered else None)
+        or result["unit"] != (interval["unit"] if answered else None)
+    ):
+        raise ValueError("Exact difference contradicts bounds")
+
+
 def verify(items, results):
     if not isinstance(results, list) or len(items) != len(results):
         raise ValueError(f"Expected an array with {len(items)} decisions")
-    baseline = {}
     for index, ((key, request, expect), result) in enumerate(zip(items, results)):
-        if not isinstance(result, dict):
-            raise TypeError(f"Result {index} is not an object")
+        # Every permutation and replay must match the same complete decision.
         required = {
             "question": key[1],
             "schema": "cetra.kernel.result/1",
-            "rules": "cetra.kernel/0.1.0-dev.1",
+            "rules": "cetra.kernel/0.1.0-dev.3",
             **expect,
         }
-        if not required.items() <= result.items():
-            raise ValueError(f"Result {index} differs from the fixture for {key}")
-        if (
-            not all(
-                isinstance(result.get(k), list)
-                for k in ("evidence", "checks", "limits")
-            )
-            or not isinstance(result.get("basis"), dict)
-            or not isinstance(result.get("reason"), str)
-        ):
-            raise ValueError(f"Missing decision context at {index}")
+        mismatch = difference(required, result)
+        if mismatch:
+            raise ValueError(f"Result {index} differs at {mismatch} for {key}")
         refs = {r["ref"] for r in request["observations"]}
         evidence = result["evidence"]
-        if not all(isinstance(ref, str) and ref in refs for ref in evidence) or len(
-            set(evidence)
-        ) != len(evidence):
+        if not set(evidence) <= refs or len(set(evidence)) != len(evidence):
             raise ValueError(f"Bad reference at {index}")
         if result["status"] == "answered":
-            basis = result["basis"]
-            if (
-                not evidence
-                or result["checks"]
-                or not isinstance(basis.get("profile"), dict)
-                or not isinstance(basis.get("sources"), list)
-                or any(not isinstance(s, dict) for s in basis["sources"])
-                or [s.get("ref") for s in basis["sources"]] != evidence
-            ):
-                raise ValueError(f"Invalid evidence or checks at {index}")
-            if key[1] == "baseline_direction":
-                if basis.get("possible_directions") != [
-                    result["value"]
-                ] or not basis.get("possible_delta"):
-                    raise ValueError(f"Unsubstantiated direction at {index}")
-            elif not isinstance(basis.get("exact"), str):
-                raise ValueError(f"Missing exact quantity at {index}")
-        elif (
-            not result["checks"]
-            or "unit" not in result
-            or result["unit"] is not None
-            or any(
-                not isinstance(check, dict)
-                or not {"code", "field", "action", "refs"} <= check.keys()
-                for check in result["checks"]
-            )
-        ):
-            raise ValueError(f"Missing hold or unexpected unit at {index}")
-        if baseline.setdefault(key, result) != result:
-            raise ValueError(f"Order or replay changed the result at {index}")
+            sources = result["basis"]["sources"]
+            if not evidence or [s["ref"] for s in sources] != evidence:
+                raise ValueError(f"Invalid sources at {index}")
+        if any(not set(check["refs"]) <= refs for check in result["checks"]):
+            raise ValueError(f"Invalid check references at {index}")
+        check_bounds(result)
 
 
 def main():
@@ -109,7 +147,10 @@ def main():
     if args.emit_inputs:
         print(json.dumps([request for _, request, _ in items]))
     else:
-        verify(items, json.loads(args.answers.read_text(encoding="utf-8")))
+        try:
+            verify(items, json.loads(args.answers.read_text(encoding="utf-8")))
+        except (OSError, ValueError) as error:
+            parser.error(str(error))
         print(f"{len(items)} decisions passed")
 
 

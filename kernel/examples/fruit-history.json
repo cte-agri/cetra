@@ -1,0 +1,26 @@
+[
+  {
+    "id": "obs-1", "revision": 1,
+    "observed_at": "2026-12-07T09:00:00+09:00",
+    "recorded_at": "2026-12-07T11:00:00+09:00",
+    "row": {"plot": "A", "date": "2026-12-07", "fruit": 112, "plants": 10, "survey": "S1", "cycle": "C1", "method": "visual"}
+  },
+  {
+    "id": "obs-2", "revision": 1,
+    "observed_at": "2026-12-14T09:00:00+09:00",
+    "recorded_at": "2026-12-15T11:00:00+09:00",
+    "row": {"plot": "A", "date": "2026-12-14", "fruit": 128, "plants": 10, "survey": "S2", "cycle": "C1", "method": "visual"}
+  },
+  {
+    "id": "obs-2", "revision": 2,
+    "observed_at": "2026-12-14T09:00:00+09:00",
+    "recorded_at": "2026-12-18T11:00:00+09:00",
+    "row": {"plot": "A", "date": "2026-12-14", "fruit": 108, "plants": 10, "survey": "S2", "cycle": "C1", "method": "visual"}
+  },
+  {
+    "id": "obs-2", "revision": 3,
+    "observed_at": "2026-12-14T09:00:00+09:00",
+    "recorded_at": "2026-12-20T11:00:00+09:00",
+    "withdrawn": true
+  }
+]

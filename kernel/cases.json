@@ -58,24 +58,255 @@
           "question": "reported_delta",
           "expect": {
             "status": "answered",
+            "reason": "reported_values_only",
             "value": "16",
-            "unit": "fruit"
+            "unit": "fruit",
+            "evidence": [
+              "field-sheet/R1@1#fruit",
+              "field-sheet/R2@1#fruit"
+            ],
+            "basis": {
+              "times": [
+                {
+                  "day": "2026-06-01",
+                  "zone": "Asia/Tokyo"
+                },
+                {
+                  "day": "2026-06-08",
+                  "zone": "Asia/Tokyo"
+                }
+              ],
+              "mapping": [
+                "field-sheet@1",
+                "field-sheet@1"
+              ],
+              "metric": "visible_fruit@1",
+              "statistic": "sum",
+              "over": "plant",
+              "original_units": [
+                "fruit",
+                "fruit"
+              ],
+              "profile": {
+                "metric": "visible_fruit@1",
+                "unit": "fruit",
+                "kind": "count",
+                "entity": "plant",
+                "requires": [
+                  "cycle",
+                  "plot"
+                ],
+                "limits": [
+                  "not_new_fruit_set"
+                ],
+                "nonnegative": true,
+                "conversions": {}
+              },
+              "membership": "unknown",
+              "method": "same",
+              "sample_sizes": [
+                10,
+                12
+              ],
+              "sources": [
+                {
+                  "ref": "field-sheet/R1@1#fruit",
+                  "mapping": "field-sheet@1"
+                },
+                {
+                  "ref": "field-sheet/R2@1#fruit",
+                  "mapping": "field-sheet@1"
+                }
+              ],
+              "exact": "16"
+            },
+            "limits": [
+              "not_new_fruit_set",
+              "reported_values_only",
+              "not_population_change",
+              "not_same_plant_growth"
+            ],
+            "checks": []
           }
         },
         {
           "question": "sample_mean_delta",
           "expect": {
             "status": "answered",
+            "reason": "sample_averages",
             "value": "-0.53",
-            "unit": "fruit/plant"
+            "unit": "fruit/plant",
+            "evidence": [
+              "field-sheet/R1@1#fruit",
+              "field-sheet/R2@1#fruit"
+            ],
+            "basis": {
+              "times": [
+                {
+                  "day": "2026-06-01",
+                  "zone": "Asia/Tokyo"
+                },
+                {
+                  "day": "2026-06-08",
+                  "zone": "Asia/Tokyo"
+                }
+              ],
+              "mapping": [
+                "field-sheet@1",
+                "field-sheet@1"
+              ],
+              "metric": "visible_fruit@1",
+              "statistic": "sum",
+              "over": "plant",
+              "original_units": [
+                "fruit",
+                "fruit"
+              ],
+              "profile": {
+                "metric": "visible_fruit@1",
+                "unit": "fruit",
+                "kind": "count",
+                "entity": "plant",
+                "requires": [
+                  "cycle",
+                  "plot"
+                ],
+                "limits": [
+                  "not_new_fruit_set"
+                ],
+                "nonnegative": true,
+                "conversions": {}
+              },
+              "membership": "unknown",
+              "method": "same",
+              "sample_sizes": [
+                10,
+                12
+              ],
+              "sources": [
+                {
+                  "ref": "field-sheet/R1@1#fruit",
+                  "mapping": "field-sheet@1"
+                },
+                {
+                  "ref": "field-sheet/R2@1#fruit",
+                  "mapping": "field-sheet@1"
+                }
+              ],
+              "scope": {
+                "plot": "demo/Z",
+                "cycle": "demo/C1"
+              },
+              "surveys": [
+                "round-1",
+                "round-2"
+              ],
+              "procedure": "visual@1",
+              "weighting": "equal_per_entity",
+              "means": [
+                "56/5",
+                "32/3"
+              ],
+              "exact": "-8/15"
+            },
+            "limits": [
+              "not_new_fruit_set",
+              "not_population_change",
+              "not_same_plant_growth",
+              "rounded_for_display"
+            ],
+            "checks": []
           }
         },
         {
           "question": "baseline_total_delta",
           "expect": {
             "status": "insufficient_data",
+            "reason": "membership_missing",
             "value": null,
-            "reason": "membership_missing"
+            "unit": null,
+            "evidence": [
+              "field-sheet/R1@1#fruit",
+              "field-sheet/R2@1#fruit"
+            ],
+            "basis": {
+              "times": [
+                {
+                  "day": "2026-06-01",
+                  "zone": "Asia/Tokyo"
+                },
+                {
+                  "day": "2026-06-08",
+                  "zone": "Asia/Tokyo"
+                }
+              ],
+              "mapping": [
+                "field-sheet@1",
+                "field-sheet@1"
+              ],
+              "metric": "visible_fruit@1",
+              "statistic": "sum",
+              "over": "plant",
+              "original_units": [
+                "fruit",
+                "fruit"
+              ],
+              "profile": {
+                "metric": "visible_fruit@1",
+                "unit": "fruit",
+                "kind": "count",
+                "entity": "plant",
+                "requires": [
+                  "cycle",
+                  "plot"
+                ],
+                "limits": [
+                  "not_new_fruit_set"
+                ],
+                "nonnegative": true,
+                "conversions": {}
+              },
+              "membership": "unknown",
+              "method": "same",
+              "sample_sizes": [
+                10,
+                12
+              ],
+              "sources": [
+                {
+                  "ref": "field-sheet/R1@1#fruit",
+                  "mapping": "field-sheet@1"
+                },
+                {
+                  "ref": "field-sheet/R2@1#fruit",
+                  "mapping": "field-sheet@1"
+                }
+              ],
+              "scope": {
+                "plot": "demo/Z",
+                "cycle": "demo/C1"
+              },
+              "surveys": [
+                "round-1",
+                "round-2"
+              ],
+              "procedure": "visual@1"
+            },
+            "limits": [
+              "not_new_fruit_set",
+              "not_population_change"
+            ],
+            "checks": [
+              {
+                "code": "membership_missing",
+                "action": "supply_evidence",
+                "field": "sample.members",
+                "refs": [
+                  "field-sheet/R1@1#fruit",
+                  "field-sheet/R2@1#fruit"
+                ]
+              }
+            ]
           }
         }
       ]
@@ -163,24 +394,423 @@
           "question": "reported_delta",
           "expect": {
             "status": "answered",
+            "reason": "reported_values_only",
             "value": "16",
-            "unit": "fruit"
+            "unit": "fruit",
+            "evidence": [
+              "field-sheet/R1@1#fruit",
+              "field-sheet/R2@1#fruit"
+            ],
+            "basis": {
+              "times": [
+                {
+                  "day": "2026-06-01",
+                  "zone": "Asia/Tokyo"
+                },
+                {
+                  "day": "2026-06-08",
+                  "zone": "Asia/Tokyo"
+                }
+              ],
+              "mapping": [
+                "field-sheet@1",
+                "field-sheet@1"
+              ],
+              "metric": "visible_fruit@1",
+              "statistic": "sum",
+              "over": "plant",
+              "original_units": [
+                "fruit",
+                "fruit"
+              ],
+              "profile": {
+                "metric": "visible_fruit@1",
+                "unit": "fruit",
+                "kind": "count",
+                "entity": "plant",
+                "requires": [
+                  "cycle",
+                  "plot"
+                ],
+                "limits": [
+                  "not_new_fruit_set"
+                ],
+                "nonnegative": true,
+                "conversions": {}
+              },
+              "membership": "expanded",
+              "method": "same",
+              "sample_sizes": [
+                10,
+                12
+              ],
+              "sources": [
+                {
+                  "ref": "field-sheet/R1@1#fruit",
+                  "mapping": "field-sheet@1"
+                },
+                {
+                  "ref": "field-sheet/R2@1#fruit",
+                  "mapping": "field-sheet@1"
+                }
+              ],
+              "exact": "16"
+            },
+            "limits": [
+              "not_new_fruit_set",
+              "reported_values_only",
+              "not_population_change",
+              "not_same_plant_growth"
+            ],
+            "checks": []
           }
         },
         {
           "question": "sample_mean_delta",
           "expect": {
             "status": "answered",
+            "reason": "sample_averages",
             "value": "-0.53",
-            "unit": "fruit/plant"
+            "unit": "fruit/plant",
+            "evidence": [
+              "field-sheet/R1@1#fruit",
+              "field-sheet/R2@1#fruit"
+            ],
+            "basis": {
+              "times": [
+                {
+                  "day": "2026-06-01",
+                  "zone": "Asia/Tokyo"
+                },
+                {
+                  "day": "2026-06-08",
+                  "zone": "Asia/Tokyo"
+                }
+              ],
+              "mapping": [
+                "field-sheet@1",
+                "field-sheet@1"
+              ],
+              "metric": "visible_fruit@1",
+              "statistic": "sum",
+              "over": "plant",
+              "original_units": [
+                "fruit",
+                "fruit"
+              ],
+              "profile": {
+                "metric": "visible_fruit@1",
+                "unit": "fruit",
+                "kind": "count",
+                "entity": "plant",
+                "requires": [
+                  "cycle",
+                  "plot"
+                ],
+                "limits": [
+                  "not_new_fruit_set"
+                ],
+                "nonnegative": true,
+                "conversions": {}
+              },
+              "membership": "expanded",
+              "method": "same",
+              "sample_sizes": [
+                10,
+                12
+              ],
+              "sources": [
+                {
+                  "ref": "field-sheet/R1@1#fruit",
+                  "mapping": "field-sheet@1"
+                },
+                {
+                  "ref": "field-sheet/R2@1#fruit",
+                  "mapping": "field-sheet@1"
+                }
+              ],
+              "scope": {
+                "plot": "demo/Z",
+                "cycle": "demo/C1"
+              },
+              "surveys": [
+                "round-1",
+                "round-2"
+              ],
+              "procedure": "visual@1",
+              "weighting": "equal_per_entity",
+              "means": [
+                "56/5",
+                "32/3"
+              ],
+              "exact": "-8/15"
+            },
+            "limits": [
+              "not_new_fruit_set",
+              "not_population_change",
+              "not_same_plant_growth",
+              "rounded_for_display"
+            ],
+            "checks": []
           }
         },
         {
           "question": "baseline_total_delta",
           "expect": {
             "status": "insufficient_data",
+            "reason": "component_missing",
             "value": null,
-            "reason": "component_missing"
+            "unit": null,
+            "evidence": [
+              "field-sheet/R1@1#fruit",
+              "field-sheet/R2@1#fruit"
+            ],
+            "basis": {
+              "times": [
+                {
+                  "day": "2026-06-01",
+                  "zone": "Asia/Tokyo"
+                },
+                {
+                  "day": "2026-06-08",
+                  "zone": "Asia/Tokyo"
+                }
+              ],
+              "mapping": [
+                "field-sheet@1",
+                "field-sheet@1"
+              ],
+              "metric": "visible_fruit@1",
+              "statistic": "sum",
+              "over": "plant",
+              "original_units": [
+                "fruit",
+                "fruit"
+              ],
+              "profile": {
+                "metric": "visible_fruit@1",
+                "unit": "fruit",
+                "kind": "count",
+                "entity": "plant",
+                "requires": [
+                  "cycle",
+                  "plot"
+                ],
+                "limits": [
+                  "not_new_fruit_set"
+                ],
+                "nonnegative": true,
+                "conversions": {}
+              },
+              "membership": "expanded",
+              "method": "same",
+              "sample_sizes": [
+                10,
+                12
+              ],
+              "sources": [
+                {
+                  "ref": "field-sheet/R1@1#fruit",
+                  "mapping": "field-sheet@1"
+                },
+                {
+                  "ref": "field-sheet/R2@1#fruit",
+                  "mapping": "field-sheet@1"
+                }
+              ],
+              "scope": {
+                "plot": "demo/Z",
+                "cycle": "demo/C1"
+              },
+              "surveys": [
+                "round-1",
+                "round-2"
+              ],
+              "procedure": "visual@1",
+              "common_count": 10,
+              "excluded": [
+                [],
+                [
+                  "demo/P11",
+                  "demo/P12"
+                ]
+              ],
+              "subtotals": [
+                "112",
+                null
+              ],
+              "selected_ranges": [
+                {
+                  "ref": "field-sheet/R1@1#fruit",
+                  "min": "112",
+                  "max": "112",
+                  "components": []
+                },
+                {
+                  "ref": "field-sheet/R2@1#fruit",
+                  "min": "0",
+                  "max": "128",
+                  "components": []
+                }
+              ],
+              "possible_delta": {
+                "min": "-112",
+                "max": "16",
+                "unit": "fruit"
+              },
+              "assumptions": [
+                "nonnegative_additive_quantity",
+                "disjoint_components"
+              ]
+            },
+            "limits": [
+              "not_new_fruit_set",
+              "not_population_change",
+              "selected_members_only"
+            ],
+            "checks": [
+              {
+                "code": "component_missing",
+                "action": "supply_evidence",
+                "field": "sample.values",
+                "refs": [
+                  "field-sheet/R1@1#fruit",
+                  "field-sheet/R2@1#fruit"
+                ]
+              }
+            ]
+          }
+        },
+        {
+          "question": "baseline_direction",
+          "expect": {
+            "status": "insufficient_data",
+            "reason": "direction_uncertain",
+            "value": null,
+            "unit": null,
+            "evidence": [
+              "field-sheet/R1@1#fruit",
+              "field-sheet/R2@1#fruit"
+            ],
+            "basis": {
+              "times": [
+                {
+                  "day": "2026-06-01",
+                  "zone": "Asia/Tokyo"
+                },
+                {
+                  "day": "2026-06-08",
+                  "zone": "Asia/Tokyo"
+                }
+              ],
+              "mapping": [
+                "field-sheet@1",
+                "field-sheet@1"
+              ],
+              "metric": "visible_fruit@1",
+              "statistic": "sum",
+              "over": "plant",
+              "original_units": [
+                "fruit",
+                "fruit"
+              ],
+              "profile": {
+                "metric": "visible_fruit@1",
+                "unit": "fruit",
+                "kind": "count",
+                "entity": "plant",
+                "requires": [
+                  "cycle",
+                  "plot"
+                ],
+                "limits": [
+                  "not_new_fruit_set"
+                ],
+                "nonnegative": true,
+                "conversions": {}
+              },
+              "membership": "expanded",
+              "method": "same",
+              "sample_sizes": [
+                10,
+                12
+              ],
+              "sources": [
+                {
+                  "ref": "field-sheet/R1@1#fruit",
+                  "mapping": "field-sheet@1"
+                },
+                {
+                  "ref": "field-sheet/R2@1#fruit",
+                  "mapping": "field-sheet@1"
+                }
+              ],
+              "scope": {
+                "plot": "demo/Z",
+                "cycle": "demo/C1"
+              },
+              "surveys": [
+                "round-1",
+                "round-2"
+              ],
+              "procedure": "visual@1",
+              "common_count": 10,
+              "excluded": [
+                [],
+                [
+                  "demo/P11",
+                  "demo/P12"
+                ]
+              ],
+              "subtotals": [
+                "112",
+                null
+              ],
+              "selected_ranges": [
+                {
+                  "ref": "field-sheet/R1@1#fruit",
+                  "min": "112",
+                  "max": "112",
+                  "components": []
+                },
+                {
+                  "ref": "field-sheet/R2@1#fruit",
+                  "min": "0",
+                  "max": "128",
+                  "components": []
+                }
+              ],
+              "possible_delta": {
+                "min": "-112",
+                "max": "16",
+                "unit": "fruit"
+              },
+              "assumptions": [
+                "nonnegative_additive_quantity",
+                "disjoint_components"
+              ],
+              "possible_directions": [
+                "decreased",
+                "unchanged",
+                "increased"
+              ]
+            },
+            "limits": [
+              "not_new_fruit_set",
+              "not_population_change",
+              "selected_members_only"
+            ],
+            "checks": [
+              {
+                "code": "direction_uncertain",
+                "action": "supply_evidence",
+                "field": "sample.values",
+                "refs": [
+                  "field-sheet/R1@1#fruit",
+                  "field-sheet/R2@1#fruit"
+                ]
+              }
+            ]
           }
         }
       ]
@@ -297,32 +927,544 @@
           "question": "reported_delta",
           "expect": {
             "status": "answered",
+            "reason": "reported_values_only",
             "value": "16",
-            "unit": "fruit"
+            "unit": "fruit",
+            "evidence": [
+              "field-sheet/R1@1#fruit",
+              "field-sheet/R2@1#fruit",
+              "field-sheet/R3@1#fruit"
+            ],
+            "basis": {
+              "times": [
+                {
+                  "day": "2026-06-01",
+                  "zone": "Asia/Tokyo"
+                },
+                {
+                  "day": "2026-06-08",
+                  "zone": "Asia/Tokyo"
+                }
+              ],
+              "mapping": [
+                "field-sheet@1",
+                "field-sheet@1"
+              ],
+              "metric": "visible_fruit@1",
+              "statistic": "sum",
+              "over": "plant",
+              "original_units": [
+                "fruit",
+                "fruit"
+              ],
+              "profile": {
+                "metric": "visible_fruit@1",
+                "unit": "fruit",
+                "kind": "count",
+                "entity": "plant",
+                "requires": [
+                  "cycle",
+                  "plot"
+                ],
+                "limits": [
+                  "not_new_fruit_set"
+                ],
+                "nonnegative": true,
+                "conversions": {}
+              },
+              "membership": "expanded",
+              "method": "same",
+              "sample_sizes": [
+                10,
+                12
+              ],
+              "sources": [
+                {
+                  "ref": "field-sheet/R1@1#fruit",
+                  "mapping": "field-sheet@1"
+                },
+                {
+                  "ref": "field-sheet/R2@1#fruit",
+                  "mapping": "field-sheet@1"
+                },
+                {
+                  "ref": "field-sheet/R3@1#fruit",
+                  "mapping": "field-sheet@1",
+                  "part_of": "field-sheet/R2@1#fruit"
+                }
+              ],
+              "exact": "16"
+            },
+            "limits": [
+              "not_new_fruit_set",
+              "reported_values_only",
+              "not_population_change",
+              "not_same_plant_growth"
+            ],
+            "checks": []
           }
         },
         {
           "question": "sample_mean_delta",
           "expect": {
             "status": "answered",
+            "reason": "sample_averages",
             "value": "-0.53",
-            "unit": "fruit/plant"
+            "unit": "fruit/plant",
+            "evidence": [
+              "field-sheet/R1@1#fruit",
+              "field-sheet/R2@1#fruit",
+              "field-sheet/R3@1#fruit"
+            ],
+            "basis": {
+              "times": [
+                {
+                  "day": "2026-06-01",
+                  "zone": "Asia/Tokyo"
+                },
+                {
+                  "day": "2026-06-08",
+                  "zone": "Asia/Tokyo"
+                }
+              ],
+              "mapping": [
+                "field-sheet@1",
+                "field-sheet@1"
+              ],
+              "metric": "visible_fruit@1",
+              "statistic": "sum",
+              "over": "plant",
+              "original_units": [
+                "fruit",
+                "fruit"
+              ],
+              "profile": {
+                "metric": "visible_fruit@1",
+                "unit": "fruit",
+                "kind": "count",
+                "entity": "plant",
+                "requires": [
+                  "cycle",
+                  "plot"
+                ],
+                "limits": [
+                  "not_new_fruit_set"
+                ],
+                "nonnegative": true,
+                "conversions": {}
+              },
+              "membership": "expanded",
+              "method": "same",
+              "sample_sizes": [
+                10,
+                12
+              ],
+              "sources": [
+                {
+                  "ref": "field-sheet/R1@1#fruit",
+                  "mapping": "field-sheet@1"
+                },
+                {
+                  "ref": "field-sheet/R2@1#fruit",
+                  "mapping": "field-sheet@1"
+                },
+                {
+                  "ref": "field-sheet/R3@1#fruit",
+                  "mapping": "field-sheet@1",
+                  "part_of": "field-sheet/R2@1#fruit"
+                }
+              ],
+              "scope": {
+                "plot": "demo/Z",
+                "cycle": "demo/C1"
+              },
+              "surveys": [
+                "round-1",
+                "round-2"
+              ],
+              "procedure": "visual@1",
+              "weighting": "equal_per_entity",
+              "means": [
+                "56/5",
+                "32/3"
+              ],
+              "exact": "-8/15"
+            },
+            "limits": [
+              "not_new_fruit_set",
+              "not_population_change",
+              "not_same_plant_growth",
+              "rounded_for_display"
+            ],
+            "checks": []
           }
         },
         {
           "question": "baseline_total_delta",
           "expect": {
             "status": "answered",
+            "reason": "matched_totals",
             "value": "6",
-            "unit": "fruit"
+            "unit": "fruit",
+            "evidence": [
+              "field-sheet/R1@1#fruit",
+              "field-sheet/R2@1#fruit",
+              "field-sheet/R3@1#fruit"
+            ],
+            "basis": {
+              "times": [
+                {
+                  "day": "2026-06-01",
+                  "zone": "Asia/Tokyo"
+                },
+                {
+                  "day": "2026-06-08",
+                  "zone": "Asia/Tokyo"
+                }
+              ],
+              "mapping": [
+                "field-sheet@1",
+                "field-sheet@1"
+              ],
+              "metric": "visible_fruit@1",
+              "statistic": "sum",
+              "over": "plant",
+              "original_units": [
+                "fruit",
+                "fruit"
+              ],
+              "profile": {
+                "metric": "visible_fruit@1",
+                "unit": "fruit",
+                "kind": "count",
+                "entity": "plant",
+                "requires": [
+                  "cycle",
+                  "plot"
+                ],
+                "limits": [
+                  "not_new_fruit_set"
+                ],
+                "nonnegative": true,
+                "conversions": {}
+              },
+              "membership": "expanded",
+              "method": "same",
+              "sample_sizes": [
+                10,
+                12
+              ],
+              "sources": [
+                {
+                  "ref": "field-sheet/R1@1#fruit",
+                  "mapping": "field-sheet@1"
+                },
+                {
+                  "ref": "field-sheet/R2@1#fruit",
+                  "mapping": "field-sheet@1"
+                },
+                {
+                  "ref": "field-sheet/R3@1#fruit",
+                  "mapping": "field-sheet@1",
+                  "part_of": "field-sheet/R2@1#fruit"
+                }
+              ],
+              "scope": {
+                "plot": "demo/Z",
+                "cycle": "demo/C1"
+              },
+              "surveys": [
+                "round-1",
+                "round-2"
+              ],
+              "procedure": "visual@1",
+              "common_count": 10,
+              "excluded": [
+                [],
+                [
+                  "demo/P11",
+                  "demo/P12"
+                ]
+              ],
+              "subtotals": [
+                "112",
+                "118"
+              ],
+              "selected_ranges": [
+                {
+                  "ref": "field-sheet/R1@1#fruit",
+                  "min": "112",
+                  "max": "112",
+                  "components": []
+                },
+                {
+                  "ref": "field-sheet/R2@1#fruit",
+                  "min": "118",
+                  "max": "118",
+                  "components": [
+                    "field-sheet/R3@1#fruit"
+                  ]
+                }
+              ],
+              "possible_delta": {
+                "min": "6",
+                "max": "6",
+                "unit": "fruit"
+              },
+              "exact": "6"
+            },
+            "limits": [
+              "not_new_fruit_set",
+              "not_population_change",
+              "selected_members_only"
+            ],
+            "checks": []
           }
         },
         {
           "question": "common_total_delta",
           "expect": {
             "status": "answered",
+            "reason": "matched_totals",
             "value": "6",
-            "unit": "fruit"
+            "unit": "fruit",
+            "evidence": [
+              "field-sheet/R1@1#fruit",
+              "field-sheet/R2@1#fruit",
+              "field-sheet/R3@1#fruit"
+            ],
+            "basis": {
+              "times": [
+                {
+                  "day": "2026-06-01",
+                  "zone": "Asia/Tokyo"
+                },
+                {
+                  "day": "2026-06-08",
+                  "zone": "Asia/Tokyo"
+                }
+              ],
+              "mapping": [
+                "field-sheet@1",
+                "field-sheet@1"
+              ],
+              "metric": "visible_fruit@1",
+              "statistic": "sum",
+              "over": "plant",
+              "original_units": [
+                "fruit",
+                "fruit"
+              ],
+              "profile": {
+                "metric": "visible_fruit@1",
+                "unit": "fruit",
+                "kind": "count",
+                "entity": "plant",
+                "requires": [
+                  "cycle",
+                  "plot"
+                ],
+                "limits": [
+                  "not_new_fruit_set"
+                ],
+                "nonnegative": true,
+                "conversions": {}
+              },
+              "membership": "expanded",
+              "method": "same",
+              "sample_sizes": [
+                10,
+                12
+              ],
+              "sources": [
+                {
+                  "ref": "field-sheet/R1@1#fruit",
+                  "mapping": "field-sheet@1"
+                },
+                {
+                  "ref": "field-sheet/R2@1#fruit",
+                  "mapping": "field-sheet@1"
+                },
+                {
+                  "ref": "field-sheet/R3@1#fruit",
+                  "mapping": "field-sheet@1",
+                  "part_of": "field-sheet/R2@1#fruit"
+                }
+              ],
+              "scope": {
+                "plot": "demo/Z",
+                "cycle": "demo/C1"
+              },
+              "surveys": [
+                "round-1",
+                "round-2"
+              ],
+              "procedure": "visual@1",
+              "common_count": 10,
+              "excluded": [
+                [],
+                [
+                  "demo/P11",
+                  "demo/P12"
+                ]
+              ],
+              "subtotals": [
+                "112",
+                "118"
+              ],
+              "selected_ranges": [
+                {
+                  "ref": "field-sheet/R1@1#fruit",
+                  "min": "112",
+                  "max": "112",
+                  "components": []
+                },
+                {
+                  "ref": "field-sheet/R2@1#fruit",
+                  "min": "118",
+                  "max": "118",
+                  "components": [
+                    "field-sheet/R3@1#fruit"
+                  ]
+                }
+              ],
+              "possible_delta": {
+                "min": "6",
+                "max": "6",
+                "unit": "fruit"
+              },
+              "exact": "6"
+            },
+            "limits": [
+              "not_new_fruit_set",
+              "not_population_change",
+              "selected_members_only"
+            ],
+            "checks": []
+          }
+        },
+        {
+          "question": "baseline_direction",
+          "expect": {
+            "status": "answered",
+            "reason": "direction_from_exact_delta",
+            "value": "increased",
+            "unit": null,
+            "evidence": [
+              "field-sheet/R1@1#fruit",
+              "field-sheet/R2@1#fruit",
+              "field-sheet/R3@1#fruit"
+            ],
+            "basis": {
+              "times": [
+                {
+                  "day": "2026-06-01",
+                  "zone": "Asia/Tokyo"
+                },
+                {
+                  "day": "2026-06-08",
+                  "zone": "Asia/Tokyo"
+                }
+              ],
+              "mapping": [
+                "field-sheet@1",
+                "field-sheet@1"
+              ],
+              "metric": "visible_fruit@1",
+              "statistic": "sum",
+              "over": "plant",
+              "original_units": [
+                "fruit",
+                "fruit"
+              ],
+              "profile": {
+                "metric": "visible_fruit@1",
+                "unit": "fruit",
+                "kind": "count",
+                "entity": "plant",
+                "requires": [
+                  "cycle",
+                  "plot"
+                ],
+                "limits": [
+                  "not_new_fruit_set"
+                ],
+                "nonnegative": true,
+                "conversions": {}
+              },
+              "membership": "expanded",
+              "method": "same",
+              "sample_sizes": [
+                10,
+                12
+              ],
+              "sources": [
+                {
+                  "ref": "field-sheet/R1@1#fruit",
+                  "mapping": "field-sheet@1"
+                },
+                {
+                  "ref": "field-sheet/R2@1#fruit",
+                  "mapping": "field-sheet@1"
+                },
+                {
+                  "ref": "field-sheet/R3@1#fruit",
+                  "mapping": "field-sheet@1",
+                  "part_of": "field-sheet/R2@1#fruit"
+                }
+              ],
+              "scope": {
+                "plot": "demo/Z",
+                "cycle": "demo/C1"
+              },
+              "surveys": [
+                "round-1",
+                "round-2"
+              ],
+              "procedure": "visual@1",
+              "common_count": 10,
+              "excluded": [
+                [],
+                [
+                  "demo/P11",
+                  "demo/P12"
+                ]
+              ],
+              "subtotals": [
+                "112",
+                "118"
+              ],
+              "selected_ranges": [
+                {
+                  "ref": "field-sheet/R1@1#fruit",
+                  "min": "112",
+                  "max": "112",
+                  "components": []
+                },
+                {
+                  "ref": "field-sheet/R2@1#fruit",
+                  "min": "118",
+                  "max": "118",
+                  "components": [
+                    "field-sheet/R3@1#fruit"
+                  ]
+                }
+              ],
+              "possible_delta": {
+                "min": "6",
+                "max": "6",
+                "unit": "fruit"
+              },
+              "possible_directions": [
+                "increased"
+              ]
+            },
+            "limits": [
+              "not_new_fruit_set",
+              "not_population_change",
+              "selected_members_only"
+            ],
+            "checks": []
           }
         }
       ]
@@ -439,32 +1581,544 @@
           "question": "reported_delta",
           "expect": {
             "status": "answered",
+            "reason": "reported_values_only",
             "value": "16",
-            "unit": "fruit"
+            "unit": "fruit",
+            "evidence": [
+              "field-sheet/R1@1#fruit",
+              "field-sheet/R2@1#fruit",
+              "field-sheet/R3@1#fruit"
+            ],
+            "basis": {
+              "times": [
+                {
+                  "day": "2026-06-01",
+                  "zone": "Asia/Tokyo"
+                },
+                {
+                  "day": "2026-06-08",
+                  "zone": "Asia/Tokyo"
+                }
+              ],
+              "mapping": [
+                "field-sheet@1",
+                "field-sheet@1"
+              ],
+              "metric": "visible_fruit@1",
+              "statistic": "sum",
+              "over": "plant",
+              "original_units": [
+                "fruit",
+                "fruit"
+              ],
+              "profile": {
+                "metric": "visible_fruit@1",
+                "unit": "fruit",
+                "kind": "count",
+                "entity": "plant",
+                "requires": [
+                  "cycle",
+                  "plot"
+                ],
+                "limits": [
+                  "not_new_fruit_set"
+                ],
+                "nonnegative": true,
+                "conversions": {}
+              },
+              "membership": "expanded",
+              "method": "same",
+              "sample_sizes": [
+                10,
+                12
+              ],
+              "sources": [
+                {
+                  "ref": "field-sheet/R1@1#fruit",
+                  "mapping": "field-sheet@1"
+                },
+                {
+                  "ref": "field-sheet/R2@1#fruit",
+                  "mapping": "field-sheet@1"
+                },
+                {
+                  "ref": "field-sheet/R3@1#fruit",
+                  "mapping": "field-sheet@1",
+                  "part_of": "field-sheet/R2@1#fruit"
+                }
+              ],
+              "exact": "16"
+            },
+            "limits": [
+              "not_new_fruit_set",
+              "reported_values_only",
+              "not_population_change",
+              "not_same_plant_growth"
+            ],
+            "checks": []
           }
         },
         {
           "question": "sample_mean_delta",
           "expect": {
             "status": "answered",
+            "reason": "sample_averages",
             "value": "-0.53",
-            "unit": "fruit/plant"
+            "unit": "fruit/plant",
+            "evidence": [
+              "field-sheet/R1@1#fruit",
+              "field-sheet/R2@1#fruit",
+              "field-sheet/R3@1#fruit"
+            ],
+            "basis": {
+              "times": [
+                {
+                  "day": "2026-06-01",
+                  "zone": "Asia/Tokyo"
+                },
+                {
+                  "day": "2026-06-08",
+                  "zone": "Asia/Tokyo"
+                }
+              ],
+              "mapping": [
+                "field-sheet@1",
+                "field-sheet@1"
+              ],
+              "metric": "visible_fruit@1",
+              "statistic": "sum",
+              "over": "plant",
+              "original_units": [
+                "fruit",
+                "fruit"
+              ],
+              "profile": {
+                "metric": "visible_fruit@1",
+                "unit": "fruit",
+                "kind": "count",
+                "entity": "plant",
+                "requires": [
+                  "cycle",
+                  "plot"
+                ],
+                "limits": [
+                  "not_new_fruit_set"
+                ],
+                "nonnegative": true,
+                "conversions": {}
+              },
+              "membership": "expanded",
+              "method": "same",
+              "sample_sizes": [
+                10,
+                12
+              ],
+              "sources": [
+                {
+                  "ref": "field-sheet/R1@1#fruit",
+                  "mapping": "field-sheet@1"
+                },
+                {
+                  "ref": "field-sheet/R2@1#fruit",
+                  "mapping": "field-sheet@1"
+                },
+                {
+                  "ref": "field-sheet/R3@1#fruit",
+                  "mapping": "field-sheet@1",
+                  "part_of": "field-sheet/R2@1#fruit"
+                }
+              ],
+              "scope": {
+                "plot": "demo/Z",
+                "cycle": "demo/C1"
+              },
+              "surveys": [
+                "round-1",
+                "round-2"
+              ],
+              "procedure": "visual@1",
+              "weighting": "equal_per_entity",
+              "means": [
+                "56/5",
+                "32/3"
+              ],
+              "exact": "-8/15"
+            },
+            "limits": [
+              "not_new_fruit_set",
+              "not_population_change",
+              "not_same_plant_growth",
+              "rounded_for_display"
+            ],
+            "checks": []
           }
         },
         {
           "question": "baseline_total_delta",
           "expect": {
             "status": "answered",
+            "reason": "matched_totals",
             "value": "0",
-            "unit": "fruit"
+            "unit": "fruit",
+            "evidence": [
+              "field-sheet/R1@1#fruit",
+              "field-sheet/R2@1#fruit",
+              "field-sheet/R3@1#fruit"
+            ],
+            "basis": {
+              "times": [
+                {
+                  "day": "2026-06-01",
+                  "zone": "Asia/Tokyo"
+                },
+                {
+                  "day": "2026-06-08",
+                  "zone": "Asia/Tokyo"
+                }
+              ],
+              "mapping": [
+                "field-sheet@1",
+                "field-sheet@1"
+              ],
+              "metric": "visible_fruit@1",
+              "statistic": "sum",
+              "over": "plant",
+              "original_units": [
+                "fruit",
+                "fruit"
+              ],
+              "profile": {
+                "metric": "visible_fruit@1",
+                "unit": "fruit",
+                "kind": "count",
+                "entity": "plant",
+                "requires": [
+                  "cycle",
+                  "plot"
+                ],
+                "limits": [
+                  "not_new_fruit_set"
+                ],
+                "nonnegative": true,
+                "conversions": {}
+              },
+              "membership": "expanded",
+              "method": "same",
+              "sample_sizes": [
+                10,
+                12
+              ],
+              "sources": [
+                {
+                  "ref": "field-sheet/R1@1#fruit",
+                  "mapping": "field-sheet@1"
+                },
+                {
+                  "ref": "field-sheet/R2@1#fruit",
+                  "mapping": "field-sheet@1"
+                },
+                {
+                  "ref": "field-sheet/R3@1#fruit",
+                  "mapping": "field-sheet@1",
+                  "part_of": "field-sheet/R2@1#fruit"
+                }
+              ],
+              "scope": {
+                "plot": "demo/Z",
+                "cycle": "demo/C1"
+              },
+              "surveys": [
+                "round-1",
+                "round-2"
+              ],
+              "procedure": "visual@1",
+              "common_count": 10,
+              "excluded": [
+                [],
+                [
+                  "demo/P11",
+                  "demo/P12"
+                ]
+              ],
+              "subtotals": [
+                "112",
+                "112"
+              ],
+              "selected_ranges": [
+                {
+                  "ref": "field-sheet/R1@1#fruit",
+                  "min": "112",
+                  "max": "112",
+                  "components": []
+                },
+                {
+                  "ref": "field-sheet/R2@1#fruit",
+                  "min": "112",
+                  "max": "112",
+                  "components": [
+                    "field-sheet/R3@1#fruit"
+                  ]
+                }
+              ],
+              "possible_delta": {
+                "min": "0",
+                "max": "0",
+                "unit": "fruit"
+              },
+              "exact": "0"
+            },
+            "limits": [
+              "not_new_fruit_set",
+              "not_population_change",
+              "selected_members_only"
+            ],
+            "checks": []
           }
         },
         {
           "question": "common_total_delta",
           "expect": {
             "status": "answered",
+            "reason": "matched_totals",
             "value": "0",
-            "unit": "fruit"
+            "unit": "fruit",
+            "evidence": [
+              "field-sheet/R1@1#fruit",
+              "field-sheet/R2@1#fruit",
+              "field-sheet/R3@1#fruit"
+            ],
+            "basis": {
+              "times": [
+                {
+                  "day": "2026-06-01",
+                  "zone": "Asia/Tokyo"
+                },
+                {
+                  "day": "2026-06-08",
+                  "zone": "Asia/Tokyo"
+                }
+              ],
+              "mapping": [
+                "field-sheet@1",
+                "field-sheet@1"
+              ],
+              "metric": "visible_fruit@1",
+              "statistic": "sum",
+              "over": "plant",
+              "original_units": [
+                "fruit",
+                "fruit"
+              ],
+              "profile": {
+                "metric": "visible_fruit@1",
+                "unit": "fruit",
+                "kind": "count",
+                "entity": "plant",
+                "requires": [
+                  "cycle",
+                  "plot"
+                ],
+                "limits": [
+                  "not_new_fruit_set"
+                ],
+                "nonnegative": true,
+                "conversions": {}
+              },
+              "membership": "expanded",
+              "method": "same",
+              "sample_sizes": [
+                10,
+                12
+              ],
+              "sources": [
+                {
+                  "ref": "field-sheet/R1@1#fruit",
+                  "mapping": "field-sheet@1"
+                },
+                {
+                  "ref": "field-sheet/R2@1#fruit",
+                  "mapping": "field-sheet@1"
+                },
+                {
+                  "ref": "field-sheet/R3@1#fruit",
+                  "mapping": "field-sheet@1",
+                  "part_of": "field-sheet/R2@1#fruit"
+                }
+              ],
+              "scope": {
+                "plot": "demo/Z",
+                "cycle": "demo/C1"
+              },
+              "surveys": [
+                "round-1",
+                "round-2"
+              ],
+              "procedure": "visual@1",
+              "common_count": 10,
+              "excluded": [
+                [],
+                [
+                  "demo/P11",
+                  "demo/P12"
+                ]
+              ],
+              "subtotals": [
+                "112",
+                "112"
+              ],
+              "selected_ranges": [
+                {
+                  "ref": "field-sheet/R1@1#fruit",
+                  "min": "112",
+                  "max": "112",
+                  "components": []
+                },
+                {
+                  "ref": "field-sheet/R2@1#fruit",
+                  "min": "112",
+                  "max": "112",
+                  "components": [
+                    "field-sheet/R3@1#fruit"
+                  ]
+                }
+              ],
+              "possible_delta": {
+                "min": "0",
+                "max": "0",
+                "unit": "fruit"
+              },
+              "exact": "0"
+            },
+            "limits": [
+              "not_new_fruit_set",
+              "not_population_change",
+              "selected_members_only"
+            ],
+            "checks": []
+          }
+        },
+        {
+          "question": "baseline_direction",
+          "expect": {
+            "status": "answered",
+            "reason": "direction_from_exact_delta",
+            "value": "unchanged",
+            "unit": null,
+            "evidence": [
+              "field-sheet/R1@1#fruit",
+              "field-sheet/R2@1#fruit",
+              "field-sheet/R3@1#fruit"
+            ],
+            "basis": {
+              "times": [
+                {
+                  "day": "2026-06-01",
+                  "zone": "Asia/Tokyo"
+                },
+                {
+                  "day": "2026-06-08",
+                  "zone": "Asia/Tokyo"
+                }
+              ],
+              "mapping": [
+                "field-sheet@1",
+                "field-sheet@1"
+              ],
+              "metric": "visible_fruit@1",
+              "statistic": "sum",
+              "over": "plant",
+              "original_units": [
+                "fruit",
+                "fruit"
+              ],
+              "profile": {
+                "metric": "visible_fruit@1",
+                "unit": "fruit",
+                "kind": "count",
+                "entity": "plant",
+                "requires": [
+                  "cycle",
+                  "plot"
+                ],
+                "limits": [
+                  "not_new_fruit_set"
+                ],
+                "nonnegative": true,
+                "conversions": {}
+              },
+              "membership": "expanded",
+              "method": "same",
+              "sample_sizes": [
+                10,
+                12
+              ],
+              "sources": [
+                {
+                  "ref": "field-sheet/R1@1#fruit",
+                  "mapping": "field-sheet@1"
+                },
+                {
+                  "ref": "field-sheet/R2@1#fruit",
+                  "mapping": "field-sheet@1"
+                },
+                {
+                  "ref": "field-sheet/R3@1#fruit",
+                  "mapping": "field-sheet@1",
+                  "part_of": "field-sheet/R2@1#fruit"
+                }
+              ],
+              "scope": {
+                "plot": "demo/Z",
+                "cycle": "demo/C1"
+              },
+              "surveys": [
+                "round-1",
+                "round-2"
+              ],
+              "procedure": "visual@1",
+              "common_count": 10,
+              "excluded": [
+                [],
+                [
+                  "demo/P11",
+                  "demo/P12"
+                ]
+              ],
+              "subtotals": [
+                "112",
+                "112"
+              ],
+              "selected_ranges": [
+                {
+                  "ref": "field-sheet/R1@1#fruit",
+                  "min": "112",
+                  "max": "112",
+                  "components": []
+                },
+                {
+                  "ref": "field-sheet/R2@1#fruit",
+                  "min": "112",
+                  "max": "112",
+                  "components": [
+                    "field-sheet/R3@1#fruit"
+                  ]
+                }
+              ],
+              "possible_delta": {
+                "min": "0",
+                "max": "0",
+                "unit": "fruit"
+              },
+              "possible_directions": [
+                "unchanged"
+              ]
+            },
+            "limits": [
+              "not_new_fruit_set",
+              "not_population_change",
+              "selected_members_only"
+            ],
+            "checks": []
           }
         }
       ]
@@ -581,52 +2235,420 @@
           "question": "reported_delta",
           "expect": {
             "status": "answered",
+            "reason": "reported_values_only",
             "value": "16",
             "unit": "fruit",
             "evidence": [
               "field-sheet/R1@1#fruit",
               "field-sheet/R2@1#fruit",
               "field-sheet/R3@1#fruit"
-            ]
+            ],
+            "basis": {
+              "times": [
+                {
+                  "day": "2026-06-01",
+                  "zone": "Asia/Tokyo"
+                },
+                {
+                  "day": "2026-06-08",
+                  "zone": "Asia/Tokyo"
+                }
+              ],
+              "mapping": [
+                "field-sheet@1",
+                "field-sheet@1"
+              ],
+              "metric": "visible_fruit@1",
+              "statistic": "sum",
+              "over": "plant",
+              "original_units": [
+                "fruit",
+                "fruit"
+              ],
+              "profile": {
+                "metric": "visible_fruit@1",
+                "unit": "fruit",
+                "kind": "count",
+                "entity": "plant",
+                "requires": [
+                  "cycle",
+                  "plot"
+                ],
+                "limits": [
+                  "not_new_fruit_set"
+                ],
+                "nonnegative": true,
+                "conversions": {}
+              },
+              "membership": "expanded",
+              "method": "same",
+              "sample_sizes": [
+                10,
+                12
+              ],
+              "sources": [
+                {
+                  "ref": "field-sheet/R1@1#fruit",
+                  "mapping": "field-sheet@1"
+                },
+                {
+                  "ref": "field-sheet/R2@1#fruit",
+                  "mapping": "field-sheet@1"
+                },
+                {
+                  "ref": "field-sheet/R3@1#fruit",
+                  "mapping": "field-sheet@1",
+                  "part_of": "field-sheet/R2@1#fruit"
+                }
+              ],
+              "exact": "16"
+            },
+            "limits": [
+              "not_new_fruit_set",
+              "reported_values_only",
+              "not_population_change",
+              "not_same_plant_growth"
+            ],
+            "checks": []
           }
         },
         {
           "question": "sample_mean_delta",
           "expect": {
             "status": "answered",
+            "reason": "sample_averages",
             "value": "-0.53",
             "unit": "fruit/plant",
             "evidence": [
               "field-sheet/R1@1#fruit",
               "field-sheet/R2@1#fruit",
               "field-sheet/R3@1#fruit"
-            ]
+            ],
+            "basis": {
+              "times": [
+                {
+                  "day": "2026-06-01",
+                  "zone": "Asia/Tokyo"
+                },
+                {
+                  "day": "2026-06-08",
+                  "zone": "Asia/Tokyo"
+                }
+              ],
+              "mapping": [
+                "field-sheet@1",
+                "field-sheet@1"
+              ],
+              "metric": "visible_fruit@1",
+              "statistic": "sum",
+              "over": "plant",
+              "original_units": [
+                "fruit",
+                "fruit"
+              ],
+              "profile": {
+                "metric": "visible_fruit@1",
+                "unit": "fruit",
+                "kind": "count",
+                "entity": "plant",
+                "requires": [
+                  "cycle",
+                  "plot"
+                ],
+                "limits": [
+                  "not_new_fruit_set"
+                ],
+                "nonnegative": true,
+                "conversions": {}
+              },
+              "membership": "expanded",
+              "method": "same",
+              "sample_sizes": [
+                10,
+                12
+              ],
+              "sources": [
+                {
+                  "ref": "field-sheet/R1@1#fruit",
+                  "mapping": "field-sheet@1"
+                },
+                {
+                  "ref": "field-sheet/R2@1#fruit",
+                  "mapping": "field-sheet@1"
+                },
+                {
+                  "ref": "field-sheet/R3@1#fruit",
+                  "mapping": "field-sheet@1",
+                  "part_of": "field-sheet/R2@1#fruit"
+                }
+              ],
+              "scope": {
+                "plot": "demo/Z",
+                "cycle": "demo/C1"
+              },
+              "surveys": [
+                "round-1",
+                "round-2"
+              ],
+              "procedure": "visual@1",
+              "weighting": "equal_per_entity",
+              "means": [
+                "56/5",
+                "32/3"
+              ],
+              "exact": "-8/15"
+            },
+            "limits": [
+              "not_new_fruit_set",
+              "not_population_change",
+              "not_same_plant_growth",
+              "rounded_for_display"
+            ],
+            "checks": []
           }
         },
         {
           "question": "baseline_total_delta",
           "expect": {
             "status": "answered",
+            "reason": "matched_totals",
             "value": "-14",
             "unit": "fruit",
             "evidence": [
               "field-sheet/R1@1#fruit",
               "field-sheet/R2@1#fruit",
               "field-sheet/R3@1#fruit"
-            ]
+            ],
+            "basis": {
+              "times": [
+                {
+                  "day": "2026-06-01",
+                  "zone": "Asia/Tokyo"
+                },
+                {
+                  "day": "2026-06-08",
+                  "zone": "Asia/Tokyo"
+                }
+              ],
+              "mapping": [
+                "field-sheet@1",
+                "field-sheet@1"
+              ],
+              "metric": "visible_fruit@1",
+              "statistic": "sum",
+              "over": "plant",
+              "original_units": [
+                "fruit",
+                "fruit"
+              ],
+              "profile": {
+                "metric": "visible_fruit@1",
+                "unit": "fruit",
+                "kind": "count",
+                "entity": "plant",
+                "requires": [
+                  "cycle",
+                  "plot"
+                ],
+                "limits": [
+                  "not_new_fruit_set"
+                ],
+                "nonnegative": true,
+                "conversions": {}
+              },
+              "membership": "expanded",
+              "method": "same",
+              "sample_sizes": [
+                10,
+                12
+              ],
+              "sources": [
+                {
+                  "ref": "field-sheet/R1@1#fruit",
+                  "mapping": "field-sheet@1"
+                },
+                {
+                  "ref": "field-sheet/R2@1#fruit",
+                  "mapping": "field-sheet@1"
+                },
+                {
+                  "ref": "field-sheet/R3@1#fruit",
+                  "mapping": "field-sheet@1",
+                  "part_of": "field-sheet/R2@1#fruit"
+                }
+              ],
+              "scope": {
+                "plot": "demo/Z",
+                "cycle": "demo/C1"
+              },
+              "surveys": [
+                "round-1",
+                "round-2"
+              ],
+              "procedure": "visual@1",
+              "common_count": 10,
+              "excluded": [
+                [],
+                [
+                  "demo/P11",
+                  "demo/P12"
+                ]
+              ],
+              "subtotals": [
+                "112",
+                "98"
+              ],
+              "selected_ranges": [
+                {
+                  "ref": "field-sheet/R1@1#fruit",
+                  "min": "112",
+                  "max": "112",
+                  "components": []
+                },
+                {
+                  "ref": "field-sheet/R2@1#fruit",
+                  "min": "98",
+                  "max": "98",
+                  "components": [
+                    "field-sheet/R3@1#fruit"
+                  ]
+                }
+              ],
+              "possible_delta": {
+                "min": "-14",
+                "max": "-14",
+                "unit": "fruit"
+              },
+              "exact": "-14"
+            },
+            "limits": [
+              "not_new_fruit_set",
+              "not_population_change",
+              "selected_members_only"
+            ],
+            "checks": []
           }
         },
         {
           "question": "common_total_delta",
           "expect": {
             "status": "answered",
+            "reason": "matched_totals",
             "value": "-14",
             "unit": "fruit",
             "evidence": [
               "field-sheet/R1@1#fruit",
               "field-sheet/R2@1#fruit",
               "field-sheet/R3@1#fruit"
-            ]
+            ],
+            "basis": {
+              "times": [
+                {
+                  "day": "2026-06-01",
+                  "zone": "Asia/Tokyo"
+                },
+                {
+                  "day": "2026-06-08",
+                  "zone": "Asia/Tokyo"
+                }
+              ],
+              "mapping": [
+                "field-sheet@1",
+                "field-sheet@1"
+              ],
+              "metric": "visible_fruit@1",
+              "statistic": "sum",
+              "over": "plant",
+              "original_units": [
+                "fruit",
+                "fruit"
+              ],
+              "profile": {
+                "metric": "visible_fruit@1",
+                "unit": "fruit",
+                "kind": "count",
+                "entity": "plant",
+                "requires": [
+                  "cycle",
+                  "plot"
+                ],
+                "limits": [
+                  "not_new_fruit_set"
+                ],
+                "nonnegative": true,
+                "conversions": {}
+              },
+              "membership": "expanded",
+              "method": "same",
+              "sample_sizes": [
+                10,
+                12
+              ],
+              "sources": [
+                {
+                  "ref": "field-sheet/R1@1#fruit",
+                  "mapping": "field-sheet@1"
+                },
+                {
+                  "ref": "field-sheet/R2@1#fruit",
+                  "mapping": "field-sheet@1"
+                },
+                {
+                  "ref": "field-sheet/R3@1#fruit",
+                  "mapping": "field-sheet@1",
+                  "part_of": "field-sheet/R2@1#fruit"
+                }
+              ],
+              "scope": {
+                "plot": "demo/Z",
+                "cycle": "demo/C1"
+              },
+              "surveys": [
+                "round-1",
+                "round-2"
+              ],
+              "procedure": "visual@1",
+              "common_count": 10,
+              "excluded": [
+                [],
+                [
+                  "demo/P11",
+                  "demo/P12"
+                ]
+              ],
+              "subtotals": [
+                "112",
+                "98"
+              ],
+              "selected_ranges": [
+                {
+                  "ref": "field-sheet/R1@1#fruit",
+                  "min": "112",
+                  "max": "112",
+                  "components": []
+                },
+                {
+                  "ref": "field-sheet/R2@1#fruit",
+                  "min": "98",
+                  "max": "98",
+                  "components": [
+                    "field-sheet/R3@1#fruit"
+                  ]
+                }
+              ],
+              "possible_delta": {
+                "min": "-14",
+                "max": "-14",
+                "unit": "fruit"
+              },
+              "exact": "-14"
+            },
+            "limits": [
+              "not_new_fruit_set",
+              "not_population_change",
+              "selected_members_only"
+            ],
+            "checks": []
           }
         }
       ]
@@ -680,17 +2702,218 @@
           "question": "reported_delta",
           "expect": {
             "status": "answered",
+            "reason": "reported_values_only",
             "value": "1.0",
             "unit": "mm",
-            "reason": "reported_values_only"
+            "evidence": [
+              "sheet-A/row-17@1#diameter",
+              "sheet-A/row-25@1#diameter"
+            ],
+            "basis": {
+              "times": [
+                {
+                  "day": "2026-06-01",
+                  "zone": "Asia/Tokyo"
+                },
+                {
+                  "day": "2026-06-08",
+                  "zone": "Asia/Tokyo"
+                }
+              ],
+              "mapping": [
+                "growth-sheet@1",
+                "growth-sheet@1"
+              ],
+              "metric": "stem_diameter@1",
+              "statistic": "mean",
+              "over": "plant",
+              "original_units": [
+                "mm",
+                "mm"
+              ],
+              "profile": {
+                "metric": "stem_diameter@1",
+                "unit": "mm",
+                "kind": "measurement",
+                "entity": "plant",
+                "requires": [
+                  "cycle",
+                  "plot"
+                ],
+                "nonnegative": true,
+                "conversions": {
+                  "cm": "10"
+                },
+                "limits": []
+              },
+              "membership": "unknown",
+              "method": "unknown",
+              "sample_sizes": [
+                8,
+                8
+              ],
+              "sources": [
+                {
+                  "ref": "sheet-A/row-17@1#diameter",
+                  "mapping": "growth-sheet@1",
+                  "origin": {
+                    "statistic": "declared",
+                    "over": "declared"
+                  }
+                },
+                {
+                  "ref": "sheet-A/row-25@1#diameter",
+                  "mapping": "growth-sheet@1",
+                  "origin": {
+                    "statistic": "declared",
+                    "over": "declared"
+                  }
+                }
+              ],
+              "exact": "1"
+            },
+            "limits": [
+              "reported_values_only",
+              "not_population_change",
+              "not_same_plant_growth",
+              "method_unknown",
+              "scope_not_matched",
+              "survey_unverified",
+              "weighting_not_verified"
+            ],
+            "checks": []
           }
         },
         {
           "question": "baseline_total_delta",
           "expect": {
             "status": "insufficient_data",
+            "reason": "individual_values_missing",
             "value": null,
-            "reason": "individual_values_missing"
+            "unit": null,
+            "evidence": [
+              "sheet-A/row-17@1#diameter",
+              "sheet-A/row-25@1#diameter"
+            ],
+            "basis": {
+              "times": [
+                {
+                  "day": "2026-06-01",
+                  "zone": "Asia/Tokyo"
+                },
+                {
+                  "day": "2026-06-08",
+                  "zone": "Asia/Tokyo"
+                }
+              ],
+              "mapping": [
+                "growth-sheet@1",
+                "growth-sheet@1"
+              ],
+              "metric": "stem_diameter@1",
+              "statistic": "mean",
+              "over": "plant",
+              "original_units": [
+                "mm",
+                "mm"
+              ],
+              "profile": {
+                "metric": "stem_diameter@1",
+                "unit": "mm",
+                "kind": "measurement",
+                "entity": "plant",
+                "requires": [
+                  "cycle",
+                  "plot"
+                ],
+                "nonnegative": true,
+                "conversions": {
+                  "cm": "10"
+                },
+                "limits": []
+              },
+              "membership": "unknown",
+              "method": "unknown",
+              "sample_sizes": [
+                8,
+                8
+              ],
+              "sources": [
+                {
+                  "ref": "sheet-A/row-17@1#diameter",
+                  "mapping": "growth-sheet@1",
+                  "origin": {
+                    "statistic": "declared",
+                    "over": "declared"
+                  }
+                },
+                {
+                  "ref": "sheet-A/row-25@1#diameter",
+                  "mapping": "growth-sheet@1",
+                  "origin": {
+                    "statistic": "declared",
+                    "over": "declared"
+                  }
+                }
+              ]
+            },
+            "limits": [],
+            "checks": [
+              {
+                "code": "individual_values_missing",
+                "action": "supply_evidence",
+                "field": "statistic",
+                "refs": [
+                  "sheet-A/row-17@1#diameter",
+                  "sheet-A/row-25@1#diameter"
+                ]
+              },
+              {
+                "code": "scope_missing",
+                "action": "supply_evidence",
+                "field": "scope.cycle",
+                "refs": [
+                  "sheet-A/row-17@1#diameter",
+                  "sheet-A/row-25@1#diameter"
+                ]
+              },
+              {
+                "code": "scope_missing",
+                "action": "supply_evidence",
+                "field": "scope.plot",
+                "refs": [
+                  "sheet-A/row-17@1#diameter",
+                  "sheet-A/row-25@1#diameter"
+                ]
+              },
+              {
+                "code": "survey_missing",
+                "action": "supply_evidence",
+                "field": "survey",
+                "refs": [
+                  "sheet-A/row-17@1#diameter",
+                  "sheet-A/row-25@1#diameter"
+                ]
+              },
+              {
+                "code": "method_unknown",
+                "action": "supply_evidence",
+                "field": "method",
+                "refs": [
+                  "sheet-A/row-17@1#diameter",
+                  "sheet-A/row-25@1#diameter"
+                ]
+              },
+              {
+                "code": "coverage_unverified",
+                "action": "supply_evidence",
+                "field": "sample.complete",
+                "refs": [
+                  "sheet-A/row-17@1#diameter",
+                  "sheet-A/row-25@1#diameter"
+                ]
+              }
+            ]
           }
         }
       ]
@@ -744,9 +2967,86 @@
           "question": "reported_delta",
           "expect": {
             "status": "answered",
+            "reason": "reported_values_only",
             "value": "1.0",
             "unit": "mm",
-            "reason": "reported_values_only"
+            "evidence": [
+              "sheet-A/row-17@1#diameter",
+              "sheet-A/row-25@1#diameter"
+            ],
+            "basis": {
+              "times": [
+                {
+                  "day": "2026-06-01",
+                  "zone": "Asia/Tokyo"
+                },
+                {
+                  "day": "2026-06-08",
+                  "zone": "Asia/Tokyo"
+                }
+              ],
+              "mapping": [
+                "growth-sheet@1",
+                "growth-sheet@1"
+              ],
+              "metric": "stem_diameter@1",
+              "statistic": "mean",
+              "over": "plant",
+              "original_units": [
+                "cm",
+                "mm"
+              ],
+              "profile": {
+                "metric": "stem_diameter@1",
+                "unit": "mm",
+                "kind": "measurement",
+                "entity": "plant",
+                "requires": [
+                  "cycle",
+                  "plot"
+                ],
+                "nonnegative": true,
+                "conversions": {
+                  "cm": "10"
+                },
+                "limits": []
+              },
+              "membership": "unknown",
+              "method": "unknown",
+              "sample_sizes": [
+                8,
+                8
+              ],
+              "sources": [
+                {
+                  "ref": "sheet-A/row-17@1#diameter",
+                  "mapping": "growth-sheet@1",
+                  "origin": {
+                    "statistic": "declared",
+                    "over": "declared"
+                  }
+                },
+                {
+                  "ref": "sheet-A/row-25@1#diameter",
+                  "mapping": "growth-sheet@1",
+                  "origin": {
+                    "statistic": "declared",
+                    "over": "declared"
+                  }
+                }
+              ],
+              "exact": "1"
+            },
+            "limits": [
+              "reported_values_only",
+              "not_population_change",
+              "not_same_plant_growth",
+              "method_unknown",
+              "scope_not_matched",
+              "survey_unverified",
+              "weighting_not_verified"
+            ],
+            "checks": []
           }
         }
       ]
@@ -808,8 +3108,48 @@
           "question": "reported_delta",
           "expect": {
             "status": "review_required",
+            "reason": "metric_changed",
             "value": null,
-            "reason": "metric_changed"
+            "unit": null,
+            "evidence": [
+              "field-sheet/R1@1#fruit",
+              "field-sheet/R2@1#fruit"
+            ],
+            "basis": {
+              "times": [
+                {
+                  "day": "2026-06-01",
+                  "zone": "Asia/Tokyo"
+                },
+                {
+                  "day": "2026-06-08",
+                  "zone": "Asia/Tokyo"
+                }
+              ],
+              "mapping": [
+                "field-sheet@1",
+                "field-sheet@1"
+              ],
+              "metric": "visible_fruit@1",
+              "statistic": "sum",
+              "over": "plant",
+              "original_units": [
+                "fruit",
+                "kg"
+              ]
+            },
+            "limits": [],
+            "checks": [
+              {
+                "code": "metric_changed",
+                "action": "review_evidence",
+                "field": "metric",
+                "refs": [
+                  "field-sheet/R1@1#fruit",
+                  "field-sheet/R2@1#fruit"
+                ]
+              }
+            ]
           }
         }
       ]
@@ -863,8 +3203,26 @@
           "question": "reported_delta",
           "expect": {
             "status": "review_required",
+            "reason": "order_uncertain",
             "value": null,
-            "reason": "order_uncertain"
+            "unit": null,
+            "evidence": [
+              "sheet-A/row-17@1#diameter",
+              "sheet-A/row-25@1#diameter"
+            ],
+            "basis": {},
+            "limits": [],
+            "checks": [
+              {
+                "code": "order_uncertain",
+                "action": "review_evidence",
+                "field": "time",
+                "refs": [
+                  "sheet-A/row-17@1#diameter",
+                  "sheet-A/row-25@1#diameter"
+                ]
+              }
+            ]
           }
         }
       ]
@@ -912,8 +3270,54 @@
           "question": "time_mean",
           "expect": {
             "status": "answered",
+            "reason": "duration_weighted",
             "value": "23",
-            "unit": "degC"
+            "unit": "degC",
+            "evidence": [
+              "meter-A/1@1#air",
+              "meter-A/2@1#air"
+            ],
+            "basis": {
+              "window": {
+                "start": "2026-06-01T00:00:00+09:00",
+                "end": "2026-06-01T04:00:00+09:00"
+              },
+              "profile": {
+                "metric": "air_temperature@1",
+                "unit": "degC",
+                "kind": "measurement",
+                "entity": "time",
+                "requires": [
+                  "point"
+                ],
+                "nonnegative": false,
+                "limits": [],
+                "conversions": {}
+              },
+              "sources": [
+                {
+                  "ref": "meter-A/1@1#air",
+                  "mapping": "meter-export@1"
+                },
+                {
+                  "ref": "meter-A/2@1#air",
+                  "mapping": "meter-export@1"
+                }
+              ],
+              "weighting": "duration",
+              "scope": {
+                "point": "demo/T"
+              },
+              "method": "probe@1",
+              "metric": "air_temperature@1",
+              "mapping": [
+                "meter-export@1",
+                "meter-export@1"
+              ],
+              "exact": "23"
+            },
+            "limits": [],
+            "checks": []
           },
           "window": {
             "start": "2026-06-01T00:00:00+09:00",
@@ -965,11 +3369,68 @@
           "question": "time_mean",
           "expect": {
             "status": "insufficient_data",
-            "value": null,
             "reason": "coverage_gap",
+            "value": null,
+            "unit": null,
             "evidence": [
               "meter-A/1@1#air",
               "meter-A/2@1#air"
+            ],
+            "basis": {
+              "window": {
+                "start": "2026-06-01T00:00:00+09:00",
+                "end": "2026-06-01T04:00:00+09:00"
+              },
+              "profile": {
+                "metric": "air_temperature@1",
+                "unit": "degC",
+                "kind": "measurement",
+                "entity": "time",
+                "requires": [
+                  "point"
+                ],
+                "nonnegative": false,
+                "limits": [],
+                "conversions": {}
+              },
+              "sources": [
+                {
+                  "ref": "meter-A/1@1#air",
+                  "mapping": "meter-export@1"
+                },
+                {
+                  "ref": "meter-A/2@1#air",
+                  "mapping": "meter-export@1"
+                }
+              ],
+              "weighting": "duration",
+              "scope": {
+                "point": "demo/T"
+              },
+              "method": "probe@1",
+              "metric": "air_temperature@1",
+              "mapping": [
+                "meter-export@1",
+                "meter-export@1"
+              ],
+              "missing_intervals": [
+                {
+                  "start": "2026-05-31T16:00:00+00:00",
+                  "end": "2026-05-31T17:00:00+00:00"
+                }
+              ]
+            },
+            "limits": [],
+            "checks": [
+              {
+                "code": "coverage_gap",
+                "action": "supply_evidence",
+                "field": "time",
+                "refs": [
+                  "meter-A/1@1#air",
+                  "meter-A/2@1#air"
+                ]
+              }
             ]
           },
           "window": {
@@ -1062,12 +3523,126 @@
           "question": "baseline_total_delta",
           "expect": {
             "status": "insufficient_data",
+            "reason": "component_missing",
             "value": null,
             "unit": null,
-            "reason": "component_missing",
             "evidence": [
               "field-sheet/R1@1#fruit",
               "field-sheet/R2@1#fruit"
+            ],
+            "basis": {
+              "times": [
+                {
+                  "day": "2026-06-01",
+                  "zone": "Asia/Tokyo"
+                },
+                {
+                  "day": "2026-06-08",
+                  "zone": "Asia/Tokyo"
+                }
+              ],
+              "mapping": [
+                "field-sheet@1",
+                "field-sheet@1"
+              ],
+              "metric": "visible_fruit@1",
+              "statistic": "sum",
+              "over": "plant",
+              "original_units": [
+                "fruit",
+                "fruit"
+              ],
+              "profile": {
+                "metric": "visible_fruit@1",
+                "unit": "fruit",
+                "kind": "count",
+                "entity": "plant",
+                "requires": [
+                  "cycle",
+                  "plot"
+                ],
+                "limits": [
+                  "not_new_fruit_set"
+                ],
+                "nonnegative": true,
+                "conversions": {}
+              },
+              "membership": "expanded",
+              "method": "same",
+              "sample_sizes": [
+                10,
+                12
+              ],
+              "sources": [
+                {
+                  "ref": "field-sheet/R1@1#fruit",
+                  "mapping": "field-sheet@1"
+                },
+                {
+                  "ref": "field-sheet/R2@1#fruit",
+                  "mapping": "field-sheet@1"
+                }
+              ],
+              "scope": {
+                "plot": "demo/Z",
+                "cycle": "demo/C1"
+              },
+              "surveys": [
+                "round-1",
+                "round-2"
+              ],
+              "procedure": "visual@1",
+              "common_count": 10,
+              "excluded": [
+                [],
+                [
+                  "demo/P11",
+                  "demo/P12"
+                ]
+              ],
+              "subtotals": [
+                "112",
+                null
+              ],
+              "selected_ranges": [
+                {
+                  "ref": "field-sheet/R1@1#fruit",
+                  "min": "112",
+                  "max": "112",
+                  "components": []
+                },
+                {
+                  "ref": "field-sheet/R2@1#fruit",
+                  "min": "0",
+                  "max": "95",
+                  "components": []
+                }
+              ],
+              "possible_delta": {
+                "min": "-112",
+                "max": "-17",
+                "unit": "fruit"
+              },
+              "assumptions": [
+                "nonnegative_additive_quantity",
+                "disjoint_components"
+              ]
+            },
+            "limits": [
+              "not_new_fruit_set",
+              "not_population_change",
+              "selected_members_only"
+            ],
+            "checks": [
+              {
+                "code": "component_missing",
+                "action": "supply_evidence",
+                "field": "sample.values",
+                "refs": [
+                  "field-sheet/R1@1#fruit",
+                  "field-sheet/R2@1#fruit"
+                ]
+              }
             ]
           }
         },
@@ -1075,13 +3650,121 @@
           "question": "baseline_direction",
           "expect": {
             "status": "answered",
+            "reason": "direction_from_bounds",
             "value": "decreased",
             "unit": null,
-            "reason": "direction_from_bounds",
             "evidence": [
               "field-sheet/R1@1#fruit",
               "field-sheet/R2@1#fruit"
-            ]
+            ],
+            "basis": {
+              "times": [
+                {
+                  "day": "2026-06-01",
+                  "zone": "Asia/Tokyo"
+                },
+                {
+                  "day": "2026-06-08",
+                  "zone": "Asia/Tokyo"
+                }
+              ],
+              "mapping": [
+                "field-sheet@1",
+                "field-sheet@1"
+              ],
+              "metric": "visible_fruit@1",
+              "statistic": "sum",
+              "over": "plant",
+              "original_units": [
+                "fruit",
+                "fruit"
+              ],
+              "profile": {
+                "metric": "visible_fruit@1",
+                "unit": "fruit",
+                "kind": "count",
+                "entity": "plant",
+                "requires": [
+                  "cycle",
+                  "plot"
+                ],
+                "limits": [
+                  "not_new_fruit_set"
+                ],
+                "nonnegative": true,
+                "conversions": {}
+              },
+              "membership": "expanded",
+              "method": "same",
+              "sample_sizes": [
+                10,
+                12
+              ],
+              "sources": [
+                {
+                  "ref": "field-sheet/R1@1#fruit",
+                  "mapping": "field-sheet@1"
+                },
+                {
+                  "ref": "field-sheet/R2@1#fruit",
+                  "mapping": "field-sheet@1"
+                }
+              ],
+              "scope": {
+                "plot": "demo/Z",
+                "cycle": "demo/C1"
+              },
+              "surveys": [
+                "round-1",
+                "round-2"
+              ],
+              "procedure": "visual@1",
+              "common_count": 10,
+              "excluded": [
+                [],
+                [
+                  "demo/P11",
+                  "demo/P12"
+                ]
+              ],
+              "subtotals": [
+                "112",
+                null
+              ],
+              "selected_ranges": [
+                {
+                  "ref": "field-sheet/R1@1#fruit",
+                  "min": "112",
+                  "max": "112",
+                  "components": []
+                },
+                {
+                  "ref": "field-sheet/R2@1#fruit",
+                  "min": "0",
+                  "max": "95",
+                  "components": []
+                }
+              ],
+              "possible_delta": {
+                "min": "-112",
+                "max": "-17",
+                "unit": "fruit"
+              },
+              "assumptions": [
+                "nonnegative_additive_quantity",
+                "disjoint_components"
+              ],
+              "possible_directions": [
+                "decreased"
+              ]
+            },
+            "limits": [
+              "not_new_fruit_set",
+              "not_population_change",
+              "selected_members_only",
+              "magnitude_unknown"
+            ],
+            "checks": []
           }
         }
       ]
@@ -1169,26 +3852,181 @@
           "question": "sample_mean_delta",
           "expect": {
             "status": "answered",
+            "reason": "sample_averages",
             "value": "1.0",
             "unit": "mm",
-            "reason": "sample_averages",
             "evidence": [
               "field-sheet/R1@1#fruit",
               "field-sheet/R2@1#fruit"
-            ]
+            ],
+            "basis": {
+              "times": [
+                {
+                  "day": "2026-06-01",
+                  "zone": "Asia/Tokyo"
+                },
+                {
+                  "day": "2026-06-08",
+                  "zone": "Asia/Tokyo"
+                }
+              ],
+              "mapping": [
+                "field-sheet@1",
+                "field-sheet@1"
+              ],
+              "metric": "stem_diameter@1",
+              "statistic": "individuals",
+              "over": "plant",
+              "original_units": [
+                "mm",
+                "mm"
+              ],
+              "profile": {
+                "metric": "stem_diameter@1",
+                "unit": "mm",
+                "kind": "measurement",
+                "entity": "plant",
+                "requires": [
+                  "cycle",
+                  "plot"
+                ],
+                "nonnegative": true,
+                "conversions": {
+                  "cm": "10"
+                },
+                "limits": []
+              },
+              "membership": "same",
+              "method": "same",
+              "sample_sizes": [
+                2,
+                2
+              ],
+              "sources": [
+                {
+                  "ref": "field-sheet/R1@1#fruit",
+                  "mapping": "field-sheet@1"
+                },
+                {
+                  "ref": "field-sheet/R2@1#fruit",
+                  "mapping": "field-sheet@1"
+                }
+              ],
+              "scope": {
+                "plot": "demo/Z",
+                "cycle": "demo/C1"
+              },
+              "surveys": [
+                "round-1",
+                "round-2"
+              ],
+              "procedure": "caliper@1",
+              "weighting": "equal_per_entity",
+              "means": [
+                "10",
+                "11"
+              ],
+              "readings": [
+                10,
+                10
+              ],
+              "exact": "1"
+            },
+            "limits": [
+              "not_population_change"
+            ],
+            "checks": []
           }
         },
         {
           "question": "measurement_mean_delta",
           "expect": {
             "status": "answered",
+            "reason": "measurement_averages",
             "value": "-2.2",
             "unit": "mm",
-            "reason": "measurement_averages",
             "evidence": [
               "field-sheet/R1@1#fruit",
               "field-sheet/R2@1#fruit"
-            ]
+            ],
+            "basis": {
+              "times": [
+                {
+                  "day": "2026-06-01",
+                  "zone": "Asia/Tokyo"
+                },
+                {
+                  "day": "2026-06-08",
+                  "zone": "Asia/Tokyo"
+                }
+              ],
+              "mapping": [
+                "field-sheet@1",
+                "field-sheet@1"
+              ],
+              "metric": "stem_diameter@1",
+              "statistic": "individuals",
+              "over": "plant",
+              "original_units": [
+                "mm",
+                "mm"
+              ],
+              "profile": {
+                "metric": "stem_diameter@1",
+                "unit": "mm",
+                "kind": "measurement",
+                "entity": "plant",
+                "requires": [
+                  "cycle",
+                  "plot"
+                ],
+                "nonnegative": true,
+                "conversions": {
+                  "cm": "10"
+                },
+                "limits": []
+              },
+              "membership": "same",
+              "method": "same",
+              "sample_sizes": [
+                2,
+                2
+              ],
+              "sources": [
+                {
+                  "ref": "field-sheet/R1@1#fruit",
+                  "mapping": "field-sheet@1"
+                },
+                {
+                  "ref": "field-sheet/R2@1#fruit",
+                  "mapping": "field-sheet@1"
+                }
+              ],
+              "scope": {
+                "plot": "demo/Z",
+                "cycle": "demo/C1"
+              },
+              "surveys": [
+                "round-1",
+                "round-2"
+              ],
+              "procedure": "caliper@1",
+              "weighting": "per_measurement",
+              "means": [
+                "58/5",
+                "47/5"
+              ],
+              "readings": [
+                10,
+                10
+              ],
+              "exact": "-11/5"
+            },
+            "limits": [
+              "not_population_change",
+              "unequal_sampling_frequency"
+            ],
+            "checks": []
           }
         }
       ]
@@ -1272,27 +4110,290 @@
           "question": "reported_delta",
           "expect": {
             "status": "answered",
+            "reason": "reported_values_only",
             "value": "16",
             "unit": "fruit",
-            "reason": "reported_values_only"
+            "evidence": [
+              "field-sheet/R1@1#fruit",
+              "field-sheet/R2@1#fruit"
+            ],
+            "basis": {
+              "times": [
+                {
+                  "day": "2026-06-01",
+                  "zone": "Asia/Tokyo"
+                },
+                {
+                  "day": "2026-06-08",
+                  "zone": "Asia/Tokyo"
+                }
+              ],
+              "mapping": [
+                "field-sheet@1",
+                "field-sheet@1"
+              ],
+              "metric": "visible_fruit@1",
+              "statistic": "sum",
+              "over": "plant",
+              "original_units": [
+                "fruit",
+                "fruit"
+              ],
+              "profile": {
+                "metric": "visible_fruit@1",
+                "unit": "fruit",
+                "kind": "count",
+                "entity": "plant",
+                "requires": [
+                  "cycle",
+                  "plot"
+                ],
+                "limits": [
+                  "not_new_fruit_set"
+                ],
+                "nonnegative": true,
+                "conversions": {}
+              },
+              "membership": "changed",
+              "method": "same",
+              "sample_sizes": [
+                10,
+                10
+              ],
+              "sources": [
+                {
+                  "ref": "field-sheet/R1@1#fruit",
+                  "mapping": "field-sheet@1"
+                },
+                {
+                  "ref": "field-sheet/R2@1#fruit",
+                  "mapping": "field-sheet@1"
+                }
+              ],
+              "exact": "16"
+            },
+            "limits": [
+              "not_new_fruit_set",
+              "reported_values_only",
+              "not_population_change",
+              "not_same_plant_growth"
+            ],
+            "checks": []
           }
         },
         {
           "question": "baseline_total_delta",
           "expect": {
             "status": "review_required",
+            "reason": "baseline_members_missing",
             "value": null,
             "unit": null,
-            "reason": "baseline_members_missing"
+            "evidence": [
+              "field-sheet/R1@1#fruit",
+              "field-sheet/R2@1#fruit"
+            ],
+            "basis": {
+              "times": [
+                {
+                  "day": "2026-06-01",
+                  "zone": "Asia/Tokyo"
+                },
+                {
+                  "day": "2026-06-08",
+                  "zone": "Asia/Tokyo"
+                }
+              ],
+              "mapping": [
+                "field-sheet@1",
+                "field-sheet@1"
+              ],
+              "metric": "visible_fruit@1",
+              "statistic": "sum",
+              "over": "plant",
+              "original_units": [
+                "fruit",
+                "fruit"
+              ],
+              "profile": {
+                "metric": "visible_fruit@1",
+                "unit": "fruit",
+                "kind": "count",
+                "entity": "plant",
+                "requires": [
+                  "cycle",
+                  "plot"
+                ],
+                "limits": [
+                  "not_new_fruit_set"
+                ],
+                "nonnegative": true,
+                "conversions": {}
+              },
+              "membership": "changed",
+              "method": "same",
+              "sample_sizes": [
+                10,
+                10
+              ],
+              "sources": [
+                {
+                  "ref": "field-sheet/R1@1#fruit",
+                  "mapping": "field-sheet@1"
+                },
+                {
+                  "ref": "field-sheet/R2@1#fruit",
+                  "mapping": "field-sheet@1"
+                }
+              ],
+              "scope": {
+                "plot": "demo/Z",
+                "cycle": "demo/C1"
+              },
+              "surveys": [
+                "round-1",
+                "round-2"
+              ],
+              "procedure": "visual@1",
+              "common_count": 9,
+              "excluded": [
+                [
+                  "J"
+                ],
+                [
+                  "K"
+                ]
+              ]
+            },
+            "limits": [
+              "not_new_fruit_set",
+              "not_population_change"
+            ],
+            "checks": [
+              {
+                "code": "baseline_members_missing",
+                "action": "review_evidence",
+                "field": "sample.members",
+                "refs": [
+                  "field-sheet/R1@1#fruit",
+                  "field-sheet/R2@1#fruit"
+                ]
+              }
+            ]
           }
         },
         {
           "question": "common_total_delta",
           "expect": {
             "status": "answered",
+            "reason": "matched_totals",
             "value": "-9",
             "unit": "fruit",
-            "reason": "matched_totals"
+            "evidence": [
+              "field-sheet/R1@1#fruit",
+              "field-sheet/R2@1#fruit"
+            ],
+            "basis": {
+              "times": [
+                {
+                  "day": "2026-06-01",
+                  "zone": "Asia/Tokyo"
+                },
+                {
+                  "day": "2026-06-08",
+                  "zone": "Asia/Tokyo"
+                }
+              ],
+              "mapping": [
+                "field-sheet@1",
+                "field-sheet@1"
+              ],
+              "metric": "visible_fruit@1",
+              "statistic": "sum",
+              "over": "plant",
+              "original_units": [
+                "fruit",
+                "fruit"
+              ],
+              "profile": {
+                "metric": "visible_fruit@1",
+                "unit": "fruit",
+                "kind": "count",
+                "entity": "plant",
+                "requires": [
+                  "cycle",
+                  "plot"
+                ],
+                "limits": [
+                  "not_new_fruit_set"
+                ],
+                "nonnegative": true,
+                "conversions": {}
+              },
+              "membership": "changed",
+              "method": "same",
+              "sample_sizes": [
+                10,
+                10
+              ],
+              "sources": [
+                {
+                  "ref": "field-sheet/R1@1#fruit",
+                  "mapping": "field-sheet@1"
+                },
+                {
+                  "ref": "field-sheet/R2@1#fruit",
+                  "mapping": "field-sheet@1"
+                }
+              ],
+              "scope": {
+                "plot": "demo/Z",
+                "cycle": "demo/C1"
+              },
+              "surveys": [
+                "round-1",
+                "round-2"
+              ],
+              "procedure": "visual@1",
+              "common_count": 9,
+              "excluded": [
+                [
+                  "J"
+                ],
+                [
+                  "K"
+                ]
+              ],
+              "subtotals": [
+                "108",
+                "99"
+              ],
+              "selected_ranges": [
+                {
+                  "ref": "field-sheet/R1@1#fruit",
+                  "min": "108",
+                  "max": "108",
+                  "components": []
+                },
+                {
+                  "ref": "field-sheet/R2@1#fruit",
+                  "min": "99",
+                  "max": "99",
+                  "components": []
+                }
+              ],
+              "possible_delta": {
+                "min": "-9",
+                "max": "-9",
+                "unit": "fruit"
+              },
+              "exact": "-9"
+            },
+            "limits": [
+              "not_new_fruit_set",
+              "not_population_change",
+              "selected_members_only"
+            ],
+            "checks": []
           }
         }
       ]
@@ -1412,39 +4513,445 @@
           "question": "baseline_total_delta",
           "expect": {
             "status": "answered",
+            "reason": "matched_totals",
             "value": "-6",
             "unit": "insects",
-            "reason": "matched_totals",
             "evidence": [
               "G1@1",
               "G2@1"
-            ]
+            ],
+            "basis": {
+              "times": [
+                {
+                  "day": "2026-07-01",
+                  "zone": "Asia/Tokyo"
+                },
+                {
+                  "day": "2026-07-08",
+                  "zone": "Asia/Tokyo"
+                }
+              ],
+              "mapping": [
+                "card-export@1",
+                "card-export@1"
+              ],
+              "metric": "insects_on_card@1",
+              "statistic": "individuals",
+              "over": "trap",
+              "original_units": [
+                "insects",
+                "insects"
+              ],
+              "profile": {
+                "metric": "insects_on_card@1",
+                "kind": "count",
+                "unit": "insects",
+                "entity": "trap",
+                "requires": [
+                  "block",
+                  "species"
+                ],
+                "limits": [
+                  "not_new_arrivals"
+                ],
+                "nonnegative": true,
+                "conversions": {}
+              },
+              "membership": "expanded",
+              "method": "same",
+              "sample_sizes": [
+                2,
+                3
+              ],
+              "sources": [
+                {
+                  "ref": "G1@1",
+                  "mapping": "card-export@1",
+                  "origin": {
+                    "group": "source:batch",
+                    "member": "source:trap",
+                    "method": "declared",
+                    "metric": "declared",
+                    "over": "declared",
+                    "ref": "source:reading",
+                    "sample.complete": "declared",
+                    "sample.identity": "declared",
+                    "scope.block": "source:zone",
+                    "scope.species": "source:species",
+                    "survey": "source:round",
+                    "time.day": "source:date",
+                    "time.zone": "declared",
+                    "unit": "declared",
+                    "value": "source:visible"
+                  },
+                  "source_refs": [
+                    "R1@1",
+                    "R2@1"
+                  ]
+                },
+                {
+                  "ref": "G2@1",
+                  "mapping": "card-export@1",
+                  "origin": {
+                    "group": "source:batch",
+                    "member": "source:trap",
+                    "method": "declared",
+                    "metric": "declared",
+                    "over": "declared",
+                    "ref": "source:reading",
+                    "sample.complete": "declared",
+                    "sample.identity": "declared",
+                    "scope.block": "source:zone",
+                    "scope.species": "source:species",
+                    "survey": "source:round",
+                    "time.day": "source:date",
+                    "time.zone": "declared",
+                    "unit": "declared",
+                    "value": "source:visible"
+                  },
+                  "source_refs": [
+                    "R3@1",
+                    "R4@1",
+                    "R5@1"
+                  ]
+                }
+              ],
+              "scope": {
+                "block": "B1",
+                "species": "whitefly"
+              },
+              "surveys": [
+                "S1",
+                "S2"
+              ],
+              "procedure": "manual@1",
+              "common_count": 2,
+              "excluded": [
+                [],
+                [
+                  "T3"
+                ]
+              ],
+              "subtotals": [
+                "30",
+                "24"
+              ],
+              "selected_ranges": [
+                {
+                  "ref": "G1@1",
+                  "min": "30",
+                  "max": "30",
+                  "components": []
+                },
+                {
+                  "ref": "G2@1",
+                  "min": "24",
+                  "max": "24",
+                  "components": []
+                }
+              ],
+              "possible_delta": {
+                "min": "-6",
+                "max": "-6",
+                "unit": "insects"
+              },
+              "exact": "-6"
+            },
+            "limits": [
+              "not_new_arrivals",
+              "not_population_change",
+              "selected_members_only"
+            ],
+            "checks": []
           }
         },
         {
           "question": "baseline_direction",
           "expect": {
             "status": "answered",
+            "reason": "direction_from_exact_delta",
             "value": "decreased",
             "unit": null,
-            "reason": "direction_from_exact_delta",
             "evidence": [
               "G1@1",
               "G2@1"
-            ]
+            ],
+            "basis": {
+              "times": [
+                {
+                  "day": "2026-07-01",
+                  "zone": "Asia/Tokyo"
+                },
+                {
+                  "day": "2026-07-08",
+                  "zone": "Asia/Tokyo"
+                }
+              ],
+              "mapping": [
+                "card-export@1",
+                "card-export@1"
+              ],
+              "metric": "insects_on_card@1",
+              "statistic": "individuals",
+              "over": "trap",
+              "original_units": [
+                "insects",
+                "insects"
+              ],
+              "profile": {
+                "metric": "insects_on_card@1",
+                "kind": "count",
+                "unit": "insects",
+                "entity": "trap",
+                "requires": [
+                  "block",
+                  "species"
+                ],
+                "limits": [
+                  "not_new_arrivals"
+                ],
+                "nonnegative": true,
+                "conversions": {}
+              },
+              "membership": "expanded",
+              "method": "same",
+              "sample_sizes": [
+                2,
+                3
+              ],
+              "sources": [
+                {
+                  "ref": "G1@1",
+                  "mapping": "card-export@1",
+                  "origin": {
+                    "group": "source:batch",
+                    "member": "source:trap",
+                    "method": "declared",
+                    "metric": "declared",
+                    "over": "declared",
+                    "ref": "source:reading",
+                    "sample.complete": "declared",
+                    "sample.identity": "declared",
+                    "scope.block": "source:zone",
+                    "scope.species": "source:species",
+                    "survey": "source:round",
+                    "time.day": "source:date",
+                    "time.zone": "declared",
+                    "unit": "declared",
+                    "value": "source:visible"
+                  },
+                  "source_refs": [
+                    "R1@1",
+                    "R2@1"
+                  ]
+                },
+                {
+                  "ref": "G2@1",
+                  "mapping": "card-export@1",
+                  "origin": {
+                    "group": "source:batch",
+                    "member": "source:trap",
+                    "method": "declared",
+                    "metric": "declared",
+                    "over": "declared",
+                    "ref": "source:reading",
+                    "sample.complete": "declared",
+                    "sample.identity": "declared",
+                    "scope.block": "source:zone",
+                    "scope.species": "source:species",
+                    "survey": "source:round",
+                    "time.day": "source:date",
+                    "time.zone": "declared",
+                    "unit": "declared",
+                    "value": "source:visible"
+                  },
+                  "source_refs": [
+                    "R3@1",
+                    "R4@1",
+                    "R5@1"
+                  ]
+                }
+              ],
+              "scope": {
+                "block": "B1",
+                "species": "whitefly"
+              },
+              "surveys": [
+                "S1",
+                "S2"
+              ],
+              "procedure": "manual@1",
+              "common_count": 2,
+              "excluded": [
+                [],
+                [
+                  "T3"
+                ]
+              ],
+              "subtotals": [
+                "30",
+                "24"
+              ],
+              "selected_ranges": [
+                {
+                  "ref": "G1@1",
+                  "min": "30",
+                  "max": "30",
+                  "components": []
+                },
+                {
+                  "ref": "G2@1",
+                  "min": "24",
+                  "max": "24",
+                  "components": []
+                }
+              ],
+              "possible_delta": {
+                "min": "-6",
+                "max": "-6",
+                "unit": "insects"
+              },
+              "possible_directions": [
+                "decreased"
+              ]
+            },
+            "limits": [
+              "not_new_arrivals",
+              "not_population_change",
+              "selected_members_only"
+            ],
+            "checks": []
           }
         },
         {
           "question": "sample_mean_delta",
           "expect": {
             "status": "answered",
+            "reason": "sample_averages",
             "value": "-1",
             "unit": "insects/trap",
-            "reason": "sample_averages",
             "evidence": [
               "G1@1",
               "G2@1"
-            ]
+            ],
+            "basis": {
+              "times": [
+                {
+                  "day": "2026-07-01",
+                  "zone": "Asia/Tokyo"
+                },
+                {
+                  "day": "2026-07-08",
+                  "zone": "Asia/Tokyo"
+                }
+              ],
+              "mapping": [
+                "card-export@1",
+                "card-export@1"
+              ],
+              "metric": "insects_on_card@1",
+              "statistic": "individuals",
+              "over": "trap",
+              "original_units": [
+                "insects",
+                "insects"
+              ],
+              "profile": {
+                "metric": "insects_on_card@1",
+                "kind": "count",
+                "unit": "insects",
+                "entity": "trap",
+                "requires": [
+                  "block",
+                  "species"
+                ],
+                "limits": [
+                  "not_new_arrivals"
+                ],
+                "nonnegative": true,
+                "conversions": {}
+              },
+              "membership": "expanded",
+              "method": "same",
+              "sample_sizes": [
+                2,
+                3
+              ],
+              "sources": [
+                {
+                  "ref": "G1@1",
+                  "mapping": "card-export@1",
+                  "origin": {
+                    "group": "source:batch",
+                    "member": "source:trap",
+                    "method": "declared",
+                    "metric": "declared",
+                    "over": "declared",
+                    "ref": "source:reading",
+                    "sample.complete": "declared",
+                    "sample.identity": "declared",
+                    "scope.block": "source:zone",
+                    "scope.species": "source:species",
+                    "survey": "source:round",
+                    "time.day": "source:date",
+                    "time.zone": "declared",
+                    "unit": "declared",
+                    "value": "source:visible"
+                  },
+                  "source_refs": [
+                    "R1@1",
+                    "R2@1"
+                  ]
+                },
+                {
+                  "ref": "G2@1",
+                  "mapping": "card-export@1",
+                  "origin": {
+                    "group": "source:batch",
+                    "member": "source:trap",
+                    "method": "declared",
+                    "metric": "declared",
+                    "over": "declared",
+                    "ref": "source:reading",
+                    "sample.complete": "declared",
+                    "sample.identity": "declared",
+                    "scope.block": "source:zone",
+                    "scope.species": "source:species",
+                    "survey": "source:round",
+                    "time.day": "source:date",
+                    "time.zone": "declared",
+                    "unit": "declared",
+                    "value": "source:visible"
+                  },
+                  "source_refs": [
+                    "R3@1",
+                    "R4@1",
+                    "R5@1"
+                  ]
+                }
+              ],
+              "scope": {
+                "block": "B1",
+                "species": "whitefly"
+              },
+              "surveys": [
+                "S1",
+                "S2"
+              ],
+              "procedure": "manual@1",
+              "weighting": "equal_per_entity",
+              "means": [
+                "15",
+                "14"
+              ],
+              "exact": "-1"
+            },
+            "limits": [
+              "not_new_arrivals",
+              "not_population_change",
+              "not_matched_entities"
+            ],
+            "checks": []
           }
         }
       ],
@@ -1461,6 +4968,944 @@
           "limits": [
             "not_new_arrivals"
           ]
+        }
+      ]
+    },
+    {
+      "name": "component_same_instant",
+      "observations": [
+        {
+          "ref": "field-sheet/R1@1#fruit",
+          "mapping": "field-sheet@1",
+          "metric": "visible_fruit@1",
+          "unit": "fruit",
+          "value": "112",
+          "statistic": "sum",
+          "over": "plant",
+          "scope": {
+            "plot": "demo/Z",
+            "cycle": "demo/C1"
+          },
+          "sample": {
+            "n": 10,
+            "complete": true,
+            "design": "panel_with_additions",
+            "members": [
+              "demo/P1",
+              "demo/P2",
+              "demo/P3",
+              "demo/P4",
+              "demo/P5",
+              "demo/P6",
+              "demo/P7",
+              "demo/P8",
+              "demo/P9",
+              "demo/P10"
+            ]
+          },
+          "time": {
+            "at": "2026-06-01T09:00:00+09:00"
+          },
+          "survey": "round-1",
+          "method": "visual@1"
+        },
+        {
+          "ref": "field-sheet/R2@1#fruit",
+          "mapping": "field-sheet@1",
+          "metric": "visible_fruit@1",
+          "unit": "fruit",
+          "value": "128",
+          "statistic": "sum",
+          "over": "plant",
+          "scope": {
+            "plot": "demo/Z",
+            "cycle": "demo/C1"
+          },
+          "sample": {
+            "n": 12,
+            "complete": true,
+            "design": "panel_with_additions",
+            "members": [
+              "demo/P1",
+              "demo/P2",
+              "demo/P3",
+              "demo/P4",
+              "demo/P5",
+              "demo/P6",
+              "demo/P7",
+              "demo/P8",
+              "demo/P9",
+              "demo/P10",
+              "demo/P11",
+              "demo/P12"
+            ]
+          },
+          "time": {
+            "at": "2026-06-08T09:00:00+09:00"
+          },
+          "survey": "round-2",
+          "method": "visual@1"
+        },
+        {
+          "ref": "field-sheet/R3@1#fruit",
+          "mapping": "field-sheet@1",
+          "metric": "visible_fruit@1",
+          "unit": "fruit",
+          "value": "30",
+          "statistic": "sum",
+          "over": "plant",
+          "scope": {
+            "plot": "demo/Z",
+            "cycle": "demo/C1"
+          },
+          "sample": {
+            "n": 2,
+            "complete": true,
+            "design": "panel_with_additions",
+            "members": [
+              "demo/P11",
+              "demo/P12"
+            ]
+          },
+          "time": {
+            "at": "2026-06-08T00:00:00.000Z"
+          },
+          "survey": "round-2",
+          "method": "visual@1",
+          "part_of": "field-sheet/R2@1#fruit"
+        }
+      ],
+      "tests": [
+        {
+          "question": "baseline_total_delta",
+          "expect": {
+            "status": "answered",
+            "reason": "matched_totals",
+            "value": "-14",
+            "unit": "fruit",
+            "evidence": [
+              "field-sheet/R1@1#fruit",
+              "field-sheet/R2@1#fruit",
+              "field-sheet/R3@1#fruit"
+            ],
+            "basis": {
+              "times": [
+                {
+                  "at": "2026-06-01T09:00:00+09:00"
+                },
+                {
+                  "at": "2026-06-08T09:00:00+09:00"
+                }
+              ],
+              "mapping": [
+                "field-sheet@1",
+                "field-sheet@1"
+              ],
+              "metric": "visible_fruit@1",
+              "statistic": "sum",
+              "over": "plant",
+              "original_units": [
+                "fruit",
+                "fruit"
+              ],
+              "profile": {
+                "metric": "visible_fruit@1",
+                "unit": "fruit",
+                "kind": "count",
+                "entity": "plant",
+                "requires": [
+                  "cycle",
+                  "plot"
+                ],
+                "limits": [
+                  "not_new_fruit_set"
+                ],
+                "nonnegative": true,
+                "conversions": {}
+              },
+              "membership": "expanded",
+              "method": "same",
+              "sample_sizes": [
+                10,
+                12
+              ],
+              "sources": [
+                {
+                  "ref": "field-sheet/R1@1#fruit",
+                  "mapping": "field-sheet@1"
+                },
+                {
+                  "ref": "field-sheet/R2@1#fruit",
+                  "mapping": "field-sheet@1"
+                },
+                {
+                  "ref": "field-sheet/R3@1#fruit",
+                  "mapping": "field-sheet@1",
+                  "part_of": "field-sheet/R2@1#fruit"
+                }
+              ],
+              "scope": {
+                "plot": "demo/Z",
+                "cycle": "demo/C1"
+              },
+              "surveys": [
+                "round-1",
+                "round-2"
+              ],
+              "procedure": "visual@1",
+              "common_count": 10,
+              "excluded": [
+                [],
+                [
+                  "demo/P11",
+                  "demo/P12"
+                ]
+              ],
+              "subtotals": [
+                "112",
+                "98"
+              ],
+              "selected_ranges": [
+                {
+                  "ref": "field-sheet/R1@1#fruit",
+                  "min": "112",
+                  "max": "112",
+                  "components": []
+                },
+                {
+                  "ref": "field-sheet/R2@1#fruit",
+                  "min": "98",
+                  "max": "98",
+                  "components": [
+                    "field-sheet/R3@1#fruit"
+                  ]
+                }
+              ],
+              "possible_delta": {
+                "min": "-14",
+                "max": "-14",
+                "unit": "fruit"
+              },
+              "exact": "-14"
+            },
+            "limits": [
+              "not_new_fruit_set",
+              "not_population_change",
+              "selected_members_only"
+            ],
+            "checks": []
+          }
+        }
+      ]
+    },
+    {
+      "name": "component_different_instant",
+      "observations": [
+        {
+          "ref": "field-sheet/R1@1#fruit",
+          "mapping": "field-sheet@1",
+          "metric": "visible_fruit@1",
+          "unit": "fruit",
+          "value": "112",
+          "statistic": "sum",
+          "over": "plant",
+          "scope": {
+            "plot": "demo/Z",
+            "cycle": "demo/C1"
+          },
+          "sample": {
+            "n": 10,
+            "complete": true,
+            "design": "panel_with_additions",
+            "members": [
+              "demo/P1",
+              "demo/P2",
+              "demo/P3",
+              "demo/P4",
+              "demo/P5",
+              "demo/P6",
+              "demo/P7",
+              "demo/P8",
+              "demo/P9",
+              "demo/P10"
+            ]
+          },
+          "time": {
+            "at": "2026-06-01T09:00:00+09:00"
+          },
+          "survey": "round-1",
+          "method": "visual@1"
+        },
+        {
+          "ref": "field-sheet/R2@1#fruit",
+          "mapping": "field-sheet@1",
+          "metric": "visible_fruit@1",
+          "unit": "fruit",
+          "value": "128",
+          "statistic": "sum",
+          "over": "plant",
+          "scope": {
+            "plot": "demo/Z",
+            "cycle": "demo/C1"
+          },
+          "sample": {
+            "n": 12,
+            "complete": true,
+            "design": "panel_with_additions",
+            "members": [
+              "demo/P1",
+              "demo/P2",
+              "demo/P3",
+              "demo/P4",
+              "demo/P5",
+              "demo/P6",
+              "demo/P7",
+              "demo/P8",
+              "demo/P9",
+              "demo/P10",
+              "demo/P11",
+              "demo/P12"
+            ]
+          },
+          "time": {
+            "at": "2026-06-08T09:00:00+09:00"
+          },
+          "survey": "round-2",
+          "method": "visual@1"
+        },
+        {
+          "ref": "field-sheet/R3@1#fruit",
+          "mapping": "field-sheet@1",
+          "metric": "visible_fruit@1",
+          "unit": "fruit",
+          "value": "30",
+          "statistic": "sum",
+          "over": "plant",
+          "scope": {
+            "plot": "demo/Z",
+            "cycle": "demo/C1"
+          },
+          "sample": {
+            "n": 2,
+            "complete": true,
+            "design": "panel_with_additions",
+            "members": [
+              "demo/P11",
+              "demo/P12"
+            ]
+          },
+          "time": {
+            "at": "2026-06-08T00:00:00.000001Z"
+          },
+          "survey": "round-2",
+          "method": "visual@1",
+          "part_of": "field-sheet/R2@1#fruit"
+        }
+      ],
+      "tests": [
+        {
+          "question": "baseline_total_delta",
+          "expect": {
+            "status": "review_required",
+            "reason": "invalid_component",
+            "value": null,
+            "unit": null,
+            "evidence": [
+              "field-sheet/R1@1#fruit",
+              "field-sheet/R2@1#fruit",
+              "field-sheet/R3@1#fruit"
+            ],
+            "basis": {
+              "times": [
+                {
+                  "at": "2026-06-01T09:00:00+09:00"
+                },
+                {
+                  "at": "2026-06-08T09:00:00+09:00"
+                }
+              ],
+              "mapping": [
+                "field-sheet@1",
+                "field-sheet@1"
+              ],
+              "metric": "visible_fruit@1",
+              "statistic": "sum",
+              "over": "plant",
+              "original_units": [
+                "fruit",
+                "fruit"
+              ],
+              "profile": {
+                "metric": "visible_fruit@1",
+                "unit": "fruit",
+                "kind": "count",
+                "entity": "plant",
+                "requires": [
+                  "cycle",
+                  "plot"
+                ],
+                "limits": [
+                  "not_new_fruit_set"
+                ],
+                "nonnegative": true,
+                "conversions": {}
+              },
+              "membership": "expanded",
+              "method": "same",
+              "sample_sizes": [
+                10,
+                12
+              ]
+            },
+            "limits": [
+              "not_new_fruit_set"
+            ],
+            "checks": [
+              {
+                "code": "invalid_component",
+                "action": "review_evidence",
+                "field": "part_of",
+                "refs": [
+                  "field-sheet/R1@1#fruit",
+                  "field-sheet/R2@1#fruit",
+                  "field-sheet/R3@1#fruit"
+                ]
+              }
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "harvest_periods",
+      "observations": [
+        {
+          "ref": "R1",
+          "mapping": "weekly@1",
+          "metric": "harvest_mass@1",
+          "unit": "kg",
+          "value": 84,
+          "statistic": "sum",
+          "over": "plant",
+          "survey": "S1",
+          "scope": {
+            "plot": "A",
+            "cycle": "1"
+          },
+          "method": "scale@1",
+          "time": {
+            "start": "2026-06-01T00:00:00Z",
+            "end": "2026-06-08T00:00:00Z"
+          },
+          "sample": {
+            "complete": true,
+            "identity": "stable",
+            "members": [
+              "P1",
+              "P2",
+              "P3",
+              "P4",
+              "P5",
+              "P6",
+              "P7",
+              "P8",
+              "P9",
+              "P10",
+              "P11",
+              "P12",
+              "P13",
+              "P14",
+              "P15",
+              "P16",
+              "P17",
+              "P18",
+              "P19",
+              "P20",
+              "P21",
+              "P22",
+              "P23",
+              "P24",
+              "P25",
+              "P26",
+              "P27",
+              "P28",
+              "P29",
+              "P30",
+              "P31",
+              "P32",
+              "P33",
+              "P34",
+              "P35",
+              "P36",
+              "P37",
+              "P38",
+              "P39",
+              "P40"
+            ]
+          }
+        },
+        {
+          "ref": "R2",
+          "mapping": "weekly@1",
+          "metric": "harvest_mass@1",
+          "unit": "kg",
+          "value": 116,
+          "statistic": "sum",
+          "over": "plant",
+          "survey": "S2",
+          "scope": {
+            "plot": "A",
+            "cycle": "1"
+          },
+          "method": "scale@1",
+          "time": {
+            "start": "2026-06-08T00:00:00Z",
+            "end": "2026-06-18T00:00:00Z"
+          },
+          "sample": {
+            "complete": true,
+            "identity": "stable",
+            "members": [
+              "P1",
+              "P2",
+              "P3",
+              "P4",
+              "P5",
+              "P6",
+              "P7",
+              "P8",
+              "P9",
+              "P10",
+              "P11",
+              "P12",
+              "P13",
+              "P14",
+              "P15",
+              "P16",
+              "P17",
+              "P18",
+              "P19",
+              "P20",
+              "P21",
+              "P22",
+              "P23",
+              "P24",
+              "P25",
+              "P26",
+              "P27",
+              "P28",
+              "P29",
+              "P30",
+              "P31",
+              "P32",
+              "P33",
+              "P34",
+              "P35",
+              "P36",
+              "P37",
+              "P38",
+              "P39",
+              "P40"
+            ]
+          }
+        }
+      ],
+      "tests": [
+        {
+          "question": "reported_delta",
+          "expect": {
+            "status": "answered",
+            "reason": "reported_values_only",
+            "value": "32",
+            "unit": "kg",
+            "evidence": [
+              "R1",
+              "R2"
+            ],
+            "basis": {
+              "times": [
+                {
+                  "start": "2026-06-01T00:00:00Z",
+                  "end": "2026-06-08T00:00:00Z"
+                },
+                {
+                  "start": "2026-06-08T00:00:00Z",
+                  "end": "2026-06-18T00:00:00Z"
+                }
+              ],
+              "mapping": [
+                "weekly@1",
+                "weekly@1"
+              ],
+              "metric": "harvest_mass@1",
+              "statistic": "sum",
+              "over": "plant",
+              "original_units": [
+                "kg",
+                "kg"
+              ],
+              "profile": {
+                "metric": "harvest_mass@1",
+                "period_total": true,
+                "unit": "kg",
+                "kind": "amount",
+                "entity": "plant",
+                "requires": [
+                  "cycle",
+                  "plot"
+                ],
+                "conversions": {
+                  "g": "0.001"
+                },
+                "limits": [
+                  "not_confirmed_harvest"
+                ],
+                "nonnegative": true
+              },
+              "duration_days": [
+                "7",
+                "10"
+              ],
+              "membership": "same",
+              "method": "same",
+              "sample_sizes": [
+                40,
+                40
+              ],
+              "sources": [
+                {
+                  "ref": "R1",
+                  "mapping": "weekly@1"
+                },
+                {
+                  "ref": "R2",
+                  "mapping": "weekly@1"
+                }
+              ],
+              "exact": "32"
+            },
+            "limits": [
+              "not_confirmed_harvest",
+              "unequal_durations",
+              "not_a_daily_rate",
+              "reported_values_only",
+              "not_population_change"
+            ],
+            "checks": []
+          }
+        },
+        {
+          "question": "sample_mean_delta",
+          "expect": {
+            "status": "answered",
+            "reason": "sample_averages",
+            "value": "0.8",
+            "unit": "kg/plant",
+            "evidence": [
+              "R1",
+              "R2"
+            ],
+            "basis": {
+              "times": [
+                {
+                  "start": "2026-06-01T00:00:00Z",
+                  "end": "2026-06-08T00:00:00Z"
+                },
+                {
+                  "start": "2026-06-08T00:00:00Z",
+                  "end": "2026-06-18T00:00:00Z"
+                }
+              ],
+              "mapping": [
+                "weekly@1",
+                "weekly@1"
+              ],
+              "metric": "harvest_mass@1",
+              "statistic": "sum",
+              "over": "plant",
+              "original_units": [
+                "kg",
+                "kg"
+              ],
+              "profile": {
+                "metric": "harvest_mass@1",
+                "period_total": true,
+                "unit": "kg",
+                "kind": "amount",
+                "entity": "plant",
+                "requires": [
+                  "cycle",
+                  "plot"
+                ],
+                "conversions": {
+                  "g": "0.001"
+                },
+                "limits": [
+                  "not_confirmed_harvest"
+                ],
+                "nonnegative": true
+              },
+              "duration_days": [
+                "7",
+                "10"
+              ],
+              "membership": "same",
+              "method": "same",
+              "sample_sizes": [
+                40,
+                40
+              ],
+              "sources": [
+                {
+                  "ref": "R1",
+                  "mapping": "weekly@1"
+                },
+                {
+                  "ref": "R2",
+                  "mapping": "weekly@1"
+                }
+              ],
+              "scope": {
+                "plot": "A",
+                "cycle": "1"
+              },
+              "surveys": [
+                "S1",
+                "S2"
+              ],
+              "procedure": "scale@1",
+              "weighting": "equal_per_entity",
+              "means": [
+                "21/10",
+                "29/10"
+              ],
+              "exact": "4/5"
+            },
+            "limits": [
+              "not_confirmed_harvest",
+              "unequal_durations",
+              "not_a_daily_rate",
+              "not_population_change"
+            ],
+            "checks": []
+          }
+        },
+        {
+          "question": "baseline_direction",
+          "expect": {
+            "status": "answered",
+            "reason": "direction_from_exact_delta",
+            "value": "increased",
+            "unit": null,
+            "evidence": [
+              "R1",
+              "R2"
+            ],
+            "basis": {
+              "times": [
+                {
+                  "start": "2026-06-01T00:00:00Z",
+                  "end": "2026-06-08T00:00:00Z"
+                },
+                {
+                  "start": "2026-06-08T00:00:00Z",
+                  "end": "2026-06-18T00:00:00Z"
+                }
+              ],
+              "mapping": [
+                "weekly@1",
+                "weekly@1"
+              ],
+              "metric": "harvest_mass@1",
+              "statistic": "sum",
+              "over": "plant",
+              "original_units": [
+                "kg",
+                "kg"
+              ],
+              "profile": {
+                "metric": "harvest_mass@1",
+                "period_total": true,
+                "unit": "kg",
+                "kind": "amount",
+                "entity": "plant",
+                "requires": [
+                  "cycle",
+                  "plot"
+                ],
+                "conversions": {
+                  "g": "0.001"
+                },
+                "limits": [
+                  "not_confirmed_harvest"
+                ],
+                "nonnegative": true
+              },
+              "duration_days": [
+                "7",
+                "10"
+              ],
+              "membership": "same",
+              "method": "same",
+              "sample_sizes": [
+                40,
+                40
+              ],
+              "sources": [
+                {
+                  "ref": "R1",
+                  "mapping": "weekly@1"
+                },
+                {
+                  "ref": "R2",
+                  "mapping": "weekly@1"
+                }
+              ],
+              "scope": {
+                "plot": "A",
+                "cycle": "1"
+              },
+              "surveys": [
+                "S1",
+                "S2"
+              ],
+              "procedure": "scale@1",
+              "common_count": 40,
+              "excluded": [
+                [],
+                []
+              ],
+              "subtotals": [
+                "84",
+                "116"
+              ],
+              "selected_ranges": [
+                {
+                  "ref": "R1",
+                  "min": "84",
+                  "max": "84",
+                  "components": []
+                },
+                {
+                  "ref": "R2",
+                  "min": "116",
+                  "max": "116",
+                  "components": []
+                }
+              ],
+              "possible_delta": {
+                "min": "32",
+                "max": "32",
+                "unit": "kg"
+              },
+              "possible_directions": [
+                "increased"
+              ]
+            },
+            "limits": [
+              "not_confirmed_harvest",
+              "unequal_durations",
+              "not_a_daily_rate",
+              "not_population_change"
+            ],
+            "checks": []
+          }
+        },
+        {
+          "question": "sample_rate_delta",
+          "expect": {
+            "status": "answered",
+            "reason": "sample_daily_rates",
+            "value": "-0.01",
+            "unit": "kg/plant/day",
+            "evidence": [
+              "R1",
+              "R2"
+            ],
+            "basis": {
+              "times": [
+                {
+                  "start": "2026-06-01T00:00:00Z",
+                  "end": "2026-06-08T00:00:00Z"
+                },
+                {
+                  "start": "2026-06-08T00:00:00Z",
+                  "end": "2026-06-18T00:00:00Z"
+                }
+              ],
+              "mapping": [
+                "weekly@1",
+                "weekly@1"
+              ],
+              "metric": "harvest_mass@1",
+              "statistic": "sum",
+              "over": "plant",
+              "original_units": [
+                "kg",
+                "kg"
+              ],
+              "profile": {
+                "metric": "harvest_mass@1",
+                "period_total": true,
+                "unit": "kg",
+                "kind": "amount",
+                "entity": "plant",
+                "requires": [
+                  "cycle",
+                  "plot"
+                ],
+                "conversions": {
+                  "g": "0.001"
+                },
+                "limits": [
+                  "not_confirmed_harvest"
+                ],
+                "nonnegative": true
+              },
+              "duration_days": [
+                "7",
+                "10"
+              ],
+              "membership": "same",
+              "method": "same",
+              "sample_sizes": [
+                40,
+                40
+              ],
+              "sources": [
+                {
+                  "ref": "R1",
+                  "mapping": "weekly@1"
+                },
+                {
+                  "ref": "R2",
+                  "mapping": "weekly@1"
+                }
+              ],
+              "scope": {
+                "plot": "A",
+                "cycle": "1"
+              },
+              "surveys": [
+                "S1",
+                "S2"
+              ],
+              "procedure": "scale@1",
+              "rates": [
+                "3/10",
+                "29/100"
+              ],
+              "weighting": "per_entity_per_24h",
+              "exact": "-1/100"
+            },
+            "limits": [
+              "not_confirmed_harvest",
+              "unequal_durations",
+              "not_population_change",
+              "assumes_full_period_coverage"
+            ],
+            "checks": []
+          }
         }
       ]
     }

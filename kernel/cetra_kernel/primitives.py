@@ -6,10 +6,11 @@ from datetime import date, datetime, timezone
 from fractions import Fraction
 from zoneinfo import ZoneInfo, ZoneInfoNotFoundError
 
-RULES = "cetra.kernel/0.1.0-dev.1"
+RULES = "cetra.kernel/0.1.0-dev.3"
 QUESTIONS = (
     "reported_delta",
     "sample_mean_delta",
+    "sample_rate_delta",
     "baseline_total_delta",
     "common_total_delta",
     "time_mean",
@@ -116,6 +117,16 @@ def period(t):
 
 def mean(values):
     return sum(values, Fraction()) / len(values)
+
+
+def elapsed_days(delta):
+    """One elapsed day is exactly 86,400 seconds. No binary floating point."""
+    return Fraction(micros(delta), 86400 * 1000000)
+
+
+def rate(total, population, days):
+    """Average per sampled unit per elapsed day, normalized before subtraction."""
+    return Fraction(total) / population / days
 
 
 def micros(delta):

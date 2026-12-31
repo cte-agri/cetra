@@ -1,0 +1,6 @@
+id,group,scope,day,metric,version,mode,unit,value
+m1,AB,joint,2026-05-01,diameter,v1,reported_mean,mm,7
+m2,AB,joint,2026-05-01,diameter,v1,reported_mean,mm,9
+m3,AB,joint,2026-05-08,diameter,v1,reported_mean,mm,8
+m4,AB,joint,2026-05-08,diameter,v1,reported_mean,mm,11
+m5,AB,joint,2026-05-15,diameter,v1,reported_mean,mm,12
