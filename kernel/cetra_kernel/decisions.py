@@ -6,6 +6,7 @@ from fractions import Fraction
 
 from .catalog import versioned
 from .components import bounds, require_part, require_partition
+from .ordering import precedes
 from .primitives import (
     INVALID,
     MISSING,
@@ -16,10 +17,10 @@ from .primitives import (
     Stop,
     elapsed_days,
     mean,
-    rate,
     micros,
     need,
     period,
+    rate,
     show,
     text,
 )
@@ -113,9 +114,9 @@ class Decision:
         a, b = sorted(roots, key=lambda r: r["when"][1])
         self.refs[:] = [a["ref"], b["ref"]]
         if "interval" in kinds:
-            need(a["when"][2] <= b["when"][1], "order_uncertain", "time", REVIEW)
+            need(precedes(a["when"][2], b["when"][1], exclusive=True), "order_uncertain", "time", REVIEW)
         else:
-            need(a["when"][1] < b["when"][1], "order_uncertain", "time", REVIEW)
+            need(precedes(a["when"][1], b["when"][1]), "order_uncertain", "time", REVIEW)
         self.basis.update(
             times=[a["time"], b["time"]],
             mapping=[a["mapping"], b["mapping"]],

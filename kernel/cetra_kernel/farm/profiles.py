@@ -2,6 +2,7 @@
 """Declarative, local additions to a farming type. No executable expressions."""
 
 import json
+import unicodedata
 from copy import deepcopy
 from pathlib import Path
 
@@ -52,10 +53,99 @@ TRACK = {
 }
 
 
+CAMERA = "greenhouse_camera@1"
+CAMERAS = {
+    CAMERA: ("greenhouse_vegetables", "visible_fruit"),
+    "orchard_camera@1": ("orchard", "fruit_on_tree"),
+}
+MANUAL_METHODS = {"visual", "manual", "目視", "手計数", "手数え"}
+IMAGE_METHODS = {
+    "camera",
+    "カメラ",
+    "画像",
+    "画像解析",
+    "カメラ計測",
+    "aiカメラ",
+    "ドローン",
+}
+
+
+def method_key(name):
+    return unicodedata.normalize("NFKC", name).strip().casefold()
+
+
+def read_profile(source):
+    """The packaged policy fixes comparison requirements, not the user's column names."""
+    if source is None:
+        return None
+    standard = isinstance(source, str) and source in CAMERAS
+    cfg = None if standard else read_json(source)
+    name = source if standard else cfg.get("id") if isinstance(cfg, dict) else None
+    if isinstance(name, str) and name in CAMERAS:
+        farm, metric = CAMERAS[name]
+        policy = {
+            "id": name,
+            "farm": farm,
+            "metric": metric,
+            "strict": True,
+            "same": ["view", "detector"],
+            "tracking": {"min_confidence": "0.95"},
+        }
+        if standard:
+            return policy
+        if any(cfg.get(k) != v for k, v in policy.items()):
+            raise TableError(
+                "Use a distinct profile ID when changing a built-in camera policy."
+            )
+    return cfg
+
+
+def method_issue(rule, rows):
+    """A registered manual method needs no camera evidence. Unknown labels never pass silently."""
+    if not rule.get("survey"):
+        return None
+    methods = {method_key(r["method"]) for r in rows if r.get("method")}
+    if not methods or methods <= MANUAL_METHODS:
+        return None
+    if methods - MANUAL_METHODS - IMAGE_METHODS:
+        return "method_unregistered"
+    if (
+        not {"view", "detector"}.issubset(rule["extra_same"])
+        or "min_confidence" not in rule
+    ):
+        return "camera_profile_required"
+    return None
+
+
+def camera_checks(rule, rows, evaluated, context):
+    """Report only checks actually run. A check may still have failed."""
+    if not rule.get("survey"):
+        return {}
+    methods = {method_key(r["method"]) for r in rows if r.get("method")}
+    if "min_confidence" not in rule and not (methods & IMAGE_METHODS):
+        return {"conditions_checked": [], "conditions_unchecked": []}
+    checks = {
+        "camera_view": "view" in rule["extra_same"]
+        and all(r.get("view") for r in rows),
+        "detector_version": "detector" in rule["extra_same"]
+        and all(r.get("detector") for r in rows),
+        "plant_identity": "tracking" in context,
+        "tracking_confidence": "tracking" in context,
+        "camera_calibration": False,
+        "occlusion_rate": False,
+    }
+    checked = [k for k, ran in checks.items() if evaluated and ran]
+    coverage = {
+        "conditions_checked": checked,
+        "conditions_unchecked": [k for k in checks if k not in checked],
+    }
+    return coverage
+
+
 def configure(farm, metric, profile=None, columns=None, period_end=None, strict=False):
     """Resolve one profile per call. A profile may add constraints but not remove them."""
     rule = definition(farm, metric)
-    cfg = {} if profile is None else read_json(profile)
+    cfg = {} if profile is None else read_profile(profile)
     allowed = {
         "id",
         "farm",
@@ -85,6 +175,8 @@ def configure(farm, metric, profile=None, columns=None, period_end=None, strict=
         raise TableError(
             "Use period_end='inclusive' or 'exclusive' for period totals only."
         )
+    if not rule.get("period"):
+        rule["names"]["time_precision"] = ["time_precision", "時刻精度"]
     additions = cfg.get("same", [])
     reserved = {
         "when",
@@ -134,6 +226,15 @@ def configure(farm, metric, profile=None, columns=None, period_end=None, strict=
                 tracker="matching@1",
                 confidence="1",
             )
+    if cfg.get("id") in CAMERAS:
+        # Accept both canonical field names and the packaged Japanese example.
+        for field, alias in {
+            "group": "栽培区",
+            "value": "検出数",
+            "view": "撮影面",
+            "detector": "検出版",
+        }.items():
+            rule["names"][field].append(alias)
     mapping = {}
     for part in (cfg.get("columns", {}), columns if columns is not None else {}):
         if not isinstance(part, dict):

@@ -1,0 +1,6 @@
+id,revision,day,group,scope,role,stage,unit,value
+d1,1,2026-04-01,A,single,independent,harvested,kg,1
+d2,1,2026-04-02,A,single,work,harvested,,
+d3,1,2026-04-03,A,single,work,harvested,,
+d4,1,2026-04-04,A,single,work,harvested,,
+d5,1,2026-04-05,A,single,independent,harvested,kg,5

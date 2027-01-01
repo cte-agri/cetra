@@ -1,5 +1,6 @@
 # SPDX-License-Identifier: MIT
 """Replay a caller-authorized revision log. No database, clock or implicit current state."""
+
 import json
 from datetime import timedelta
 
@@ -106,11 +107,18 @@ def snapshot(history, *, observed_until, known_at):
     return result
 
 
-def _check_event_times(rows, refs, field):
+def _check_event_times(rows, refs, field, *, inclusive=False, allow_year=False):
     from .table import _time
 
     for i, (row, ref) in enumerate(zip(rows, refs), 1):
-        stamp = _time(row.get(field), field, i)
+        stamp = _time(row.get(field), field, i, allow_year=allow_year)
+        if inclusive:
+            # The total covers the entire final local calendar day.
+            try:
+                stamp = stamp.replace(hour=0, minute=0, second=0, microsecond=0)
+                stamp += timedelta(days=1)
+            except OverflowError:
+                raise TableError("Inclusive period end is out of range.") from None
         if stamp.isoformat() > ref["observed_local"]:
             raise TableError(
                 "A table time is later than its revision's observation time."
@@ -147,7 +155,11 @@ def compare_history(
     if rows:
         names = _columns(rows, rule, rule["columns"])
         _check_event_times(
-            rows, state["selected"], names["end" if rule.get("period") else "at"]
+            rows,
+            state["selected"],
+            names["end" if rule.get("period") else "at"],
+            inclusive=rule.get("period_end") == "inclusive",
+            allow_year="year" in rule["names"].get("at", []),
         )
     if exposure_history is not None:
         schedule = snapshot(exposure_history, **clocks)

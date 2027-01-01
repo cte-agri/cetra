@@ -1,7 +1,7 @@
 # SPDX-License-Identifier: MIT
 """Check coverage without exporting values, source identifiers or raw error strings."""
 
-from .profiles import TRACK, TableError, configure, read_json
+from .profiles import TRACK, TableError, configure, read_profile
 from .table import _blank, _columns, _parse, _rows, compare, summarize
 
 
@@ -15,9 +15,10 @@ def audit(
     exposures=None,
     period_end=None,
     strict=False,
+    midnight_is_exact=False,
 ):
     """Inspect field and comparison coverage. Never bridge a malformed data row."""
-    profile = read_json(profile) if profile is not None else None
+    profile = read_profile(profile) if profile is not None else None
     rule = configure(farm, metric, profile, columns, period_end, strict)
     rows = _rows(table)
     if not rows:
@@ -103,6 +104,7 @@ def audit(
             profile=profile,
             period_end=period_end,
             strict=strict,
+            midnight_is_exact=midnight_is_exact,
             exposures=exposures,
         )
     except TableError:

@@ -96,7 +96,7 @@ def _current(rows, mean, excluded):
         if _key(r, "scope", i) not in ("single", "joint"):
             raise TableError(f"Row {i}: declare scope as single or joint.")
         if not mean:
-            for k in ("source_id", "crop"):
+            for k in ("source_id", "crop", "cycle"):
                 if not _blank(r.get(k)) and not text(r[k]):
                     raise TableError(f"Row {i}: check {k}.")
             if r["role"] == "work" and not (_blank(r["value"]) and _blank(r["unit"])):

@@ -14,9 +14,18 @@ from datetime import date, datetime, timedelta
 from fractions import Fraction
 from pathlib import Path
 
+from ..ordering import calendar_distance, observation_span, ordered_groups
 from ..primitives import elapsed_days, rate, show
 from .exposure import exposure, index_segments
-from .profiles import TableError, configure, member_ids, probability, tracking_issues
+from .profiles import (
+    TableError,
+    camera_checks,
+    configure,
+    member_ids,
+    method_issue,
+    probability,
+    tracking_issues,
+)
 from .types import definition
 
 _DATE = re.compile(
@@ -45,26 +54,39 @@ def _number(v, name, row):
     return Fraction(s.replace(",", ""))
 
 
-def _time(v, name, row):
+def _time(v, name, row, *, allow_year=False):
+    """Local boundary for periods and the earliest possible time for history."""
+    return _time_span(v, name, row, allow_year=allow_year)[0]
+
+
+def _time_span(v, name, row, *, allow_year=False):
+    """Closed bounds at Python datetime resolution. A date has no implied hour."""
     if isinstance(v, date) and not isinstance(v, datetime):
-        return datetime(v.year, v.month, v.day)
+        return (
+            datetime.combine(v, datetime.min.time()),
+            datetime.combine(v, datetime.max.time()),
+        )
     if isinstance(v, datetime) and v.tzinfo is None:
         if getattr(v, "nanosecond", 0):
             raise TableError(
                 f"Row {row}, column {name!r}: use microsecond precision or coarser."
             )
-        return v
+        return v, v
     if isinstance(v, datetime):
         s = v.isoformat()
     else:
         s = unicodedata.normalize("NFKC", str(v)).strip()
     m = _DATE.fullmatch(s)
     try:
-        if m:
+        if m and (m[2] or allow_year):
             y, mo, d, *clock = m.groups()
-            return datetime(
+            start = datetime(
                 int(y), int(mo or 1), int(d or 1), *(int(c or 0) for c in clock)
             )
+            if clock[0] is not None:
+                return start, start
+            last = start.date() if mo else date(start.year, 12, 31)
+            return start, datetime.combine(last, datetime.max.time())
     except ValueError:
         pass
     raise TableError(
@@ -155,7 +177,9 @@ def _parse(v, item, rule, name, i):
             value = member_ids(v) if item == "members" else probability(v)
         except TableError as error:
             raise TableError(f"Row {i}, column {name!r}: {error}") from error
-    elif item in ("at", "start", "end"):
+    elif item == "at":
+        value = _time_span(v, name, i, allow_year="year" in rule["names"]["at"])
+    elif item in ("start", "end"):
         value = _time(v, name, i)
     elif (
         item == "value"
@@ -174,7 +198,7 @@ def _parse(v, item, rule, name, i):
     return value
 
 
-def _load(rows, rule, found):
+def _load(rows, rule, found, *, midnight_is_exact=False):
     groups = {}
     for i, raw in enumerate(rows, 1):
         r = {}
@@ -184,7 +208,16 @@ def _load(rows, rule, found):
         for item in ("group", "at", "start", "end"):
             if item in found and r[item] is None:
                 raise TableError(f"Row {i}, column {found[item]!r} is empty.")
-        r["when"] = r["start"] if rule.get("period") else r["at"]
+        if rule.get("period"):
+            r["when"] = r["_latest"] = r["start"]
+        else:
+            try:
+                r["at"] = observation_span(
+                    r["at"], r.pop("time_precision", None), midnight_is_exact
+                )
+            except ValueError as error:
+                raise TableError(f"Row {i}: {error}") from error
+            r["when"], r["_latest"] = r["at"]
         if rule.get("period") and r["end"] < r["start"]:
             raise TableError(f"Row {i}: the period ends before it starts.")
         same = groups.setdefault(r["group"], {})
@@ -203,7 +236,7 @@ def _rate(r, rule, days):
     return rate(v, population, days)
 
 
-def _pair(before, after, rule, found, segments):
+def _pair(before, after, rule, found, segments, method_problem):
     """Return the change per unit, or every reason why it must wait."""
     period_end, strict = rule["period_end"], rule["strict"]
     issues, assumed = [], []
@@ -235,6 +268,15 @@ def _pair(before, after, rule, found, segments):
             issues.append(_issue("denominator_missing", item))
     context = {}
     issues.extend(tracking_issues(rule, before, after, context))
+    if method_problem:
+        if strict:
+            issues.append(_issue(method_problem, "method"))
+        else:
+            assumed.append(
+                "camera_conditions"
+                if method_problem == "camera_profile_required"
+                else "method_registration"
+            )
     days = [Fraction(1), Fraction(1)]
     if rule.get("period"):
         # Never use a third period to infer the boundary of this comparison.
@@ -319,29 +361,24 @@ def _unit(rule, lang="en"):
     return unit + {"en": "/day", "ja": "/日"}[lang] if rule.get("period") else unit
 
 
-def _buckets(records):
-    """Keep repeated survey IDs together. Merge tied or overlapping survey spans."""
-    by_survey = {}
-    for row in sorted(records, key=lambda r: r["when"]):
-        by_survey.setdefault(row.get("survey") or row["when"], []).append(row)
-    buckets = []
-    for rows in by_survey.values():
-        if buckets and rows[0]["when"] <= buckets[-1][-1]["when"]:
-            buckets[-1].extend(rows)
-            buckets[-1].sort(key=lambda r: r["when"])
-        else:
-            buckets.append(rows)
-    return buckets
-
-
-def _stamp(dt):
+def _stamp(row):
+    dt = row["when"]
+    if "at" in row:
+        if dt == row["_latest"]:
+            return dt.isoformat(" ")
+        if dt.date() != row["_latest"].date():
+            return f"{dt.year:04d}"
     return str(dt.date()) if dt.time() == datetime.min.time() else dt.isoformat(" ")
 
 
 def _conflict(bucket, period):
     if len(bucket) == 1:
         return None
-    if len({r.get("survey") for r in bucket}) > 1:
+    if len({r.get("survey") for r in bucket}) > 1 or (
+        not period
+        and not bucket[0].get("survey")
+        and len({r["at"] for r in bucket}) > 1
+    ):
         return _issue("order_unknown", "at")
     field = "start" if period else "survey" if bucket[0].get("survey") else "at"
     return _issue("several_records", field)
@@ -357,6 +394,7 @@ def compare(
     strict=False,
     profile=None,
     exposures=None,
+    midnight_is_exact=False,
 ):
     """Return adjacent comparisons including holds, retaining exact rate evidence.
 
@@ -364,6 +402,8 @@ def compare(
     'exclusive' for half-open intervals. Unknown conditions are explicit.
     """
     rule = configure(farm, metric, profile, columns, period_end, strict)
+    if type(midnight_is_exact) is not bool:
+        raise TableError("midnight_is_exact must be boolean.")
     segments = None
     if exposures is not None:
         segments = index_segments(
@@ -373,9 +413,12 @@ def compare(
     if not rows:
         raise TableError("The table has no rows.")
     found = _columns(rows, rule, rule["columns"])
+    unused = sorted({str(h) for row in rows for h in row if h not in found.values()})
     results = []
-    for group, records in sorted(_load(rows, rule, found).items()):
-        buckets = _buckets(records.values())
+    for group, records in sorted(
+        _load(rows, rule, found, midnight_is_exact=midnight_is_exact).items()
+    ):
+        buckets = ordered_groups(records.values())
         pairs = zip(buckets, buckets[1:]) if len(buckets) > 1 else [(buckets[0], None)]
         for a, b in pairs:
             issues = []
@@ -391,15 +434,35 @@ def compare(
                     )
                 )
             change, raw, assumed, context = None, None, [], {}
-            if not issues:
+            evaluated = not issues
+            candidates = a + (b or [])
+            incomplete = evaluated and method_issue(rule, candidates)
+            if evaluated:
                 before, after = a[0], b[0]
                 change, issues, assumed, context = _pair(
-                    before, after, rule, found, segments
+                    before, after, rule, found, segments, incomplete
                 )
                 if before["value"] is not None and after["value"] is not None:
                     raw = after["value"] - before["value"]
-            status = "hold" if issues else "conditional" if assumed else "answered"
+            coverage = camera_checks(rule, candidates, evaluated, context)
             limits = list(rule.get("limits", []))
+            if incomplete:
+                limits.append(
+                    "camera_conditions_unverified"
+                    if incomplete == "camera_profile_required"
+                    else incomplete
+                )
+            timing = {}
+            if (
+                evaluated
+                and not rule.get("period")
+                and before["when"].date() == before["_latest"].date()
+                and after["when"].date() == after["_latest"].date()
+            ):
+                timing = calendar_distance(before["when"].date(), after["when"].date())
+                if timing["unrecorded_days"]:
+                    limits.append("calendar_gap")
+            status = "hold" if issues else "conditional" if assumed else "answered"
             if rule.get("survey") and not context.get("tracking", {}).get(
                 "matched_count"
             ):
@@ -414,13 +477,16 @@ def compare(
                 limits.append("nonzero_before_rounding")
             results.append(
                 {
-                    "rules": "cetra.farm/0.1.0-dev.4",
+                    "rules": "cetra.farm/0.1.0-dev.6",
                     "profile": rule["profile_id"],
+                    "unused_columns": unused,
+                    **timing,
+                    **coverage,
                     "farm": farm,
                     "metric": rule["metric"],
                     "group": group,
-                    "from": _stamp(a[0]["when"]),
-                    "to": _stamp((b or a)[-1]["when"]),
+                    "from": _stamp(a[0]),
+                    "to": _stamp((b or a)[-1]),
                     "status": status,
                     "value": None if change is None else float(show(change)),
                     "unit": _unit(rule),
@@ -463,6 +529,8 @@ def summarize(results):
 
 
 _JA = {
+    "method_unregistered": "未登録の計測方法です。原票で方法を確認してください",
+    "camera_profile_required": "撮影面・検出器の版・個体追跡の条件を指定してください（--profile greenhouse_camera@1 / orchard_camera@1）",
     "tracking_missing": "追跡に必要な{field}がありません",
     "identity_not_stable": "調査をまたぐ個体IDを確認してください",
     "tracker_unverified": "追跡手法または版が不明・不一致です",
@@ -484,6 +552,8 @@ _JA = {
     "order_unknown": "時点が重なり、調査の順序が決まりません",
 }
 _EN = {
+    "method_unregistered": "unregistered counting method, check the source",
+    "camera_profile_required": "supply camera view, detector and tracking requirements (--profile greenhouse_camera@1 / orchard_camera@1)",
     "tracking_missing": "tracking requires {field}",
     "identity_not_stable": "stable IDs required",
     "tracker_unverified": "missing or different tracker version",
@@ -512,6 +582,10 @@ def explain(result, lang="en"):
     rule = definition(result["farm"], result["metric"])
 
     def name(item):
+        if item == "method_registration":
+            return "計測方法の登録" if ja else "method registration"
+        if item == "camera_conditions":
+            return "撮影・追跡条件" if ja else "camera and tracking requirements"
         names = rule["names"].get(item, [item])
         return next((n for n in names if not n.isascii()), item) if ja else item
 
@@ -523,7 +597,9 @@ def explain(result, lang="en"):
             + (f" [{i['start']} → {i['end']})" if "start" in i else "")
             for i in result["reasons"]
         ]
-        line = head + ("保留。" if ja else "On hold. ") + ("、" if ja else "; ").join(why)
+        line = (
+            head + ("保留。" if ja else "On hold. ") + ("、" if ja else "; ").join(why)
+        )
     else:
         if result["status"] == "conditional":
             head += "条件付き " if ja else "Conditional "
@@ -544,4 +620,11 @@ def explain(result, lang="en"):
             else ", ".join(result["assumed"])
         )
         line += f"［未確認: {items}］" if ja else f" [not recorded: {items}]"
+    if result.get("unrecorded_days"):
+        days = result["unrecorded_days"]
+        line += (
+            f"［間に記録のない日が{days}日］"
+            if ja
+            else f" [{days} intervening dates without records]"
+        )
     return line

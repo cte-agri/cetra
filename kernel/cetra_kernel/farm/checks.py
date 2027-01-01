@@ -12,7 +12,7 @@ from fractions import Fraction
 from math import isclose, isfinite
 from numbers import Real
 
-from .profiles import TRACK, configure, read_json
+from .profiles import TRACK, configure, read_profile
 from .table import compare
 
 
@@ -191,7 +191,7 @@ def check(
     A trap whose column your table does not have is reported as ``not_visible``: the
     function cannot notice that change until the column exists.
     """
-    cfg = read_json(profile) if profile is not None else None
+    cfg = read_profile(profile) if profile is not None else None
     rule = configure(farm, metric, cfg, columns)
     reference_cfg = None if cfg is None else dict(cfg, columns={})
     if grading not in ("value", "direction"):

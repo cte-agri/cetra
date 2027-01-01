@@ -14,6 +14,8 @@ python3 -m cetra_kernel.farm examples/weekly-fruit.csv --farm greenhouse_vegetab
 
 終了コードは準備完了で0、条件付きまたは保留があれば1、入力を解釈できない場合は2です。通常の `--summary` と `--audit` は農場名や観測値を出力しません。詳しい `--json` はグループ名や分母の内訳を含むため、手元で扱ってください。
 
+調査日しか分からない観測は、その日のどの時刻にも起こり得ます。同じ日に別の調査があると、順序を確定できないため比較を保留します。午前0時を実測した行は `time_precision=instant` と時刻の両方を指定します。年だけの入力は年産に対応する指標でのみ使えます。
+
 ## 2. 延べ頭数・延べ株数・延べ面積
 
 ```sh
@@ -42,10 +44,18 @@ python3 -m cetra_kernel.farm examples/herd.csv --farm dairy --period-end exclusi
 ## 3. 農場定義と個体追跡
 
 ```sh
-python3 -m cetra_kernel.farm examples/camera.csv --farm greenhouse_vegetables --metric visible_fruit --profile examples/camera-profile.json --lang ja
+python3 -m cetra_kernel.farm examples/camera.csv --farm greenhouse_vegetables --metric visible_fruit --profile greenhouse_camera@1 --lang ja
 ```
 
 1回目の比較は個体IDの並び順が逆でも同じ2株なので +1 果/株です。次の比較は信頼度が0.84で、例の閾値0.95に届かず保留です。終了コード1が期待結果です。
+
+施設野菜の `visible_fruit` は、パッケージに同梱した `greenhouse_camera@1` を名前で指定できます。Python では `compare(rows, "greenhouse_vegetables", "visible_fruit", profile="greenhouse_camera@1")` と書きます。標準の項目名と例の日本語列名を認識します。
+
+- 施設野菜の果数と果樹の着果数で `--strict` を使うときは `method` を確認します。目視の登録名は `visual`、`manual`、`目視`、`手計数`、`手数え` です。登録の判定には Unicode NFKC と大文字小文字の正規化を使います。前後の方法名の同一性は従来どおり照合します。
+- `camera`、`カメラ`、`画像`、`画像解析`、`カメラ計測`、`AIカメラ`、`ドローン` は撮影面・検出器の版・追跡条件がなければ `camera_profile_required` で保留します。施設野菜は `greenhouse_camera@1`、果樹は `orchard_camera@1` が使えます。未知の方法は `method_unregistered` で保留します。通常モードでは他の条件が揃えば条件付きの値と未確認事項を返します。
+- `unused_columns` は表にあって列対応に使われなかった列名です。撮影条件の列があるだけでは検査されません。入力者が誤って目視と記載した場合の検出はできません。
+- `conditions_checked` は検査を実行した項目です。一致しなかった項目も含むので、必ず `status` と `reasons` を確認します。`conditions_unchecked` には証拠の不足や順序の保留で実施しなかった検査と、対象外のカメラ校正・遮蔽率が入ります。撮影・追跡設定がない目視の調査では両配列が空です。
+- カメラの版や撮影面が異なれば保留します。追跡手法は同じ版で、個体 ID と株数が一致し、信頼度は両方とも 0.95 以上である必要があります。これは試用例の値です。閾値や要件を変えるときは別の定義名を使います。
 
 [農場定義の例](examples/camera-profile.json) を複製します。実行コードは含められません。
 
@@ -64,7 +74,7 @@ python3 -m cetra_kernel.farm examples/fruit-history.json --farm greenhouse_veget
 
 `snapshot(history, observed_until=..., known_at=...)` はJSON配列かそのパスを受け取ります。各版には `id`、正の整数の `revision`、観測時刻 `observed_at` とシステムが知った時刻 `recorded_at`、1件分の完全な `row` を入れます。撤回版には `row` を入れず `withdrawn: true` を指定します。同じ版を上書きしないでください。
 
-両時刻はUTCオフセット付きで、境界を含みます。まず受信済みの版だけからIDごとに最大の版番号を選び、次に観測期限を適用します。訂正で観測時点が変わっても過去の版を復活させません。同一ID・同一版の矛盾はエラーです。観測時刻は表の対象時点または対象期間の終わりを過ぎているか、同時である必要があります。照合には観測時刻の現地オフセットを使います。
+両時刻はUTCオフセット付きで、境界を含みます。まず受信済みの版だけからIDごとに最大の版番号を選び、次に観測期限を適用します。訂正で観測時点が変わっても過去の版を復活させません。同一ID・同一版の矛盾はエラーです。観測時刻は表の対象時点または対象期間の終わりを過ぎているか、同時である必要があります。照合には観測時刻の現地オフセットを使います。終了日を含む集計（`period_end="inclusive"`）の観測時刻は、終了日の翌日午前0時以降にしてください。
 
 `compare_history` では分母側も `exposure_history=`（CLI は `--exposures`）に同じJSON履歴形式で渡します。両方に同じ期限を適用します。記録と別の時点の分母を直接混ぜられません。再現対象は手元に保存された入力です。履歴の収集と認可、欠けた履歴の復元、過去版の定義の取得は行いません。
 

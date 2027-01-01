@@ -10,10 +10,12 @@ import hashlib
 import json
 import sys
 from collections import Counter
+from datetime import date
 from fractions import Fraction
 
+from ..ordering import calendar_distance
 from ..primitives import text
-from .day_checks import apply_days, day_plan, write_field_page
+from .day_checks import _decimal, apply_days, day_plan, scale_warning, write_field_page
 from .diagnostics import diagnose_reports, map_reports
 from .intake import KG, positive, prepare
 from .profiles import TableError
@@ -36,6 +38,7 @@ NEXT = {
     "not_independent": "Resolve totals, details and overlaps into independent lines.",
     "definition_changed": "Match the metric version, unit, method and position.",
     "definition_missing": "Confirm the metric version and unit.",
+    "cycle_changed": "Match the crop cycle for all lines or separate the groups.",
     "stage_changed": "Separate harvest stages before comparing.",
     "unsupported_unit": "Supply a verified conversion to g, kg or t.",
     "value_invalid": "Check the numeric value and the sign of weights.",
@@ -126,6 +129,11 @@ def _definition(lines, mean, joint, problems, limits):
             for r in lines
         ):
             problems.append("not_independent")
+        cycles = [r.get("cycle") for r in lines]
+        if any(not _blank(v) for v in cycles) and (
+            not all(text(v) for v in cycles) or len(set(cycles)) != 1
+        ):
+            problems.append("cycle_changed")
         stages = [r["stage"] for r in lines]
         if all(_blank(v) or v == "unknown" for v in stages):
             limits.append("stage_unknown")
@@ -175,12 +183,39 @@ def _witnesses(before, after):
     }
 
 
+def _scale_checks(checks, start, end, x, u, adjacent):
+    """Flag fivefold discrepancies. Never change or replace a weight."""
+    warnings = []
+    for check in checks:
+        decision = check["decision"]
+        if decision["kind"] != "total":
+            continue
+        total = Fraction(decision["kg"])
+        references = [("subtotal", Fraction(check["subtotal"]))]
+        if adjacent:
+            references.append((end, u) if check["day"] == start else (start, x))
+        for reference, amount in references:
+            if scale_warning(total, amount):
+                warnings.append(
+                    {
+                        "day": check["day"],
+                        "reference": reference,
+                        "reference_kg": _decimal(amount),
+                    }
+                )
+    return warnings
+
+
 def _pair(question, group, metric, start, end, days, joint, bounds, site):
     pooled = question == "pooled_mean_direction"
     mean = pooled or question == "mean_direction"
     before, after = days[start], days[end]
     lines = before + after
     problems, limits, assumptions = [], ["adjacent_recorded_days"], []
+    timing = calendar_distance(date.fromisoformat(start), date.fromisoformat(end))
+    elapsed = timing["elapsed_days"]
+    if elapsed > 1:
+        limits.append("calendar_gap")
     _definition(lines, mean, joint, problems, limits)
     if any(r.get("_unallocated") for r in lines):
         problems.append("allocation_missing")
@@ -230,6 +265,20 @@ def _pair(question, group, metric, start, end, days, joint, bounds, site):
     elif partial:
         problems.append("value_missing")
     problems = sorted(set(problems))
+    warnings = _scale_checks(
+        checks, start, end, x, u, elapsed == 1 and not problems and not partial
+    )
+    if warnings:
+        limits.append("recheck_total_scale")
+    zero_work = [
+        day
+        for day, rows in ((start, before), (end, after))
+        if _verified(rows)
+        and not Fraction(rows[0]["_day_check"]["decision"]["kg"])
+        and any(r["role"] == "work" for r in rows)
+    ]
+    if zero_work:
+        limits.append("recheck_zero_work")
     # Bind a human reference answer to the exact inputs and question, never to
     # our prediction. A correction invalidates a stale label even at equal value.
     fingerprint = json.dumps(
@@ -240,13 +289,14 @@ def _pair(question, group, metric, start, end, days, joint, bounds, site):
         separators=(",", ":"),
     )
     return {
-        "rules": "cetra.reports/0.1.0-dev.8",
+        "rules": "cetra.reports/0.1.0-dev.10",
         "case": hashlib.sha256(fingerprint.encode()).hexdigest(),
         "question": question,
         "group": group,
         "metric": metric,
         "from": start,
         "to": end,
+        **timing,
         "status": "hold" if problems else "conditional" if assumptions else "answered",
         "value": exact if question == "mass_delta" else direction,
         "direction": direction,
@@ -268,6 +318,8 @@ def _pair(question, group, metric, start, end, days, joint, bounds, site):
                 else {}
             ),
             **({"day_checks": checks} if checks else {}),
+            **({"zero_work_days": zero_work} if zero_work else {}),
+            **({"scale_checks": warnings} if warnings else {}),
             "mode": "verified_day_or_lines"
             if "verified_daily_total" in limits
             else "weighted_by_sample_count"
@@ -374,16 +426,70 @@ def resolution_form(table, question, *, joint=False, columns=None):
     return record_form(groups, question, results, _pair, joint)
 
 
-def harvest_plan(table, *, budget=5, joint=False, columns=None, resolutions=None):
+def _field_context(sheet, groups, results):
+    """Private display hints only. Keep other days out of the decision sheet and summary."""
+    index = {(t["group"], t["day"]): i for i, t in enumerate(sheet["tasks"])}
+    context = [{"gaps": [], "peers": []} for _ in index]
+    for result in results:
+        group = result["group"]
+        start, end = result["from"], result["to"]
+        for day, peer in ((start, end), (end, start)):
+            if (group, day) not in index:
+                continue
+            hints = context[index[group, day]]
+            if result["unrecorded_days"]:
+                hints["gaps"].append({"day": peer, "days": result["unrecorded_days"]})
+            if not set(result["reasons"]) - {"value_missing", "work_unresolved"}:
+                if (group, peer) in index:
+                    hints["peers"].append(
+                        {
+                            "day": peer,
+                            "index": index[group, peer],
+                            "elapsed": result["elapsed_days"],
+                        }
+                    )
+                else:
+                    lines = groups[group, "mass"][peer]
+                    problems = []
+                    _, total = _amounts(lines, False, problems, False)
+                    if not problems and total is not None:
+                        hints["peers"].append(
+                            {
+                                "day": peer,
+                                "kg": _decimal(total),
+                                "elapsed": result["elapsed_days"],
+                            }
+                        )
+    return context
+
+
+def harvest_plan(
+    table,
+    *,
+    budget=5,
+    joint=False,
+    columns=None,
+    resolutions=None,
+    day_review=None,
+    field_sheet=None,
+):
     """Return a private day sheet, aggregate counts and zero-based comparison dependencies."""
     groups, excluded, _ = _prepare(
         table, "mass_delta", joint, False, None, None, None, columns, False
     )
     if resolutions is not None:
         resolve(groups, "mass_delta", resolutions, excluded)
-    return day_plan(
-        groups, joint, _pairs(groups, "mass_delta", joint, False, None), budget
-    )
+    results = _pairs(groups, "mass_delta", joint, False, None)
+    spans = []
+    plan = day_plan(groups, joint, results, budget, day_review, edge_days=spans)
+    if field_sheet is not None:
+        write_field_page(
+            field_sheet,
+            *plan,
+            edge_days=spans,
+            context=_field_context(plan[0], groups, results),
+        )
+    return plan
 
 
 def _prepare(
@@ -478,7 +584,9 @@ def main():
         "--day-review", metavar="FILE", help="Use a completed offline harvest day check"
     )
     parser.add_argument(
-        "--budget", type=int, help="Days available for review (default 5)"
+        "--budget",
+        type=int,
+        help="Total days to attempt, including checked and unavailable days (default 5)",
     )
     action = parser.add_mutually_exclusive_group()
     action.add_argument(
@@ -547,20 +655,19 @@ def main():
                 args.question != "mass_delta"
                 or args.bounds
                 or args.allocations is not None
-                or args.day_review is not None
             ):
                 raise TableError(
-                    "Plan from original mass_delta records, optionally with source resolutions."
+                    "Plan from original mass_delta records, optionally with source resolutions or day checks."
                 )
-            sheet, stats, edges = harvest_plan(
+            _, stats, _ = harvest_plan(
                 args.file,
                 budget=5 if args.budget is None else args.budget,
                 columns=columns,
                 joint=args.joint,
                 resolutions=args.resolutions,
+                day_review=args.day_review,
+                field_sheet=args.field_sheet,
             )
-            if args.field_sheet:
-                write_field_page(args.field_sheet, sheet, stats, edges)
             emit(stats)
             return 0
         if (
