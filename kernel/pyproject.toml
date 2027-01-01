@@ -4,7 +4,7 @@ build-backend = "setuptools.build_meta"
 
 [project]
 name = "cetra-observation-kernel"
-version = "0.1.0.dev8"
+version = "0.1.0.dev10"
 description = "Local evidence-based comparison of agricultural observations"
 requires-python = ">=3.9"
 readme = "README.md"

@@ -1,5 +1,6 @@
 # SPDX-License-Identifier: MIT
 """Local farm comparisons, completeness checks and historical replay."""
+
 import argparse
 import csv
 import json
@@ -14,7 +15,13 @@ def main():
     cli.add_argument("--farm", required=True, choices=farms())
     cli.add_argument("--metric")
     cli.add_argument(
-        "--profile", help="Local JSON file with additional farm constraints"
+        "--midnight-is-exact",
+        action="store_true",
+        help="Trust midnight clocks in survey rows. Use only when confirmed by the source.",
+    )
+    cli.add_argument(
+        "--profile",
+        help="greenhouse_camera@1, orchard_camera@1 or a local JSON file with additional farm constraints",
     )
     cli.add_argument("--column", action="append", default=[], metavar="ITEM=NAME")
     cli.add_argument("--lang", choices=["en", "ja"], default="en")
@@ -59,6 +66,7 @@ def main():
             profile=args.profile,
             period_end=args.period_end,
             strict=args.strict,
+            midnight_is_exact=args.midnight_is_exact,
         )
         if args.audit:
             report = audit(

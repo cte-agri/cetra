@@ -1,5 +1,14 @@
 # Sample history / サンプルの変更履歴
 
+## 0.5.2 · 2027-01-01 JST
+
+Observation Kernel 0.1.0.dev10
+
+- [Farm tables](kernel/OPERATIONS.md) now keep the precision of date-only observations. Re-run same-day comparisons, histories with inclusive end dates and camera counts. A midnight observation defaults to an unknown hour to avoid inferring order after spreadsheet imports. Strict survey counts require a recognized method. Use `greenhouse_camera@1` or `orchard_camera@1` for image-based counts.
+- [Harvest review](kernel/FIELD.md) now replans after each decision using the remaining budget. Reports flag calendar gaps and potential decimal-place errors without altering verified totals. Shorter gaps win ties. A supplied cycle must match. Day sheets now show exact signed differences and record acknowledged warnings. Regenerate HTML for sheet v2. Existing v1 JSON still requires an exact source match.
+- Use `cetra_kernel.as_result()` for a common read model. The original decision formats are still available.
+- 農場表の規則は dev.6、報告の規則は dev.10 です。トマト判定 0.5.0 と汎用 Kernel の規則 dev.3 は維持します。
+
 ## 0.5.1 · 2026-12-31 JST
 
 - Repository release with [Observation Kernel 0.1.0.dev8](kernel/README.md). Tomato decisions, schemas, fixtures and the original 0.5.0 sample ZIP are unchanged. The kernel and farm report previews have independent versions.

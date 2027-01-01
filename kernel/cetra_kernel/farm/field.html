@@ -40,10 +40,15 @@ label{display:block;font-size:14px;font-weight:600}
 input,select{display:block;color:var(--ink);width:100%;min-width:0;font:inherit;font-size:16px;font-weight:400;background:white;border:1px solid #b8cbc1;border-radius:6px;padding:9px 11px;min-height:44px;margin-top:5px}input::placeholder{color:#77887f}
 .actions{margin-top:18px;border-top:1px solid var(--line);padding-top:16px;justify-content:space-between}
 .link{border:0;color:var(--green);padding:5px}.actions .primary{min-width:170px}
-#notice{color:var(--amber);font-size:14px}#notice:empty{margin:0}
+#notice,#scale{color:var(--amber);font-size:14px}#scale:not(:empty){padding:10px 12px;background:#fff4dd;border-radius:6px}#scale:empty{margin:0}#notice:empty{margin:0}
 .mobile{display:none}.clip{position:absolute;clip-path:inset(50%);width:1px;min-height:1px;height:1px;overflow:hidden}footer{padding:18px 0 32px;font-size:13px;color:var(--muted)}
 [hidden]{display:none!important}
 @media(max-width:800px){.workspace{display:block}aside{border:0;border-bottom:1px solid var(--line)}.desktop,#list{display:none}.mobile{display:block}.legend{padding:12px 16px}.legend p{margin-top:0}.bar{gap:8px}.bar .logo{font-size:20px}.bar button,.bar .button{padding:8px 10px;font-size:13px}.progress{width:100%}.summary{margin:16px 0;gap:6px}article{padding:16px}.toolbar h2{font-size:19px}.toolbar button{padding:5px 11px}.toolbar .row{gap:5px}td,th{padding:8px 5px;font-size:13px}.subtotal{margin:10px 3px 14px}.fields{grid-template-columns:1fr;gap:10px}.choices button{flex:1;padding:8px}.note{padding:8px 10px}main,.bar{width:94%}.actions .primary{min-width:120px}.actions{gap:6px}#list button{min-height:44px}}
+#results{margin:0 0 16px;overflow-wrap:anywhere;border-left:3px solid var(--green);background:var(--mint);padding:10px 14px}
+#results summary{cursor:pointer;padding:5px 0;font-weight:600}
+#deltas{margin:5px 0;padding:0;list-style:none;max-height:14rem;overflow:auto}
+#deltas li{padding:6px 0;border-top:1px solid var(--line)}
+#checkpoint{color:var(--amber);margin:0 0 12px;display:flex;align-items:center;gap:8px;flex-wrap:wrap}
 </style>
 <header><div class="bar">
 <div class="logo"><svg viewBox="0 0 36 36" aria-hidden="true"><rect width="36" height="36" rx="10" fill="#126851"/><path d="M27 10C14 7 7 13 10 23c3 7 12 6 16 1M10 22q5-8 15-7M15 24l8-4" fill="none" stroke="white" stroke-width="2.3" stroke-linecap="round"/></svg>Cetra</div>
@@ -57,6 +62,8 @@ input,select{display:block;color:var(--ink);width:100%;min-width:0;font:inherit;
 <div class="progress"><div class="row"><span>記入済み</span><strong class="end" id="counter"></strong></div><div class="track"><div id="bar"></div></div><div id="coverage"></div></div>
 </section>
 <p id="notice" role="status"></p>
+<div id="checkpoint" hidden><span>反映した内容は未保存です。</span><button id="saveFile">ここまで書き出す</button></div>
+<details id="results" hidden><summary id="latest"></summary><ul id="deltas"></ul></details>
 <section class="workspace" id="workspace">
 <aside>
 <div class="legend"><h3 class="desktop">確認する日</h3><p id="hint"></p><label class="mobile">記録日の選択<select id="picker"></select></label></div>
@@ -77,6 +84,7 @@ input,select{display:block;color:var(--ink);width:100%;min-width:0;font:inherit;
 <label>確認者<input id="reviewer" placeholder="氏名または担当者コード" required></label>
 <label>確認した内容<input id="reason" placeholder="例　当日の全明細と照合" required></label>
 </div>
+<p id="scale" role="status"></p>
 <div class="actions"><button class="link" type="button" id="clear">未確認に戻す</button><button class="primary" id="save" type="submit">記入して次へ</button></div>
 </form>
 </article>
@@ -87,7 +95,7 @@ input,select{display:block;color:var(--ink);width:100%;min-width:0;font:inherit;
 <script>
 "use strict"
 const $=id=>document.getElementById(id)
-const {sheet,stats,edges}=JSON.parse($('records').textContent)
+const {sheet,stats,edges,order,context,spans}=JSON.parse($('records').textContent)
 const tasks=sheet.tasks
 const impacts=tasks.map(()=>[])
 edges.forEach(e=>e.forEach(i=>impacts[i].push(e)))
@@ -96,19 +104,102 @@ const put=(id,s)=>{$(id).textContent=s}
 const stage={harvested:'収穫時',packed:'包装後',sorted:'選別後',shipped:'出荷時',unknown:'工程未記録'}
 const dec=/^[0-9]{1,18}(?:\.[0-9]{1,12})?$/
 function atLeast(a,b){
- const [u,f='']=a.split('.'),[v,g='']=b.split('.')
- const n=Math.max(f.length,g.length)
- return BigInt(u+f.padEnd(n,'0'))>=BigInt(v+g.padEnd(n,'0'))
+ const [x,y]=scaled(a,b)
+ return x>=y
 }
 const verified=t=>t.decision?.kind==='total'
-const state=(t,i)=>verified(t)?'日計確認済み':t.decision?'確認不可':i<stats.recommended_days?'優先':'未確認'
+// Edges remain in the original calendar. An unavailable day never creates a shortcut.
+function planDays(tasks, edges, order, budget, spans=edges.map(()=>1)){
+ const remaining=Math.max(0,budget-tasks.filter(t=>t.decision).length)
+ const singles=new Float64Array(tasks.length),links=new Map(),pending=[]
+ const base=1+spans.reduce((a,b)=>a+b,0)
+ let gain=0
+ for(const [j,edge] of edges.entries()){
+  if(edge.some(i=>tasks[i].decision?.kind==='unknown'))continue
+  const need=edge.filter(i=>!tasks[i].decision)
+  if(!need.length){gain++;continue}
+  pending.push(need)
+  const weight=base-spans[j]
+  if(need.length===1)singles[need[0]]+=weight
+  else links.set(need[1],weight)
+ }
+ // Suffix DP by remaining days and whether the preceding day is selected.
+ // Maximize count, then minimize elapsed days, attempts and calendar order.
+ const width=2*(remaining+1),take=new Uint8Array(width*order.length)
+ let next=new Float64Array(width)
+ for(let pos=order.length-1;pos>=0;pos--){
+  const i=order[pos],scores=new Float64Array(width)
+  for(let b=0;b<=remaining;b++){
+   for(let prev=0;prev<2;prev++){
+    const k=2*b+prev
+    scores[k]=next[2*b]
+    if(!b||tasks[i].decision)continue
+    const added=singles[i]+(prev?(links.get(i)||0):0)
+    const score=next[2*(b-1)+1]+added*(remaining+1)-1
+    if(score>=scores[k]){scores[k]=score;take[pos*width+k]=1}
+   }
+  }
+  next=scores
+ }
+ let b=remaining,prev=0
+ const picks=new Set()
+ order.forEach((i,pos)=>{
+  prev=take[pos*width+2*b+prev]
+  if(prev){picks.add(i);b--}
+ })
+ const first=[...picks].filter(i=>singles[i])
+ return {picks:new Set([...first,...picks]),gain,remaining,
+  additional:pending.filter(edge=>edge.every(i=>picks.has(i))).length}
+}
+let plan
+const state=(t,i)=>verified(t)?'日計確認済み':t.decision?'確認不可':plan.picks.has(i)?'優先':'未確認'
 const format=t=>t.day.replaceAll('-',' / ')
-function refresh(){
+function scaled(a,b){
+ const [u,f='']=a.split('.'),[v,g='']=b.split('.')
+ const digits=Math.max(f.length,g.length)
+ return [BigInt(u+f.padEnd(digits,'0')),BigInt(v+g.padEnd(digits,'0')),digits]
+}
+function delta(a,b){
+ const [x,y,n]=scaled(a,b),d=y-x
+ const digits=(d<0n?-d:d).toString().padStart(n+1,'0')
+ const f=n?digits.slice(-n).replace(/0+$/,''):''
+ return (d<0n?'-':d>0n?'+':'')+(n?digits.slice(0,-n):digits)+(f?'.'+f:'')
+}
+function showChanges(){
+ const changes=[]
+ tasks.forEach((t,i)=>{
+  if(!verified(t))return
+  for(const p of context?.[i]?.peers||[]){
+   if(p.index!==undefined && (i>p.index||!verified(tasks[p.index])))continue
+   const other=p.kg??tasks[p.index].decision.kg
+   const [a,b,x,y]=t.day<p.day?[t.day,p.day,t.decision.kg,other]:[p.day,t.day,other,t.decision.kg]
+   const gap=p.elapsed>1?'（間に記録のない日が '+(p.elapsed-1)+' 日）':''
+   const dates=[t.decision.reviewed_at,tasks[p.index]?.decision?.reviewed_at]
+   changes.push({time:Math.max(...dates.map(d=>Date.parse(d)||0)),text:t.group+'　'+a+' → '+b+'　'+delta(x,y)+' kg'+gap,
+    detail:t.group+'　'+a+'（'+x+' kg） → '+b+'（'+y+' kg）　'+delta(x,y)+' kg'+gap})
+  }
+ })
+ changes.sort((a,b)=>b.time-a.time)
+ $('results').hidden=!changes.length
+ put('latest',changes.length?changes[0].text+(changes.length>1?'　ほか '+(changes.length-1)+' 組':''):'')
+  $('deltas').replaceChildren(...changes.map(c=>{
+  const li=document.createElement('li')
+  li.textContent=c.detail
+  return li
+ }))
+}
+function refresh(advance){
+ plan=planDays(tasks,edges,order,stats.budget,spans)
+ $('checkpoint').hidden=!edited
+ showChanges()
+ if(advance && plan.picks.size)index=plan.picks.values().next().value
  const n=tasks.filter(t=>t.decision).length
- const gain=edges.filter(e=>e.every(i=>verified(tasks[i]))).length
+ const {gain,picks,remaining,additional}=plan
+ const recommendation=picks.size?'優先の '+picks.size+' 日で最大 '+additional+' 組を追加できます。':remaining?'残りの確認で増やせる比較はありません。':'予定日数に達しました。追加の記入もできます。'
+ put('hint','予定 '+stats.budget+' 日中、残り '+remaining+' 日。'+recommendation)
  put('counter',n+' / '+tasks.length+' 日')
  $('bar').style.width=(tasks.length?n/tasks.length*100:0)+'%'
- put('coverage','比較できる組　'+(stats.answers_now+gain)+' / '+stats.pairs+' 組（追加 '+gain+' 組）')
+ put('coverage','比較できる組　'+(stats.answers_initial+gain)+' / '+stats.pairs+' 組（追加 '+gain+' 組）')
  $('list').replaceChildren()
  $('picker').replaceChildren()
  tasks.forEach((t,i)=>{
@@ -134,8 +225,37 @@ function setMode(k){
  for (const id of ['total','unknown']) $(id).setAttribute('aria-pressed',String(k===id))
  $('amountLabel').hidden=$('proofLabel').hidden=$('kg').disabled=$('proof').disabled=k==='unknown'
 }
-function draw(){
- refresh()
+function warning(t,kg){
+ if(!/[1-9]/.test(kg)&&t.lines.some(l=>l.role==='work'))return {code:'recheck_zero_work',kg}
+ const refs=[{day:'subtotal',kg:t.subtotal},...(context?.[index]?.peers||[]).filter(p=>p.elapsed===1)]
+ for(const ref of refs){
+  const value=ref.kg??tasks[ref.index]?.decision?.kg
+  if(!value)continue
+  const [n,v]=scaled(kg,value)
+  if(n>0n&&v>0n&&(n>=5n*v||v>=5n*n))return {code:'recheck_total_scale',kg,reference:ref.day,reference_kg:value}
+ }
+}
+function scaleNotice(){
+ const t=tasks[index],kg=$('kg').value.trim()
+ const ack=mode==='total'&&dec.test(kg)&&atLeast(kg,t.subtotal)?warning(t,kg):null
+ let note=''
+ if(ack?.code==='recheck_zero_work')note='収穫作業の記録があります。日計が 0 kg でよいか原票で再確認してください。'
+ if(ack?.code==='recheck_total_scale')note=(ack.reference==='subtotal'?'小計':ack.reference)+'（'+ack.reference_kg+' kg）と5倍以上の開きがあります。桁と単位を原票で再確認してください。'
+ put('scale',note)
+ return ack
+}
+function validAck(d,t){
+ const a=d.warning_ack
+ if(!a||d.kg!==a.kg)return false
+ if(a.code==='recheck_zero_work')return Object.keys(a).length===2&&!/[1-9]/.test(a.kg)&&t.lines.some(l=>l.role==='work')
+ if(a.code!=='recheck_total_scale'||Object.keys(a).length!==4||typeof a.reference_kg!=='string'||!/^[0-9]{1,64}(?:\.[0-9]{1,64})?$/.test(a.reference_kg))return false
+ if(typeof a.reference!=='string')return false
+ if(a.reference==='subtotal'?t.subtotal!==a.reference_kg:!/^\d{4}-\d{2}-\d{2}$/.test(a.reference)||Math.abs(Date.parse(a.reference)-Date.parse(t.day))!==86400000)return false
+ const [n,v]=scaled(a.kg,a.reference_kg)
+ return n>0n&&v>0n&&(n>=5n*v||v>=5n*n)
+}
+function draw(advance=false){
+ refresh(advance)
  const t=tasks[index]
  if(!t){$('workspace').hidden=true;$('export').disabled=true;return}
  const record=t.decision
@@ -152,16 +272,19 @@ function draw(){
   if(row.value===null)amount.className='missing'
  }
  put('subtotal',t.lines.some(l=>l.value!==null)?t.subtotal+' kg':'数量の記載なし')
- const dep=impacts[index].map(e=>e.find(i=>i!==index&&!verified(tasks[i]))).filter(i=>i!==undefined)
- put('impact','この日の総重量で比較できる組　'+(impacts[index].length-dep.length)+' 組'+(dep.length?'　ほかに '+dep.map(j=>tasks[j].day).join('、')+' の確認が必要です。':''))
+ const available=impacts[index].filter(e=>!e.some(i=>i!==index&&tasks[i].decision?.kind==='unknown'))
+ const dep=available.map(e=>e.find(i=>i!==index&&!verified(tasks[i]))).filter(i=>i!==undefined)
+ const gaps=(context?.[index]?.gaps||[]).map(g=>g.day+' との間は '+g.days+' 日分の記録がありません。')
+ const extra=dep.length?'　ほかに '+dep.map(j=>tasks[j].day).join('、')+' の確認が必要です。':''
+ put('impact','この日の総重量で比較できる組　'+(available.length-dep.length)+' 組'+extra+' '+gaps.join(' '))
  $('prev').disabled=index===0
  $('next').disabled=index===tasks.length-1
  $('kg').value=record?.kg||''
  $('proof').value=record?.proof_ref||''
  $('reviewer').value=record?.reviewer||last
  $('reason').value=record?.reason||''
- setMode(record?.kind||'total')
- $('save').textContent=tasks.some((r,i)=>!r.decision&&i!==index)?'記入して次へ':'記入を反映'
+ setMode(record?.kind||'total');scaleNotice()
+ $('save').textContent=plan.remaining>1&&!record?'記入して次へ':'記入を反映'
  dirty=false
 }
 function go(i){
@@ -171,13 +294,14 @@ function go(i){
 $('prev').onclick=()=>go(index-1)
 $('next').onclick=()=>go(index+1)
 $('picker').onchange=e=>go(Number(e.target.value))
-for(const k of ['total','unknown']) $(k).onclick=()=>{setMode(k);dirty=true}
-$('form').oninput=()=>{dirty=true;put('notice','')}
+for(const k of ['total','unknown']) $(k).onclick=()=>{setMode(k);scaleNotice();dirty=true}
+$('form').oninput=()=>{dirty=true;scaleNotice();put('notice','')}
 function fail(msg){put('notice',msg);$('notice').scrollIntoView({block:'nearest'})}
 const validText=s=>typeof s==='string' && s.trim()===s && s.length && !/[\u0000-\u001f\u007f-\u009f\u200b-\u200f\u2028-\u202e\ufeff]/u.test(s)
 function valid(d,t){
  return d && ['total','unknown'].includes(d.kind) && validText(d.reason) && validText(d.reviewer) && typeof d.reviewed_at==='string' && /T.*(?:Z|[+-]\d\d:\d\d)$/.test(d.reviewed_at) && Number.isFinite(Date.parse(d.reviewed_at)) &&
- (d.kind==='total'?Object.keys(d).length===6 && validText(d.proof_ref)&&typeof d.kg==='string'&&dec.test(d.kg)&&atLeast(d.kg,t.subtotal):Object.keys(d).length===4)
+ (d.kind==='total'?validText(d.proof_ref)&&typeof d.kg==='string'&&dec.test(d.kg)&&atLeast(d.kg,t.subtotal)&&
+ (Object.hasOwn(d,'warning_ack')?Object.keys(d).length===7&&validAck(d,t):Object.keys(d).length===6):Object.keys(d).length===4)
 }
 $('form').onsubmit=e=>{
  e.preventDefault()
@@ -188,23 +312,25 @@ $('form').onsubmit=e=>{
   if(!atLeast(d.kg,t.subtotal))return fail('記載済みの小計を下回っています。原票の数量・単位を確認してください。')
  }
  if(!valid(d,t))return fail('確認者、確認した内容、原票番号を確認してください。')
+ const caution=scaleNotice()
+ if(caution){
+  if(!confirm($('scale').textContent+' '+d.kg+' kg で記入しますか？'))return
+  d.warning_ack=caution
+ }
  t.decision=d;last=d.reviewer;edited=true
- const next=tasks.findIndex((r,i)=>i>index&&!r.decision)
- const pending=tasks.findIndex(r=>!r.decision)
- if(pending>=0)index=next<0?pending:next
- draw();put('notice',t.day+' を反映しました。ファイル保存には「結果を書き出す」を使います。')
- $('title').scrollIntoView({block:'nearest'})
+ draw(true);put('notice',t.day+' を反映しました。')
+ $('notice').scrollIntoView({block:'center'})
 }
 $('clear').onclick=()=>{
  if((tasks[index].decision||dirty)&&!confirm('この日を未確認に戻しますか？'))return
  tasks[index].decision=null;edited=true;draw();put('notice','未確認に戻しました。')
 }
-$('export').onclick=()=>{
+$('saveFile').onclick=$('export').onclick=()=>{
  if(dirty)return fail('入力中の内容を反映してから書き出してください。')
  const url=URL.createObjectURL(new Blob([JSON.stringify(sheet,null,2)],{type:'application/json'}))
  const a=document.createElement('a');a.href=url;a.download='harvest-review.json';a.click()
  setTimeout(()=>URL.revokeObjectURL(url),5000)
- edited=false;put('notice','書き出しを開始しました。保存先を確認してください。')
+ edited=false;$('checkpoint').hidden=true;put('notice','書き出しを開始しました。保存先を確認してください。')
 }
 function canonical(record){
  return JSON.stringify(record,(_,value)=>value && typeof value==='object' && !Array.isArray(value)
@@ -215,7 +341,8 @@ $('load').onchange=async e=>{
  if(!file || (edited||dirty)&&!confirm('現在の内容を保存済みのファイルで置き換えますか？'))return
  try{
   const form=JSON.parse(await file.text())
-  if(form.schema!==sheet.schema||form.joint!==sheet.joint||form.tasks.length!==tasks.length)throw Error()
+  if(![sheet.schema,'cetra.harvest-day/1'].includes(form.schema)||form.joint!==sheet.joint||form.tasks.length!==tasks.length)throw Error()
+  if(form.schema!==sheet.schema&&form.tasks.some(t=>t.decision&&Object.hasOwn(t.decision,'warning_ack')))throw Error()
   const byKey=new Map(form.tasks.map(t=>[t.snapshot,t]))
   const next=tasks.map(t=>{
    const r=byKey.get(t.snapshot)
@@ -223,12 +350,11 @@ $('load').onchange=async e=>{
    return r.decision
   })
   tasks.forEach((t,i)=>t.decision=next[i]);edited=false;last=''
-  index=Math.max(0,tasks.findIndex(t=>!t.decision));draw();put('notice','保存済みの確認結果を読み込みました。')
+  index=Math.max(0,tasks.findIndex(t=>!t.decision));draw(true);put('notice','保存済みの確認結果を読み込みました。')
  }catch{fail('この確認票と一致しません。元の表と記録の版を確認してください。')}
 }
 window.addEventListener('beforeunload',e=>{if(edited||dirty){e.preventDefault();e.returnValue=''}})
 put('headline',stats.days?'隣り合う記録日の重量差を調べます。原票で各日の総重量を確認してください。':'日計の確認だけで解消できる保留はありません。')
-put('hint','優先 '+stats.recommended_days+' 日を確認できると、最大 '+stats.additional_with_budget+' 組を追加で比較できます。')
-draw()
+draw(true)
 </script>
 </html>

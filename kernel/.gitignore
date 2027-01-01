@@ -11,6 +11,7 @@ dist/
 !examples/daily-kg.csv
 !examples/harvest-area.csv
 !examples/herd.csv
+!examples/replan-days.csv
 !examples/report-ledger.csv
 !examples/reported-mass.csv
 !examples/reported-means.csv

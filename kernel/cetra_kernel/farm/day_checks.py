@@ -6,6 +6,7 @@ import json
 import os
 import re
 from collections import Counter
+from datetime import date
 from fractions import Fraction
 from pathlib import Path
 
@@ -15,7 +16,8 @@ from .profiles import TableError, read_json
 from .resolutions import _signed
 from .table import _blank
 
-SCHEMA = "cetra.harvest-day/1"
+SCHEMA = "cetra.harvest-day/2"
+LEGACY = "cetra.harvest-day/1"
 
 
 def _decimal(n):
@@ -99,12 +101,50 @@ def _entries(groups, joint):
     return entries
 
 
+def scale_warning(a, b):
+    """A warning only. Zero weights and unresolved edges have separate rules."""
+    return min(a, b) > 0 and max(a, b) >= 5 * min(a, b)
+
+
+def _validate_ack(ack, kg, entry):
+    """Check what was confirmed at entry. Recompute current warnings separately."""
+    error = TableError("Invalid warning acknowledgment.")
+    if not isinstance(ack, dict) or ack.get("kg") != kg:
+        raise error
+    if ack == {"code": "recheck_zero_work", "kg": kg}:
+        if Fraction(kg) or not any(r["role"] == "work" for r in entry["lines"]):
+            raise error
+        return
+    if (
+        set(ack) != {"kg", "code", "reference", "reference_kg"}
+        or ack["code"] != "recheck_total_scale"
+    ):
+        raise error
+    ref, amount = ack["reference"], ack["reference_kg"]
+    if not text(amount) or not re.fullmatch(r"[0-9]{1,64}(?:\.[0-9]{1,64})?", amount):
+        raise error
+    if ref == "subtotal":
+        if amount != entry["subtotal"]:
+            raise error
+    else:
+        if not text(ref) or not re.fullmatch(r"[0-9]{4}-[0-9]{2}-[0-9]{2}", ref):
+            raise error
+        try:
+            elapsed = (date.fromisoformat(ref) - date.fromisoformat(entry["day"])).days
+        except ValueError:
+            raise error from None
+        if abs(elapsed) != 1:
+            raise error
+    if not scale_warning(Fraction(kg), Fraction(amount)):
+        raise error
+
+
 def apply_days(groups, joint, checks):
     sheet = read_json(checks)
     if (
         not isinstance(sheet, dict)
         or set(sheet) != {"schema", "joint", "tasks"}
-        or sheet["schema"] != SCHEMA
+        or sheet["schema"] not in (SCHEMA, LEGACY)
         or sheet["joint"] is not joint
         or not isinstance(sheet["tasks"], list)
     ):
@@ -130,7 +170,10 @@ def apply_days(groups, joint, checks):
         ):
             raise TableError("Choose total or unknown.")
         verified = decision["kind"] == "total"
-        _signed(decision, {"kg", "proof_ref"} if verified else set())
+        fields = {"kg", "proof_ref"} if verified else set()
+        if verified and sheet["schema"] == SCHEMA and "warning_ack" in decision:
+            fields.add("warning_ack")
+        _signed(decision, fields)
         if verified:
             kg = decision["kg"]
             if (
@@ -142,6 +185,8 @@ def apply_days(groups, joint, checks):
                 raise TableError(
                     "Supply a source reference and total kg at least as large as the recorded subtotal."
                 )
+            if "warning_ack" in decision:
+                _validate_ack(decision["warning_ack"], kg, entry)
         # Keep all original lines, including missing ones, in the case identity.
         lines = groups[group, "mass"][day]
         lines[0]["_day_check"] = {
@@ -152,10 +197,17 @@ def apply_days(groups, joint, checks):
         }
 
 
-def _best(tasks, edges, budget):
+def _best(tasks, edges, budget, spans):
     """Exact maximum gain for a fixed budget on disjoint paths of adjacent report days."""
-    singles = Counter(e[0] for e in edges if len(e) == 1)
-    links = {tuple(e) for e in edges if len(e) == 2}
+    # One extra answer outweighs the entire span penalty across all edges.
+    base = 1 + sum(spans)
+    singles = Counter()
+    links = {}
+    for e, days in zip(edges, spans):
+        if len(e) == 1:
+            singles[e[0]] += base - days
+        else:
+            links[tuple(e)] = base - days
     states = {(0, False): (0, ())}
     previous = None
     for index, key in enumerate(tasks):
@@ -166,7 +218,9 @@ def _best(tasks, edges, budget):
                 if cost > budget:
                     continue
                 added = (
-                    singles[key] + int(last and (previous, key) in links) if take else 0
+                    singles[key] + (links.get((previous, key), 0) if last else 0)
+                    if take
+                    else 0
                 )
                 candidate = (gain + added, picks + (index,) if take else picks)
                 old = following.get((cost, take))
@@ -178,16 +232,20 @@ def _best(tasks, edges, budget):
                     following[cost, take] = candidate
         states = following
         previous = key
-    gain, chosen = min(states.values(), key=lambda x: (-x[0], len(x[1]), x[1]))
-    return gain, chosen
+    _, chosen = min(states.values(), key=lambda x: (-x[0], len(x[1]), x[1]))
+    selected = {tasks[i] for i in chosen}
+    # First ask about a day that can yield an answer immediately, when possible.
+    priority = sorted(chosen, key=lambda i: not singles[tasks[i]])
+    return sum(selected.issuperset(e) for e in edges), priority
 
 
-def day_plan(groups, joint, results, budget):
+def day_plan(groups, joint, results, budget, day_review=None, *, edge_days=None):
     """Count each newly answerable pair exactly once, keeping the original calendar."""
     if type(budget) is not int or not 1 <= budget <= 100:
         raise TableError("Select a review budget of 1 to 100 days.")
     entries = _entries(groups, joint)
     edges = []
+    spans = []
     blocked = Counter()
     for result in results:
         if result["status"] == "answered":
@@ -206,9 +264,38 @@ def day_plan(groups, joint, results, budget):
             blocked["+".join(sorted(blockers)) or "other"] += 1
             continue
         edges.append(required)
+        spans.append(result["elapsed_days"])
+    if edge_days is not None:
+        edge_days.extend(spans)
     used = {k for edge in edges for k in edge}
     keys = [k for k in entries if k in used]
-    gain, picks = _best(keys, edges, budget)
+    decisions = {}
+    if day_review is not None:
+        # Validate revisions, units, subtotal, signature and scope before counting attempts.
+        apply_days(groups, joint, day_review)
+        for key in entries:
+            group, day = key
+            checked = groups[group, "mass"][day][0].get("_day_check")
+            if checked:
+                if key not in used:
+                    raise TableError("Review includes a day outside this plan.")
+                decisions[key] = checked["decision"]
+    unavailable = {key for key, d in decisions.items() if d["kind"] == "unknown"}
+    remaining = max(0, budget - len(decisions))
+    pending = []
+    pending_spans = []
+    gained = 0
+    for edge, days in zip(edges, spans):
+        if unavailable.intersection(edge):
+            blocked["day_unconfirmed"] += 1
+        else:
+            need = [key for key in edge if key not in decisions]
+            if need:
+                pending.append(need)
+                pending_spans.append(days)
+            else:
+                gained += 1
+    gain, picks = _best(keys, pending, remaining, pending_spans)
     selected = set(picks)
     ordered = [keys[i] for i in picks] + [
         k for i, k in enumerate(keys) if i not in selected
@@ -217,26 +304,42 @@ def day_plan(groups, joint, results, budget):
     sheet = {
         "schema": SCHEMA,
         "joint": joint,
-        "tasks": [dict(entries[k], decision=None) for k in ordered],
+        "tasks": [dict(entries[k], decision=decisions.get(k)) for k in ordered],
     }
+    initial = sum(r["status"] == "answered" for r in results)
     stats = {
         "pairs": len(results),
-        "answers_now": sum(r["status"] == "answered" for r in results),
+        "answers_initial": initial,
+        "answers_now": initial + gained,
+        "attempted_days": len(decisions),
+        "unavailable_days": len(unavailable),
+        "remaining_budget": remaining,
         "days": len(ordered),
         "budget": budget,
         "recommended_days": len(picks),
         "additional_with_budget": gain,
-        "additional_if_all": len(edges),
-        "require_two_days": sum(len(e) == 2 for e in edges),
+        "additional_if_all": len(pending),
+        "require_two_days": sum(len(e) == 2 for e in pending),
         "unresolved": dict(sorted(blocked.items())),
     }
     return sheet, stats, [[positions[k] for k in edge] for edge in edges]
 
 
-def write_field_page(path, sheet, stats, edges):
+def write_field_page(path, sheet, stats, edges, *, context=None, edge_days=None):
     # Only insert JSON with HTML delimiters escaped. Input labels are never markup.
+    tasks = sheet["tasks"]
+    order = sorted(
+        range(len(tasks)), key=lambda i: (tasks[i]["group"], tasks[i]["day"])
+    )
     payload = json.dumps(
-        {"sheet": sheet, "stats": stats, "edges": edges},
+        {
+            "sheet": sheet,
+            "stats": stats,
+            "edges": edges,
+            "order": order,
+            "context": context,
+            "spans": edge_days or [1] * len(edges),
+        },
         ensure_ascii=True,
         allow_nan=False,
     )
